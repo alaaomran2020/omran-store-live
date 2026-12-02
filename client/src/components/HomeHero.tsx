@@ -1,6 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
 import { ProductImage } from "@/components/ProductImage";
-import { getInitialProductsSnapshot, loadPublishedCatalog } from "@/lib/productsClient";
+import { getInitialProductsSnapshot } from "@/lib/productsClient";
 import { filterProductsByCatalog } from "@/lib/productCatalog";
 import { productPagePath } from "@shared/productPaths";
 import { ArrowLeft, MessageCircle } from "lucide-react";
@@ -8,16 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { whatsappNumber } from "@/lib/productFormat";
 
 export default function HomeHero() {
-  const { data } = useQuery({
-    queryKey: ["products"],
-    queryFn: () => loadPublishedCatalog(),
-    initialData: () => getInitialProductsSnapshot(),
-    staleTime: Infinity,
-    gcTime: Infinity,
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-  const featured = filterProductsByCatalog(data?.products ?? [], "toys")
+  const featured = filterProductsByCatalog(getInitialProductsSnapshot().products, "toys")
     .filter(product => product.availability !== "unavailable")
     .sort((a, b) => b.rowIndex - a.rowIndex).slice(0, 3);
   const number = whatsappNumber();
