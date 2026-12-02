@@ -1,7 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, RefreshCw } from "lucide-react";
-import { ProductCard, ProductCardSkeleton } from "@/components/ProductCard";
+import { ArrowLeft } from "lucide-react";
+import { ProductCard } from "@/components/ProductCard";
 const ProductDetailsDialog = lazy(() =>
   import("@/components/ProductDetailsDialog").then(module => ({
     default: module.ProductDetailsDialog,
@@ -10,26 +9,15 @@ const ProductDetailsDialog = lazy(() =>
 import { filterProductsByCatalog } from "@/lib/productCatalog";
 import {
   getInitialProductsSnapshot,
-  loadPublishedCatalog,
   type Product,
 } from "@/lib/productsClient";
 import { findSimilarProducts } from "@/lib/similarProducts";
 
 export default function HomeProductShowcase() {
   const [openProduct, setOpenProduct] = useState<Product | null>(null);
-  const productsQuery = useQuery({
-    queryKey: ["products"],
-    queryFn: () => loadPublishedCatalog(),
-    initialData: () => getInitialProductsSnapshot(),
-    staleTime: Infinity,
-    gcTime: Infinity,
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-
   const catalogProducts = useMemo(
-    () => filterProductsByCatalog(productsQuery.data?.products ?? [], "toys"),
-    [productsQuery.data]
+    () => filterProductsByCatalog(getInitialProductsSnapshot().products, "toys"),
+    []
   );
   // Recently appended approved toys (including Ramadan lanterns) appear first.
   // Use the media declared by each catalog product; do not invent promo images.
@@ -43,8 +31,6 @@ export default function HomeProductShowcase() {
       openProduct ? findSimilarProducts(catalogProducts, openProduct) : [],
     [openProduct, catalogProducts]
   );
-  const isError =
-    productsQuery.isError || productsQuery.data?.status === "error";
 
   return (
     <section
@@ -73,13 +59,7 @@ export default function HomeProductShowcase() {
           </a>
         </div>
 
-        {productsQuery.isLoading ? (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <ProductCardSkeleton key={index} />
-            ))}
-          </div>
-        ) : products.length > 0 ? (
+        {products.length > 0 ? (
           <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
             {products.map((product, index) => (
               <ProductCard
@@ -93,23 +73,11 @@ export default function HomeProductShowcase() {
         ) : (
           <div className="mt-6 rounded-[1.6rem] border border-brand-border bg-white p-6 text-center sm:p-8">
             <p className="text-lg font-black text-brand-navy">
-              {isError
-                ? "حصلت مشكلة أثناء تحميل المنتجات."
-                : "مفيش منتجات متاحة للعرض حاليًا."}
+              مفيش منتجات متاحة للعرض حاليًا.
             </p>
             <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-7 text-brand-muted">
-              {isError
-                ? "جرّب التحديث، ولو المشكلة مستمرة تقدر تتواصل معانا على واتساب."
-                : "ادخل على صفحة المنتجات أو ارجع تاني بعد تحديث الكتالوج."}
+              ادخل على صفحة المنتجات أو ارجع تاني بعد تحديث الكتالوج.
             </p>
-            <button
-              type="button"
-              onClick={() => productsQuery.refetch()}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-brand-border bg-white px-4 py-2 text-sm font-black text-brand-blue hover:border-brand-blue hover:bg-brand-sky focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25"
-            >
-              <RefreshCw size={16} aria-hidden="true" />
-              حاول تاني
-            </button>
           </div>
         )}
 

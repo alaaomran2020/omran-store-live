@@ -7,21 +7,13 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import HomeProductShowcase from "./HomeProductShowcase";
 import { getInitialProductsSnapshot } from "@/lib/productsClient";
 import { filterProductsByCatalog } from "@/lib/productCatalog";
 import { productImageCandidates } from "./ProductImage";
 
 function renderShowcase() {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: 0 } },
-  });
-  return render(
-    <QueryClientProvider client={client}>
-      <HomeProductShowcase />
-    </QueryClientProvider>
-  );
+  return render(<HomeProductShowcase />);
 }
 
 beforeEach(() => {

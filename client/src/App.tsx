@@ -4,10 +4,28 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import SkipLink from "./components/SkipLink";
 import InquiryBasket from "./components/InquiryBasket";
 import Storefront from "@/pages/Storefront";
-const ProductsPage = lazy(() => import("@/pages/ProductsPage"));
+const ProductsPage = lazy(async () => {
+  const [page, provider] = await Promise.all([
+    import("@/pages/ProductsPage"),
+    import("@/contexts/routeQueryClient"),
+  ]);
+  return { default: provider.withQueryClient(page.default) };
+});
 
-const AdminAccess = lazy(() => import("@/admin/AdminAccess"));
-const AccountApp = lazy(() => import("@/account/AccountApp"));
+const AdminAccess = lazy(async () => {
+  const [page, provider] = await Promise.all([
+    import("@/admin/AdminAccess"),
+    import("@/contexts/routeQueryClient"),
+  ]);
+  return { default: provider.withQueryClient(page.default) };
+});
+const AccountApp = lazy(async () => {
+  const [page, provider] = await Promise.all([
+    import("@/account/AccountApp"),
+    import("@/contexts/routeQueryClient"),
+  ]);
+  return { default: provider.withQueryClient(page.default) };
+});
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const PopUp = lazy(() => import("@/pages/PopUp"));
 const PopupVideos = lazy(() => import("@/pages/PopupVideos"));
