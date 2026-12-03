@@ -12,13 +12,13 @@ const categories: readonly HomeCategory[] = [
   {
     name: "فوانيس رمضان",
     query: "فوانيس رمضان",
-    href: "/products?category=" + encodeURIComponent("فوانيس رمضان") + "#feed",
+    href: "/products?category=lanterns#feed",
     image: "/categories/category-ramadan-approved.webp",
   },
   {
     name: "مفارش رمضان",
     query: "مفارش رمضان",
-    href: "/products?category=ramadan-lanterns#feed",
+    href: "/products?category=ramadan-linens#feed",
     image: "/products/processed/ramadan/ramadan-0065-main.webp",
   },
 ];

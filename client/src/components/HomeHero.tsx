@@ -1,3 +1,4 @@
+import { homeProductMedia } from "@/lib/homeProductMedia";
 import { ProductImage } from "@/components/ProductImage";
 import { getInitialProductsSnapshot } from "@/lib/productsClient";
 import { filterProductsByCatalog } from "@/lib/productCatalog";
@@ -41,7 +42,7 @@ export default function HomeHero() {
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href="/products#feed"
+              href="/products?category=toys#feed"
               className="omran-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand-navy px-6 py-3 text-sm font-black text-white shadow-[0_10px_24px_rgba(18,59,109,.16)] hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25 sm:text-base"
             >
               تصفح اللعب
@@ -72,7 +73,7 @@ export default function HomeHero() {
             <div className="premium-showcase-grid">
               {featured.map((product, index) => (
                 <a key={product.id} href={productPagePath(product.id, "toys")} className={`premium-hero-product ${index === 0 ? "premium-hero-product-main" : ""}`}>
-                  <div className="premium-hero-media"><ProductImage product={product} priority={index === 0} className="h-full w-full object-contain" sizesHint={index === 0 ? "(max-width: 767px) 90vw, 40vw" : "(max-width: 767px) 42vw, 20vw"} /></div>
+                  <div className="premium-hero-media"><ProductImage product={product} cover={homeProductMedia[product.id]?.image} priority={index === 0} className="h-full w-full object-contain" sizesHint={index === 0 ? "(max-width: 767px) 90vw, 40vw" : "(max-width: 767px) 42vw, 20vw"} /></div>
                   <div className="premium-hero-caption"><h2>{product.name}</h2><ArrowLeft size={18} aria-hidden="true" /></div>
                 </a>
               ))}

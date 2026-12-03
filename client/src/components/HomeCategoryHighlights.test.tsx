@@ -12,9 +12,9 @@ describe("تصنيفات الصفحة الرئيسية — انتقال الجر
     expect(links).toHaveLength(2);
     expect(links.every(link => link.getAttribute("href")?.endsWith("#feed"))).toBe(true);
     expect(screen.getByRole("link", { name: "تصفح فوانيس رمضان" }).getAttribute("href"))
-      .toContain("category=%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86");
+      .toContain("category=lanterns");
     expect(screen.getByRole("link", { name: "تصفح مفارش رمضان" }).getAttribute("href"))
-      .toBe("/products?category=ramadan-lanterns#feed");
+      .toBe("/products?category=ramadan-linens#feed");
     for (const removed of ["عربيات", "عرايس", "أطقم المهن والتركيب", "رفايع لعب أطفال", "الكور"]) {
       expect(screen.queryByText(removed)).toBeNull();
     }

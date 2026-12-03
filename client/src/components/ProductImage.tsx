@@ -55,11 +55,13 @@ export function productImageCandidates(
 
 export function ProductImage({
   product,
+  cover,
   className = "",
   sizesHint,
   priority = false,
 }: {
   product: Pick<Product, "id" | "image" | "imageSource" | "processedImage" | "name">;
+  cover?: string;
   className?: string;
   sizesHint?: string;
   priority?: boolean;
@@ -68,8 +70,8 @@ export function ProductImage({
   // A missing load event (cached/native-lazy images) must never leave media invisible.
   const [withoutSrcSet, setWithoutSrcSet] = useState(false);
   const candidates = useMemo(
-    () => productImageCandidates(product),
-    [product.image, product.imageSource, product.processedImage]
+    () => cover ? [cover, ...productImageCandidates(product)] : productImageCandidates(product),
+    [cover, product.image, product.imageSource, product.processedImage]
   );
   const mediaKey = candidates.join("\n");
 

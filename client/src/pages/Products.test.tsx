@@ -47,6 +47,21 @@ afterEach(() => {
 });
 
 describe("كتالوج المنتجات مع fallback محلي", () => {
+  it.each([
+    ["toys", "لعب الأطفال"],
+    ["lanterns", "فوانيس رمضان"],
+    ["ramadan-linens", "مفارش رمضان"],
+  ])("opens the homepage filter %s directly", (slug, label) => {
+    window.history.replaceState({}, "", "/products?category=" + slug + "#feed");
+    renderCatalog();
+    const expected = newestProducts.filter(product => {
+      const name = displayCategoryName(product.category);
+      return slug === "toys" ? !["فوانيس رمضان", "مفارش رمضان", "رمضان"].includes(name) : name === label;
+    });
+    expect(expected.length).toBeGreaterThan(0);
+    expect(cards().map(card => card.dataset.productId)).toEqual(expected.slice(0, 24).map(product => product.id));
+  });
+
   it("يعرض landmark واحد باسم main-content يطابق هدف رابط التخطي", async () => {
     renderCatalog();
     await waitFor(() => expect(cards()).toHaveLength(initialVisibleCount));

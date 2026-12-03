@@ -10,7 +10,7 @@ import {
 import HomeProductShowcase from "./HomeProductShowcase";
 import { getInitialProductsSnapshot } from "@/lib/productsClient";
 import { filterProductsByCatalog } from "@/lib/productCatalog";
-import { productImageCandidates } from "./ProductImage";
+import { homeProductMedia } from "@/lib/homeProductMedia";
 
 function renderShowcase() {
   return render(<HomeProductShowcase />);
@@ -45,7 +45,7 @@ describe("lightweight home catalog", () => {
     );
     const image = within(cards[0]).getByRole("img", { name: expected[0].name });
     expect(image.getAttribute("src")).toBe(
-      productImageCandidates(expected[0])[0]
+      homeProductMedia[expected[0].id].image
     );
     // Above-the-fold photos should start downloading immediately on mobile.
     expect(image.getAttribute("loading")).toBe("eager");

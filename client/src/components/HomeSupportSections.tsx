@@ -1,5 +1,6 @@
 import { BriefcaseBusiness, ChevronDown, MapPin, MessageCircle, PackageCheck, ShieldCheck, Store } from "lucide-react";
 import { whatsappNumber } from "@/lib/productFormat";
+import { OPENING_PROFILE } from "@shared/openingProfile";
 import { STORE_BRANCHES } from "@shared/storeContent";
 
 const faqs = [
@@ -94,6 +95,8 @@ export default function HomeSupportSections() {
                 )}
                 <h3 className={`text-lg font-black text-brand-navy ${index === 0 ? "mt-3" : ""}`}>{branch.name}</h3>
                 <p className="mt-2 text-sm font-semibold leading-7 text-brand-muted">{branch.address}</p>
+                <a className="inline-flex min-h-11 items-center font-bold text-brand-blue underline" target="_blank" rel="noreferrer" aria-label={`افتح عنوان ${branch.name} على خرائط جوجل`} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("عمران تويز، " + branch.address)}`}>افتح على خرائط جوجل</a>
+                <p className="text-sm font-semibold leading-7 text-brand-muted">{OPENING_PROFILE.branchHours}</p>
               </article>
             ))}
           </div>
