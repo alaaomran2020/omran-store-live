@@ -24,6 +24,17 @@ import { findSimilarProducts } from "@/lib/similarProducts";
 import { MAIN_CONTENT_ID } from "@/lib/a11y";
 
 const ALL = "__all__";
+const TOYS = "لعب الأطفال";
+const HOME_CATEGORIES: Record<string, string> = {
+  toys: TOYS,
+  lanterns: "فوانيس رمضان",
+  "ramadan-linens": "مفارش رمضان",
+};
+function matchesCategory(raw: string, selected: string) {
+  const name = displayCategoryName(raw);
+  if (selected === TOYS) return name !== "فوانيس رمضان" && name !== "مفارش رمضان" && name !== "رمضان";
+  return name === selected;
+}
 const PRODUCTS_PAGE_SIZE = 24;
 const AVAILABILITY_LABELS: Record<ProductAvailability, string> = {
   available: "متاح",
@@ -41,6 +52,7 @@ function readInitialParams(catalog: ProductCatalog) {
     };
   }
   const params = new URLSearchParams(window.location.search);
+  const rawCategory = params.get("category");
   const age = params.get("age");
   const availability = params.get("availability");
   const sortParam = params.get("sort");
@@ -48,7 +60,7 @@ function readInitialParams(catalog: ProductCatalog) {
     ? sortParam : defaultSort;
   return {
     search: params.get("search") ?? "",
-    category: params.get("category") ? displayCategoryName(params.get("category")!) : ALL,
+    category: rawCategory ? (catalog === "toys" && Object.hasOwn(HOME_CATEGORIES, rawCategory) ? HOME_CATEGORIES[rawCategory] : displayCategoryName(rawCategory)) : ALL,
     age: parseAgeRange(age) ? age! : ALL,
     brand: params.get("brand") ?? ALL,
     tag: params.get("tag") ?? ALL,
@@ -118,7 +130,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
   const availableAgeRanges = useMemo(() => AGE_FILTER_OPTIONS.filter(range => products.some(product => matchesAgeRange(product, range))), [products]);
 
   const filteredProducts = useMemo(() => {
-    let result = category === ALL ? products : products.filter(product => displayCategoryName(product.category) === category);
+    let result = category === ALL ? products : products.filter(product => matchesCategory(product.category, category));
     if (!isPopup && !isRamadanCategory && age !== ALL) result = filterProductsByAge(result, age);
     if (brand !== ALL) result = result.filter(product => product.brand === brand);
     if (tag !== ALL) result = result.filter(product => product.tags.includes(tag));
@@ -349,9 +361,9 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
           <div>
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${isPopup ? "bg-[#f6e8fb] text-[#6b278f]" : "bg-brand-yellow/25 text-brand-navy"}`}><Sparkles size={15} /> {isPopup ? "POP UP – Gifts & Balloons" : isRamadanCategory ? "مجموعة رمضان" : "كتالوج لعب الأطفال"}</span>
             <h1 className={`mt-4 max-w-3xl text-[2rem] font-extrabold leading-[1.16] sm:mt-5 sm:text-5xl lg:text-6xl ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`}>
-              {isPopup ? <>هدايا، بالونات ومستلزمات حفلات <span className="text-[#8a3aaa]">POP UP</span></> : isRamadanCategory ? <>مفارش وزينة رمضان من <span className="text-brand-blue">شركة عمران التجارية</span></> : <>لعب أطفال في طنطا من <span className="text-brand-blue">شركة عمران التجارية</span></>}
+              {isPopup ? <>هدايا، بالونات ومستلزمات حفلات <span className="text-[#8a3aaa]">POP UP</span></> : isRamadanCategory ? <>{category} من <span className="text-brand-blue">شركة عمران التجارية</span></> : <>لعب أطفال في طنطا من <span className="text-brand-blue">شركة عمران التجارية</span></>}
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:mt-5 sm:text-lg sm:leading-8">{isPopup ? "اكتشف هدايا وبالونات ومستلزمات حفلات POP UP، وللسعر والتوفر تواصل معنا عبر واتساب." : isRamadanCategory ? "شوف صور مفارش السفرة والخداديات والزينة الرمضانية، واسأل عن السعر والمقاس والتوفر عبر واتساب." : "تصفح صور لعب الأطفال وتفاصيلها، واختار حسب السن أو القسم، وللاستفسار عن الجملة والقطاعي والتوفر تواصل معنا عبر واتساب."}</p>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:mt-5 sm:text-lg sm:leading-8">{isPopup ? "اكتشف هدايا وبالونات ومستلزمات حفلات POP UP، وللسعر والتوفر تواصل معنا عبر واتساب." : isRamadanCategory ? "شوف صور التشكيلة الرمضانية، واسأل عن السعر والمقاس والتوفر عبر واتساب." : "تصفح صور لعب الأطفال وتفاصيلها، واختار حسب السن أو القسم، وللاستفسار عن الجملة والقطاعي والتوفر تواصل معنا عبر واتساب."}</p>
             <div className="mt-5 sm:mt-6">
               <button type="button" onClick={handleShare} className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-4 sm:w-auto sm:rounded-full sm:shadow-lg ${isPopup ? "bg-[#6b278f] hover:bg-[#572073] focus-visible:ring-[#6b278f]" : "bg-brand-blue hover:bg-brand-blue-hover focus-visible:ring-brand-blue"}`}><Share2 size={18} aria-hidden="true" /> مشاركة المنتجات</button>
               <p aria-live="polite" className={`mt-2 min-h-5 text-xs font-semibold sm:mt-3 sm:text-sm ${isPopup ? "text-[#6b278f]" : "text-brand-blue"}`}>{shareOutcome ? shareMessage[shareOutcome] : ""}</p>
@@ -380,7 +392,8 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
                     <p id={categoryGroupLabelId} className={`mb-2 text-xs font-extrabold sm:hidden ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`}>التصنيف</p>
                     <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                       {categoryChip(ALL, isPopup ? "كل POP UP" : "كل التصنيفات", products.length)}
-                      {categories.map(name => categoryChip(name, name, categoryCounts.get(name)))}
+                      {!isPopup && categoryChip(TOYS, TOYS)}
+                      {categories.filter(name => isPopup || name !== TOYS).map(name => categoryChip(name, name, categoryCounts.get(name)))}
                     </div>
                   </div>
                 )}

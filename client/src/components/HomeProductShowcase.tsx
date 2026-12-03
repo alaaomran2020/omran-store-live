@@ -1,5 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import { homeProductMedia } from "@/lib/homeProductMedia";
 import { ProductCard } from "@/components/ProductCard";
 const ProductDetailsDialog = lazy(() =>
   import("@/components/ProductDetailsDialog").then(module => ({
@@ -65,6 +66,7 @@ export default function HomeProductShowcase() {
               <ProductCard
                 key={product.id}
                 product={product}
+                homeMedia={homeProductMedia[product.id]}
                 priority={index === 0}
                 onOpenDetails={setOpenProduct}
               />

@@ -19,10 +19,12 @@ const AVAILABILITY_LABELS: Record<Product["availability"], string> = {
 export function ProductCard({
   product,
   onOpenDetails,
+  homeMedia,
   priority = false,
 }: {
   product: Product;
   onOpenDetails: (product: Product) => void;
+  homeMedia?: { image: string; caption: string };
   priority?: boolean;
 }) {
   const isPopup = isPopUpProduct(product);
@@ -59,11 +61,12 @@ export function ProductCard({
             event.preventDefault();
             onOpenDetails(product);
           }}
-          className={`relative block w-full overflow-hidden bg-brand-cream text-right focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue ${isPopup ? "aspect-[4/3]" : "aspect-[4/5]"}`}
+          className={`relative block w-full overflow-hidden bg-brand-cream text-right focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue ${homeMedia ? "aspect-square" : isPopup ? "aspect-[4/3]" : "aspect-[4/5]"}`}
           aria-label={`عرض تفاصيل ${product.name}`}
         >
           <ProductImage
             product={product}
+            cover={homeMedia?.image}
             priority={priority}
             className={`h-full w-full transition duration-300 motion-reduce:transition-none sm:group-hover:scale-[1.02] motion-reduce:sm:group-hover:scale-100 ${isPopup ? "object-contain p-2 sm:p-3" : "object-cover"}`}
             sizesHint="(max-width: 639px) calc((100vw - 2.5rem) / 2), (max-width: 1023px) calc((100vw - 3rem) / 2), 25vw"
@@ -84,6 +87,7 @@ export function ProductCard({
 
       <div className={`flex flex-1 flex-col gap-2 ${isPopup ? "p-3 sm:p-4" : "p-2.5 sm:p-4"}`}>
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-extrabold leading-5 text-brand-ink sm:min-h-0 sm:text-base sm:leading-6">{product.name}</h3>
+        {homeMedia && <p className="text-xs leading-5 text-brand-muted sm:text-sm">{homeMedia.caption}</p>}
         <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold leading-4 sm:text-[11px]">
           <span className="text-brand-muted">
             <span>كود الصنف: </span><b dir="ltr" className="ms-1 inline-block select-all">{product.sku || product.id}</b>

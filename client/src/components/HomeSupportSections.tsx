@@ -94,6 +94,8 @@ export default function HomeSupportSections() {
                 )}
                 <h3 className={`text-lg font-black text-brand-navy ${index === 0 ? "mt-3" : ""}`}>{branch.name}</h3>
                 <p className="mt-2 text-sm font-semibold leading-7 text-brand-muted">{branch.address}</p>
+                <a className="inline-flex min-h-11 items-center font-bold text-brand-blue underline" target="_blank" rel="noreferrer" aria-label={`افتح عنوان ${branch.name} على خرائط جوجل`} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("عمران تويز، " + branch.address)}`}>افتح على خرائط جوجل</a>
+                {number && <p><a className="inline-flex min-h-11 items-center text-sm font-bold text-brand-blue" href={`https://wa.me/${number}?text=${encodeURIComponent("ممكن أعرف مواعيد عمل " + branch.name + "؟")}`}>اسأل عن مواعيد الفرع</a></p>}
               </article>
             ))}
           </div>
