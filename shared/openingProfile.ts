@@ -21,6 +21,7 @@ export const OPENING_PROFILE = {
     landline: "20403336336",
     landlineDisplay: "0403336336",
   },
+  branchHours: "من الاثنين للسبت، من ١٠ الصبح لحد ١٢ بالليل. الأحد إجازة.",
   branches: [
     {
       id: "sayyid-al-badawi",
