@@ -14,19 +14,21 @@
 import { isPubliclyVisible, type Product } from "./products";
 import { SITE_ORIGIN } from "./site";
 import { isPopUpProduct, type ProductCatalog } from "./productCatalog";
-import { productPagePath } from "./productPaths";
+import { productPagePath, type ProductSegmentSource } from "./productPaths";
 
 export type SitemapEntry = {
   loc: string;
   priority: number;
 };
 
-/** المسارات الثابتة العامة القابلة للفهرسة (لا تشمل admin/تجارب/staff). */
+/**
+ * المسارات الثابتة العامة القابلة للفهرسة (لا تشمل admin/تجارب/staff).
+ * `/popup` و`/popup/videos` خارج الخريطة: القسم بلا منتجات منشورة حاليًا،
+ * والصفحة تبقى متاحة ومربوطة من الرئيسية، لكنها لا تُقدَّم كمحتوى مفهرس.
+ */
 export const STATIC_SITEMAP_ENTRIES: readonly SitemapEntry[] = [
   { loc: "/", priority: 1.0 },
   { loc: "/products", priority: 0.9 },
-  { loc: "/popup", priority: 0.9 },
-  { loc: "/popup/videos", priority: 0.7 },
   { loc: "/rewards", priority: 0.7 },
   { loc: "/vip", priority: 0.7 },
   { loc: "/vip/terms", priority: 0.5 },
@@ -43,8 +45,11 @@ export function escapeXml(value: string): string {
 }
 
 /** رابط ثابت للمنتج داخل كتالوج معين — التمثيل canonical الوحيد لرابط منتج. */
-export function productSitemapPath(productId: string, catalog: ProductCatalog): string {
-  return productPagePath(productId, catalog);
+export function productSitemapPath(
+  product: ProductSegmentSource | string,
+  catalog: ProductCatalog
+): string {
+  return productPagePath(product, catalog);
 }
 
 /**
@@ -69,9 +74,10 @@ export function buildSitemapEntries(
 
   for (const product of products) {
     if (!isPubliclyVisible(product)) continue;
-    if (!/^[A-Za-z0-9_-]+$/.test(product.id.trim()) || !product.name.trim()) continue;
+    // معرّف داخلي موجود (سلامة بيانات) واسم مقروء (مصدر الرابط) — وإلا فلا رابط.
+    if (!product.id.trim() || !product.name.trim()) continue;
     const catalog: ProductCatalog = isPopUpProduct(product) ? "popup" : "toys";
-    add(productSitemapPath(product.id.trim(), catalog), 0.6);
+    add(productSitemapPath(product, catalog), 0.6);
   }
 
   return entries;

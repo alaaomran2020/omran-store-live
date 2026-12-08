@@ -55,7 +55,8 @@ export const STORE_BRANCHES: StoreBranch[] = OPENING_PROFILE.branches.map(
 );
 
 export const STORE_SOCIAL: StoreSocialLinks = {
-  instagram: "https://www.instagram.com/omrantoys.store/",
+  // الحساب الرسمي لمتجر لعب الأطفال (بديل الحساب القديم omrantoys.store المهجور).
+  instagram: "https://www.instagram.com/omran_for_toys_gifts/",
   facebook:
     "https://www.facebook.com/profile.php?id=61590544803396&locale=ar_AR",
 };

@@ -10,6 +10,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Products from "@/pages/Products";
 import { SeoMetadata } from "@/components/SeoMetadata";
 import { PUBLIC_PRODUCTS_SNAPSHOT } from "@/lib/publicProductsSnapshot";
+import { productPagePath } from "@shared/productPaths";
 
 const PRODUCTS_TITLE = "لعب أطفال | شركة عمران التجارية";
 const PRODUCTS_DESCRIPTION =
@@ -91,7 +92,8 @@ describe("حالة فهرسة روابط الكتالوج", () => {
     await waitFor(() => expect(screen.getByTestId("product-details")).toBeTruthy(), { timeout: 4000 });
     expect(meta("robots")).toBe("index,follow");
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    expect(canonical?.href).toBe(`https://omrantoys.store/products/p/${encodeURIComponent(first.id)}`);
+    // canonical هو الرابط المقروء (اسم المنتج) لا المعرّف الداخلي.
+    expect(canonical?.href).toBe(`https://omrantoys.store${productPagePath(first, "toys")}`);
 
     const script = document.getElementById("omran-product-jsonld");
     expect(script).toBeTruthy();
@@ -115,8 +117,8 @@ describe("حالة فهرسة روابط الكتالوج", () => {
     expect(meta("robots")).toBe("index,follow");
 
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const firstCanonical = `https://omrantoys.store/products/p/${encodeURIComponent(first.id)}`;
-    const secondCanonical = `https://omrantoys.store/products/p/${encodeURIComponent(second.id)}`;
+    const firstCanonical = `https://omrantoys.store${productPagePath(first, "toys")}`;
+    const secondCanonical = `https://omrantoys.store${productPagePath(second, "toys")}`;
     expect([firstCanonical, secondCanonical]).toContain(canonical?.href);
 
     const selected = canonical?.href === firstCanonical ? first : second;

@@ -19,7 +19,7 @@ describe("WhatsApp inquiry basket", () => {
     expect(url).toMatch(/^https:\/\/wa\.me\/201555570269\?text=/);
     expect(message).toContain("كتالوج عمران تويز (omrantoys.store)");
     expect(message).not.toContain("POP UP");
-    expect(message).toContain("OMR-RAW-001");
+    expect(message).not.toContain("OMR-RAW-001");
     expect(message).toContain("لعبة أطفال");
     expect(message).not.toContain("850");
     removeInquiryProduct(item.id);
@@ -34,8 +34,12 @@ describe("WhatsApp inquiry basket", () => {
     expect(addInquiryProduct(second)).toBe(true);
     const url = buildBulkInquiryUrl(getInquiryItems(), "201555570269")!;
     const message = new URL(url).searchParams.get("text")!;
-    expect(message).toContain("1. لعبة أطفال — كود: OMR-RAW-001");
-    expect(message).toContain("2. مطبخ Home Chef — كود: OMR-IG-HC-104");
+    expect(message).toContain("1. لعبة أطفال");
+    expect(message).toContain("2. مطبخ Home Chef");
+    // كود الصنف الداخلي لا يُرسل في رسالة العميل.
+    expect(message).not.toContain("كود");
+    expect(message).not.toContain("OMR-RAW-001");
+    expect(message).not.toContain("OMR-IG-HC-104");
     expect(message).toContain("عمران تويز");
     expect(message).not.toContain("1850");
   });

@@ -14,10 +14,10 @@ export default function BrandHeader() {
   const whatsappUrl = number
     ? `https://wa.me/${number}?text=${encodeURIComponent(whatsappMessage)}`
     : null;
-  const navClass = (active: boolean, popup = false) => `min-h-11 items-center rounded-xl px-3 transition ${
+  const navClass = (active: boolean) => `min-h-11 items-center rounded-xl px-3 transition ${
     active
-      ? popup ? "bg-[#f7effb] text-[#542170]" : "bg-brand-navy text-white shadow-sm"
-      : popup ? "text-[#6b278f] hover:bg-[#f7effb] hover:text-[#542170]" : "text-brand-navy hover:bg-brand-sky hover:text-brand-blue"
+      ? "bg-brand-navy text-white shadow-sm"
+      : "text-brand-navy hover:bg-brand-sky hover:text-brand-blue"
   }`;
 
   return (
@@ -66,21 +66,14 @@ export default function BrandHeader() {
           >
             لعب الأطفال
           </a>
+          {/* الجملة B2B عنصر أساسي في الهيدر على الموبايل أيضًا، لا داخل قائمة «المزيد». */}
+          <a href="/#b2b" className={`inline-flex ${navClass(false)}`}>الجملة B2B</a>
           <a href="/#categories" className={`hidden xl:inline-flex ${navClass(false)}`}>الأقسام</a>
-          <a href="/#b2b" className={`hidden xl:inline-flex ${navClass(false)}`}>الجملة B2B</a>
-          <a
-            href="/popup"
-            className={`inline-flex ${navClass(isPopup, true)} font-black`}
-            aria-current={isPopup ? "page" : undefined}
-          >
-            POP UP
-          </a>
           <a href="/#branches" className={`hidden xl:inline-flex ${navClass(false)}`}>الفروع</a>
           <details className="premium-mobile-nav xl:hidden">
             <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-xl px-3 text-brand-navy">المزيد</summary>
             <div className="premium-mobile-nav-links">
               <a href="/#categories">الأقسام</a>
-              <a href="/#b2b">الجملة B2B</a>
               <a href="/#branches">الفروع</a>
             </div>
           </details>

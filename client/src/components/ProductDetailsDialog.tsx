@@ -5,6 +5,8 @@ import { ProductImage } from "@/components/ProductImage";
 import { ProductSpecifications } from "@/components/ProductSpecifications";
 import { CatalogBreadcrumbs } from "@/components/CatalogBreadcrumbs";
 import { buildWhatsAppUrl } from "@/lib/productFormat";
+import { productPagePath } from "@shared/productPaths";
+import { setProductDialogOpen } from "@/lib/overlayState";
 import { productColorHex } from "@/lib/productColors";
 import { nonColorProductOptions, productColors } from "@/lib/productOptions";
 import { trackWhatsAppInquiry } from "@/lib/analytics";
@@ -54,6 +56,12 @@ export function ProductDetailsDialog({
 
   const isOpen = Boolean(product);
 
+  // شريط الاستفسار العائم يختفي أثناء فتح النافذة حتى لا يغطي أزرارها على الموبايل.
+  useEffect(() => {
+    setProductDialogOpen(isOpen);
+    return () => setProductDialogOpen(false);
+  }, [isOpen]);
+
   useEffect(() => {
     if (product) lastProductIdRef.current = product.id;
   }, [product?.id]);
@@ -83,7 +91,10 @@ export function ProductDetailsDialog({
   const waUrl = buildWhatsAppUrl(product, {
     selectedColor,
     selectedOptions,
-    pageUrl: typeof window === "undefined" ? undefined : window.location.href,
+    // الرابط الثابت المقروء للمنتج، لا عنوان الصفحة الحالي ولا المعرّف الداخلي.
+    pageUrl: typeof window === "undefined"
+      ? undefined
+      : `${window.location.origin}${productPagePath(product, window.location.pathname.startsWith("/popup") ? "popup" : "toys")}`,
   });
 
   const handleWhatsAppClick = () => {
@@ -154,10 +165,6 @@ export function ProductDetailsDialog({
                 {product.name}
               </h2>
               <dl className="grid grid-cols-2 gap-2 rounded-2xl border border-brand-border bg-white p-3 sm:p-4">
-                <div className="min-w-0">
-                  <dt className="text-[11px] font-bold text-brand-muted">كود المنتج</dt>
-                  <dd className="mt-1 truncate text-xs font-extrabold text-brand-navy" dir="ltr">{product.sku || product.id}</dd>
-                </div>
                 <div className="min-w-0">
                   <dt className="text-[11px] font-bold text-brand-muted">التوفر</dt>
                   <dd className={`mt-1 text-xs font-extrabold ${product.availability === "unavailable" ? "text-brand-red" : "text-brand-navy"}`}>
@@ -304,7 +311,6 @@ export function ProductDetailsDialog({
                         </span>
                         <span className="block px-2 py-2">
                           <span className="line-clamp-2 block min-h-8 text-[11px] font-extrabold leading-4 text-brand-ink">{item.name}</span>
-                          <span className="mt-1 block truncate text-[10px] font-bold text-brand-muted" dir="ltr">SKU: {item.sku || item.id}</span>
                         </span>
                       </button>
                     ))}

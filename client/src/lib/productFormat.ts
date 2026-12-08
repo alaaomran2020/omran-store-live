@@ -2,7 +2,7 @@ import type { Product } from "@shared/products";
 import { SOCIAL_EMBED_CONFIG } from "@/lib/socialEmbeds";
 import { SITE_ORIGIN } from "@shared/site";
 import { isPopUpProduct, type ProductCatalog } from "@shared/productCatalog";
-import { productPagePath } from "@shared/productPaths";
+import { productPagePath, type ProductSegmentSource } from "@shared/productPaths";
 
 /**
  * Omran Trading Company — product display + WhatsApp assisted-selling helpers.
@@ -61,8 +61,6 @@ export function buildWhatsAppUrl(
   const number = (options.number ?? whatsappNumber()).replace(/[^\d]/g, "");
   if (!number) return null;
 
-  const productId = (product as { id?: string }).id?.trim() || "";
-  const sku = (product as { sku?: string | null }).sku?.trim() || "";
   const category = (product as { category?: string }).category?.trim() || "";
   const isRamadan = category === "ramadan-lanterns" || category === "رمضان";
   const selectedColor = options.selectedColor?.trim() || "";
@@ -75,7 +73,7 @@ export function buildWhatsAppUrl(
     const pid = (product as { id?: string }).id;
     if (pid) {
       try {
-        pageUrl = productPermalink(pid, undefined, isPopUpProduct({ category }) ? "popup" : "toys");
+        pageUrl = productPermalink({ id: pid, name: product.name }, undefined, isPopUpProduct({ category }) ? "popup" : "toys");
         if (
           pageUrl.startsWith("?") &&
           typeof window !== "undefined" &&
@@ -101,7 +99,6 @@ export function buildWhatsAppUrl(
     "",
     selectedColor ? `اللون المختار: ${selectedColor}` : null,
     ...structuredSelections.map(([name, value]) => `${name}: ${value}`),
-    `الكود: ${sku || productId}`,
     category ? `التصنيف: ${category}` : null,
     pageUrl ? `الرابط: ${pageUrl}` : null,
     isRamadan
@@ -112,7 +109,11 @@ export function buildWhatsAppUrl(
   return `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-/** رابط مباشر لبطاقة منتج (يفتح نافذة التفاصيل عند الزيارة). */
-export function productPermalink(productId: string, origin: string = SITE_ORIGIN, catalog: ProductCatalog = "toys"): string {
-  return origin.replace(new RegExp("/+$"), "") + productPagePath(productId, catalog);
+/** رابط مباشر لبطاقة منتج (يفتح نافذة التفاصيل عند الزيارة) — بمقطع مقروء من الاسم. */
+export function productPermalink(
+  product: ProductSegmentSource | string,
+  origin: string = SITE_ORIGIN,
+  catalog: ProductCatalog = "toys"
+): string {
+  return origin.replace(new RegExp("/+$"), "") + productPagePath(product, catalog);
 }

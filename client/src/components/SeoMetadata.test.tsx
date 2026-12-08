@@ -9,7 +9,8 @@ import {
   SeoMetadata,
   setRobotsMeta,
 } from "./SeoMetadata";
-import { HOME_DESCRIPTION, HOME_TITLE, SITE_ORIGIN } from "@shared/site";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_ORIGIN, SOCIAL_FALLBACK_IMAGE } from "@shared/site";
+import { productPagePath } from "@shared/productPaths";
 
 // ---------------------------------------------------------------------------
 // helpers
@@ -77,6 +78,20 @@ function productJsonLd(): Record<string, unknown> {
   return graph.find(node => (node["@type"] as string) === "WebPage")!;
 }
 
+function productSchema(): Record<string, unknown> {
+  const script = document.getElementById("omran-product-jsonld");
+  expect(script, "product JSON-LD script missing").toBeTruthy();
+  const parsed = JSON.parse((script as HTMLScriptElement).textContent ?? "{}") as Record<string, unknown>;
+  const graph = parsed["@graph"] as Record<string, unknown>[];
+  const node = graph.find(item => (item["@type"] as string) === "Product");
+  expect(node, "Product node missing").toBeTruthy();
+  return node!;
+}
+
+function productUrl(product: { id: string; name: string }, catalog: "toys" | "popup" = "toys"): string {
+  return `${SITE_ORIGIN}${productPagePath(product, catalog)}`;
+}
+
 function breadcrumbJsonLd(): Record<string, unknown> {
   const script = document.getElementById("omran-product-jsonld");
   const parsed = JSON.parse((script as HTMLScriptElement).textContent ?? "{}") as Record<string, unknown>;
@@ -106,12 +121,12 @@ describe("SeoMetadata — metadata الصفحة", () => {
     expect(metaContent("description", "name")).toBe(HOME_DESCRIPTION);
     expect(metaContent("og:type")).toBe("website");
     expect(metaContent("og:url")).toBe(`${SITE_ORIGIN}/`);
-    expect(metaContent("og:image")).toBe(`${SITE_ORIGIN}/brand/logo.png`);
+    expect(metaContent("og:image")).toBe(SOCIAL_FALLBACK_IMAGE);
     expect(metaContent("og:locale")).toBe("ar_EG");
     expect(metaContent("og:site_name")).toBe("شركة عمران التجارية");
     expect(metaContent("twitter:card", "name")).toBe("summary_large_image");
     expect(metaContent("twitter:title", "name")).toBe(HOME_TITLE);
-    expect(metaContent("twitter:image", "name")).toBe(`${SITE_ORIGIN}/brand/logo.png`);
+    expect(metaContent("twitter:image", "name")).toBe(SOCIAL_FALLBACK_IMAGE);
     // indexable افتراضيًا: لا meta robots.
     expect(metaContent("robots", "name")).toBeNull();
   });
@@ -151,10 +166,10 @@ describe("ProductStructuredData — منتج", () => {
     render(<ProductStructuredData product={product} catalogPath="/products" />);
 
     expect(document.title).toBe(`${product.name} | عمران تويز`);
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/products/p/${product.id}`);
+    expect(currentCanonical()).toBe(productUrl(product));
     expect(metaContent("robots", "name")).toBe("index,follow");
     expect(metaContent("og:type")).toBe("product");
-    expect(metaContent("og:url")).toBe(`${SITE_ORIGIN}/products/p/${product.id}`);
+    expect(metaContent("og:url")).toBe(productUrl(product));
     expect(metaContent("og:image")).toBe(`${SITE_ORIGIN}/products/processed/test-main.webp`);
     expect(metaContent("twitter:image", "name")).toBe(`${SITE_ORIGIN}/products/processed/test-main.webp`);
   });
@@ -163,30 +178,49 @@ describe("ProductStructuredData — منتج", () => {
     const product = makeProduct();
     render(<ProductStructuredData product={product} catalogPath="/products" />);
 
-    const schema = productJsonLd();
+    const page = productJsonLd();
+    const schema = productSchema();
     expect(schema.name).toBe(product.name);
-    expect(schema.url).toBe(`${SITE_ORIGIN}/products/p/${product.id}`);
-    expect(schema).not.toHaveProperty("sku");
+    expect(schema.url).toBe(productUrl(product));
+    expect(schema["@id"]).toBe(`${productUrl(product)}#product`);
     expect(schema.description).toContain(product.description);
-    expect(schema).not.toHaveProperty("brand");
-    expect(schema.primaryImageOfPage).toEqual({ "@type": "ImageObject", contentUrl: `${SITE_ORIGIN}/products/processed/test-main.webp` });
+    // sku من نموذج البيانات؛ المعرّف الداخلي لا يُعرض للعميل لكنه يُعلن للآلات.
+    expect(schema.sku).toBe(product.sku);
+    expect(schema.image).toEqual([
+      `${SITE_ORIGIN}/products/processed/test-main.webp`,
+      `${SITE_ORIGIN}/products/processed/test-2.webp`,
+    ]);
+    expect(schema.brand).toEqual({ "@type": "Brand", name: product.brand });
+    expect(schema).not.toHaveProperty("aggregateRating");
+    expect(schema).not.toHaveProperty("review");
+    expect(page.mainEntity).toEqual({ "@id": `${productUrl(product)}#product` });
+    expect(page.primaryImageOfPage).toEqual({ "@type": "ImageObject", contentUrl: `${SITE_ORIGIN}/products/processed/test-main.webp` });
   });
 
-  it("لا ينشئ price/offer/availability/rating مطلقًا (سياسة بدون سعر)", () => {
+  it("Offer بعملة EGP بدون حقل price، ولا تقييمات ولا توفر مخترع", () => {
     render(<ProductStructuredData product={makeProduct({ price: 850 })} catalogPath="/products" />);
     const text = document.getElementById("omran-product-jsonld")!.textContent ?? "";
-    const schema = productJsonLd();
+    const schema = productSchema();
+    const offer = schema.offers as Record<string, unknown>;
 
-    expect(schema).not.toHaveProperty("offers");
-    expect(schema).not.toHaveProperty("price");
-    expect(schema).not.toHaveProperty("priceCurrency");
-    expect(schema).not.toHaveProperty("availability");
+    expect(offer["@type"]).toBe("Offer");
+    expect(offer.priceCurrency).toBe("EGP");
+    expect(offer).not.toHaveProperty("price");
+    // السعر 850 موجود في نموذج البيانات ولا يُنشر في أي شكل.
+    expect(text).not.toContain("850");
+    expect(text).not.toContain("\"price\"");
+    expect(offer).not.toHaveProperty("availability");
+    expect(text).not.toContain("InStock");
     expect(schema).not.toHaveProperty("aggregateRating");
     expect(schema).not.toHaveProperty("review");
     expect(schema).not.toHaveProperty("gtin");
     expect(schema).not.toHaveProperty("mpn");
-    expect(text).not.toContain("InStock");
-    expect(text).not.toContain("\"price\"");
+  });
+
+  it("التوفر الموثق يُترجم إلى schema.org ويظهر داخل الـOffer", () => {
+    render(<ProductStructuredData product={makeProduct({ availability: "preorder" })} catalogPath="/products" />);
+    const offer = productSchema().offers as Record<string, unknown>;
+    expect(offer.availability).toBe("https://schema.org/PreOrder");
   });
 
   it("يحذف أي سعر جملة بالخطأ من وصف SEO والمشاركة والبيانات المهيكلة", () => {
@@ -198,7 +232,7 @@ describe("ProductStructuredData — منتج", () => {
     expect(description).toContain("سماعة مناسبة للهدايا");
     for (const value of [description, metaContent("og:description") ?? "",
       metaContent("twitter:description", "name") ?? "",
-      JSON.stringify(productJsonLd())]) {
+      document.getElementById("omran-product-jsonld")!.textContent ?? ""]) {
       expect(value).not.toContain("سعر الجملة");
       expect(value).not.toContain("150 جنيه");
     }
@@ -217,7 +251,7 @@ describe("ProductStructuredData — منتج", () => {
     expect(items[1].name).toBe("لعب الأطفال");
     expect(items[1].item).toBe(`${SITE_ORIGIN}/products`);
     expect(items[2].name).toBe(product.name);
-    expect(items[2].item).toBe(`${SITE_ORIGIN}/products/p/${product.id}`);
+    expect(items[2].item).toBe(productUrl(product));
   });
 });
 
@@ -227,12 +261,12 @@ describe("ProductStructuredData — دورة الحياة (stale state)", () => 
     const productB = makeProduct({ id: "OMR-B", name: "منتج ثانٍ", processedImage: "/b.webp", image: "/b.webp", galleryImages: [] });
 
     const { rerender } = render(<ProductStructuredData product={productA} catalogPath="/products" />);
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/products/p/OMR-A`);
+    expect(currentCanonical()).toBe(productUrl(productA));
 
     rerender(<ProductStructuredData product={productB} catalogPath="/products" />);
 
     expect(document.title).toBe(`${productB.name} | عمران تويز`);
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/products/p/OMR-B`);
+    expect(currentCanonical()).toBe(productUrl(productB));
     expect(metaContent("og:image")).toBe(`${SITE_ORIGIN}/b.webp`);
     expect(metaContent("og:title")).toBe(`${productB.name} | عمران تويز`);
 
@@ -240,7 +274,9 @@ describe("ProductStructuredData — دورة الحياة (stale state)", () => 
     expect(scripts).toHaveLength(1);
     const text = document.getElementById("omran-product-jsonld")!.textContent ?? "";
     expect(text).not.toContain("OMR-A");
-    expect(text).toContain("OMR-B");
+    expect(text).not.toContain("منتج أول");
+    expect(text).toContain(productB.name);
+    expect(text).toContain(productB.sku!);
   });
 
   it("إغلاق المنتج يعيد metadata الصفحة ولا يترك JSON-LD", () => {
@@ -248,7 +284,7 @@ describe("ProductStructuredData — دورة الحياة (stale state)", () => 
     const product = makeProduct();
     const dialog = render(<ProductStructuredData product={product} catalogPath="/products" />);
 
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/products/p/${product.id}`);
+    expect(currentCanonical()).toBe(productUrl(product));
 
     dialog.unmount();
 
@@ -269,10 +305,10 @@ describe("ProductStructuredData — دورة الحياة (stale state)", () => 
 
     const pageProducts = render(<SeoMetadata path="/products" title="لعب أطفال | شركة عمران التجارية" description="d" />);
     const a = render(<ProductStructuredData product={productA} catalogPath="/products" />);
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/products/p/OMR-A`);
+    expect(currentCanonical()).toBe(productUrl(productA));
 
     a.rerender(<ProductStructuredData product={productB} catalogPath="/products" />);
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/products/p/OMR-B`);
+    expect(currentCanonical()).toBe(productUrl(productB));
 
     // بحث/فلتر → noindex (كما تفعل صفحة الكتالوج).
     a.unmount();
@@ -285,7 +321,7 @@ describe("ProductStructuredData — دورة الحياة (stale state)", () => 
     const popup = render(<SeoMetadata path="/popup" title="POP UP – Gifts & Balloons | شركة عمران التجارية" description="p" />);
     const popupProduct = makeProduct({ id: "POP-X", name: "بالونات معدنية", category: "بالونات", brand: null, sku: null });
     const popupDialog = render(<ProductStructuredData product={popupProduct} catalogPath="/popup" />);
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/popup/p/POP-X`);
+    expect(currentCanonical()).toBe(productUrl(popupProduct, "popup"));
     expect(metaContent("robots", "name")).toBe("index,follow");
     expect(document.title).toBe(`${popupProduct.name} | POP UP`);
 
@@ -308,7 +344,7 @@ describe("POP UP isolation", () => {
     const product = makeProduct({ id: "POP-X", name: "بالونات معدنية", category: "بالونات" });
     const { unmount } = render(<ProductStructuredData product={product} catalogPath="/popup" />);
 
-    expect(currentCanonical()).toBe(`${SITE_ORIGIN}/popup/p/POP-X`);
+    expect(currentCanonical()).toBe(productUrl(product, "popup"));
     expect(document.title).toBe(`${product.name} | POP UP`);
     const items = breadcrumbJsonLd().itemListElement as Record<string, unknown>[];
     expect(items[1].name).toBe("POP UP");
@@ -362,16 +398,16 @@ describe("publication gate وfallbacks", () => {
     const product = makeProduct({ processedImage: null, image: null, galleryImages: [] });
     render(<ProductStructuredData product={product} catalogPath="/products" />);
 
-    expect(metaContent("og:image")).toBe(`${SITE_ORIGIN}/brand/logo.png`);
-    expect(metaContent("twitter:image", "name")).toBe(`${SITE_ORIGIN}/brand/logo.png`);
+    expect(metaContent("og:image")).toBe(SOCIAL_FALLBACK_IMAGE);
+    expect(metaContent("twitter:image", "name")).toBe(SOCIAL_FALLBACK_IMAGE);
     expect(productJsonLd()).not.toHaveProperty("primaryImageOfPage");
   });
 
-  it("بدون SKU/brand: لا حقول فارغة في JSON-LD", () => {
+  it("بدون SKU/brand: sku يسقط على المعرّف الداخلي ولا تُضاف حقول فارغة", () => {
     const product = makeProduct({ sku: null, brand: null });
     render(<ProductStructuredData product={product} catalogPath="/products" />);
-    const schema = productJsonLd();
-    expect(schema).not.toHaveProperty("sku");
+    const schema = productSchema();
+    expect(schema.sku).toBe(product.id);
     expect(schema).not.toHaveProperty("brand");
     const text = document.getElementById("omran-product-jsonld")!.textContent ?? "";
     expect(text).not.toContain("null");
@@ -393,7 +429,7 @@ describe("أمان الـURLs والـserialization", () => {
       const { unmount } = render(
         <ProductStructuredData product={makeProduct({ processedImage: bad, image: bad, galleryImages: [] })} catalogPath="/products" />
       );
-      expect(metaContent("og:image"), bad).toBe(`${SITE_ORIGIN}/brand/logo.png`);
+      expect(metaContent("og:image"), bad).toBe(SOCIAL_FALLBACK_IMAGE);
       expect(productJsonLd()).not.toHaveProperty("primaryImageOfPage");
       unmount();
     }

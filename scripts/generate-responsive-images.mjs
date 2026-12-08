@@ -3,7 +3,9 @@ import { dirname, extname, join, relative } from "node:path";
 import sharp from "sharp";
 
 const ROOT = "public/products/processed";
-const WIDTHS = [320, 640, 960];
+// نفس عروض `srcset` في ProductImage: يجب أن يوجد كل عرض مُعلَن، وإلا 404
+// للنسخة الصغيرة ورجوع إلى الصورة الكاملة (سبب تحميل 1400px لعرض 64px).
+const WIDTHS = [320, 480, 640, 960];
 const VARIANT_RE = /-(320|640|960)\.webp$/i;
 
 async function walk(dir) {

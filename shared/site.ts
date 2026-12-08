@@ -20,8 +20,8 @@ export const POPUP_NAME = "POP UP";
 
 export const SITE_LOCALE = "ar_EG";
 
-/** صورة المشاركة/الافتراضية — asset موجود فعلًا في public/brand/. */
-export const SOCIAL_FALLBACK_IMAGE = `${SITE_ORIGIN}/brand/logo.png`;
+/** صورة المشاركة الافتراضية 1200×630 — مبنية من شعار العلامة الأصلي كما هو. */
+export const SOCIAL_FALLBACK_IMAGE = `${SITE_ORIGIN}/brand/og-share-1200x630.jpg`;
 
 /** عنوان ووصف الصفحة الرئيسية (fallback العام في الـSPA + صفحة /). */
 export const HOME_TITLE = "لعب أطفال وهدايا في طنطا | عمران تويز - شركة عمران التجارية";

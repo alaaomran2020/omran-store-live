@@ -3,8 +3,9 @@ import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
 import { writeSitemap, generateSitemapData } from "./scripts/sitemap-generate-core.mjs";
-import { renderStaticSeoShell, renderProductSeoShell, renderCatalogDiscoveryShell, selectHomeDiscoveryProducts } from "./scripts/static-seo-shell.mjs";
+import { renderStaticSeoShell, renderProductSeoShell, renderProductRedirectShell, renderCatalogDiscoveryShell, selectHomeDiscoveryProducts } from "./scripts/static-seo-shell.mjs";
 import { isPopUpProduct } from "./shared/productCatalog";
+import { legacyProductRedirects, productPagePath, productSlug } from "./shared/productPaths";
 import { OPENING_PROFILE } from "./shared/openingProfile";
 import {
   defineConfig,
@@ -353,19 +354,25 @@ function vitePluginSpaRouteShells(): Plugin {
       const toys = products.filter(product => !isPopUpProduct(product));
       const popup = products.filter(product => isPopUpProduct(product));
       const homeProducts = selectHomeDiscoveryProducts(toys, popup);
-      fs.writeFileSync(indexPath, renderCatalogDiscoveryShell(shell, homeProducts, "home"), "utf8");
+      fs.writeFileSync(indexPath, renderCatalogDiscoveryShell(shell, homeProducts, "home", productSlug), "utf8");
       for (const route of SPA_ROUTES) {
         const target = path.join(outDir, ...route.slice(1).split("/")) + ".html";
         fs.mkdirSync(path.dirname(target), { recursive: true });
         let html = renderStaticSeoShell(shell, route);
-        if (route === "/products") html = renderCatalogDiscoveryShell(html, toys, "toys");
-        if (route === "/popup") html = renderCatalogDiscoveryShell(html, popup, "popup");
+        if (route === "/products") html = renderCatalogDiscoveryShell(html, toys, "toys", productSlug);
+        if (route === "/popup") html = renderCatalogDiscoveryShell(html, popup, "popup", productSlug);
         fs.writeFileSync(target, html, "utf8");
       }
       // Same vetted snapshot and publication gate used by sitemap and storefront.
+      // كل منتج يُكتب على رابطه المقروء (`<اسم المنتج>`)، ويبقى رابطه القديم
+      // بالمعرّف الداخلي يعمل كتحويل دائم إلى الرابط المقروء.
+      let legacyShells = 0;
       for (const product of products) {
         const isPopup = isPopUpProduct(product);
-        const target = path.join(outDir, isPopup ? "popup" : "products", "p", product.id + ".html");
+        const catalog = isPopup ? "popup" : "toys";
+        const section = isPopup ? "popup" : "products";
+        const segment = productSlug(product);
+        const target = path.join(outDir, section, "p", segment + ".html");
         fs.mkdirSync(path.dirname(target), { recursive: true });
         const sameCatalog = isPopup ? popup : toys;
         const relatedInCategory = sameCatalog.filter(other =>
@@ -374,14 +381,30 @@ function vitePluginSpaRouteShells(): Plugin {
         const related = (relatedInCategory.length ? relatedInCategory :
           sameCatalog.filter(other => other.id !== product.id)).slice(0, 4);
         fs.writeFileSync(target,
-          renderProductSeoShell(shell, product, isPopup ? "popup" : "toys", related), "utf8");
+          renderProductSeoShell(shell, product, catalog, related, productSlug), "utf8");
+        if (segment !== product.id) {
+          const legacyTarget = path.join(outDir, section, "p", product.id + ".html");
+          fs.writeFileSync(legacyTarget,
+            renderProductRedirectShell(productPagePath(product, catalog), product.name), "utf8");
+          legacyShells += 1;
+        }
       }
-      console.log(`[product-shells] ${products.length} approved products`);
+      console.log(`[product-shells] ${products.length} approved products, ${legacyShells} legacy redirects`);
       fs.writeFileSync(path.join(outDir, "404.html"), renderStaticSeoShell(shell, "/404"), "utf8");
       // The only dynamic pathname in the SPA is the admin product editor.
+      // أروابط المنتجات القديمة بالمعرّف الداخلي تُحوَّل 301 إلى الرابط المقروء،
+      // فلا ينكسر أي رابط قديم (مواقع/واتساب/جوجل) ولا يُفهرس المعرّف.
+      const legacyRedirects = [
+        ...legacyProductRedirects(toys, "toys"),
+        ...legacyProductRedirects(popup, "popup"),
+      ];
       fs.writeFileSync(
         path.join(outDir, "_redirects"),
-        "/admin/products/* /admin/products 200\n",
+        [
+          "/admin/products/* /admin/products 200",
+          ...legacyRedirects.map(({ from, to }) => `${from} ${to} 301`),
+          "",
+        ].join("\n"),
         "utf8"
       );
     },

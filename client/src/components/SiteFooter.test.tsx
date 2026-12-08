@@ -11,14 +11,22 @@ describe("SiteFooter", () => {
     expect(FOOTER_NAVIGATION).toEqual([
       { label: "الرئيسية", href: "/" },
       { label: "لعب الأطفال", href: "/products" },
-      { label: "POP UP", href: "/popup" },
       { label: "مزايا وعروض", href: "/rewards" },
     ]);
   });
 
-  it("يفعّل رابط POP UP داخل الفوتر بعد اعتماد الصفحة", () => {
+  it("يُخرج POP UP من تنقل الفوتر بينما القسم بلا منتجات منشورة (المسار يظل متاحًا)", () => {
     render(<SiteFooter />);
-    expect(screen.getByRole("link", { name: "POP UP" }).getAttribute("href")).toBe("/popup");
+    expect(screen.queryByRole("link", { name: "POP UP" })).toBeNull();
+    expect(FOOTER_NAVIGATION.map(link => link.href as string)).not.toContain("/popup");
+  });
+
+  it("روابط الحسابات الرسمية تشير إلى @omran_for_toys_gifts لا الحساب المهجور", () => {
+    render(<SiteFooter />);
+    const instagram = screen.getByRole("link", { name: /Instagram/ });
+    expect(instagram.getAttribute("href")).toBe("https://www.instagram.com/omran_for_toys_gifts/");
+    const footerHtml = screen.getByRole("contentinfo").innerHTML;
+    expect(footerHtml).not.toContain("instagram.com/omrantoys.store");
   });
 
   it("يعرض السنة الحالية واسم شركة عمران التجارية", () => {

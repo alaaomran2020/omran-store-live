@@ -66,7 +66,8 @@ describe("20 November 2026 intake publication", () => {
     expect(newlyPublished).toHaveLength(15);
     expect(new Set(newlyPublished.map(product => product.id)).size).toBe(15);
     for (const product of newlyPublished) {
-      expect(product.image).toMatch(/^\/products\/processed\/toys-20261120\/product-\d{2}-original\.jpg$/);
+      // الصور صارت WebP مضغوطة بعرض أقصى 1200px بدل JPEG أصلية.
+      expect(product.image).toMatch(/^\/products\/processed\/toys-20261120\/product-\d{2}-main\.webp$/);
       expect(product.reviewReason).toBeNull();
       expect(product.price).toBeNull();
     }
