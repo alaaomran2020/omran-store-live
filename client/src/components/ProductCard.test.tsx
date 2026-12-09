@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { Product } from "@/lib/productsClient";
 import { ProductCard } from "./ProductCard";
+import { productPagePath } from "@shared/productPaths";
 
 const SPECIFICATIONS: Product["specifications"] = {
   productLengthCm: null, productWidthCm: null, productHeightCm: null,
@@ -55,10 +56,10 @@ describe("ProductCard — روابط crawlable", () => {
     render(<ProductCard product={makeProduct()} onOpenDetails={vi.fn()} />);
 
     const detailsLink = screen.getByRole("link", { name: "عرض تفاصيل مطبخ ألعاب للأطفال" });
-    expect(detailsLink.getAttribute("href")).toBe("/products/p/OMR-CARD-1");
+    expect(detailsLink.getAttribute("href")).toBe(productPagePath(makeProduct(), "toys"));
 
     const infoLink = screen.getByRole("link", { name: "التفاصيل" });
-    expect(infoLink.getAttribute("href")).toBe("/products/p/OMR-CARD-1");
+    expect(infoLink.getAttribute("href")).toBe(productPagePath(makeProduct(), "toys"));
   });
 
   it("منتج POP UP يشير إلى /popup ولا يتسرب إلى /products", () => {
@@ -66,7 +67,7 @@ describe("ProductCard — روابط crawlable", () => {
     render(<ProductCard product={product} onOpenDetails={vi.fn()} />);
 
     const detailsLink = screen.getByRole("link", { name: "عرض تفاصيل بالونات معدنية" });
-    expect(detailsLink.getAttribute("href")).toBe("/popup/p/POP-C1");
+    expect(detailsLink.getAttribute("href")).toBe(productPagePath(product, "popup"));
   });
 
   it("الضغط يفتح التفاصيل برمجياً بدون تنقل كامل (يحافظ على سلوك الـSPA)", () => {
@@ -80,12 +81,12 @@ describe("ProductCard — روابط crawlable", () => {
     expect(window.location.href).toBe(before);
   });
 
-  it("يعرض كود الصنف مرة واحدة وزر إضافة لقائمة الاستفسار", () => {
+  it("لا يعرض كود الصنف الداخلي ويحتفظ بزر إضافة لقائمة الاستفسار", () => {
     render(<ProductCard product={makeProduct()} onOpenDetails={vi.fn()} />);
-    expect(screen.getByText("كود الصنف:")).toBeTruthy();
+    expect(screen.queryByText("كود الصنف:")).toBeNull();
+    expect(screen.queryByText(/SKU-C1/)).toBeNull();
+    expect(screen.queryByRole("button", { name: /نسخ كود الصنف/ })).toBeNull();
     expect(screen.getByRole("button", { name: "أضف للاستفسار" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /نسخ كود الصنف/ })).toBeTruthy();
-    expect(screen.queryByText("SKU: SKU-C1")).toBeNull();
   });
 
   it("رابط واتساب يظل يعمل ويشير للرابط الثابت للمنتج", () => {
@@ -96,6 +97,8 @@ describe("ProductCard — روابط crawlable", () => {
     const waLink = screen.getByRole("link", { name: "اسأل عن السعر" });
     const href = waLink.getAttribute("href") ?? "";
     expect(href).toContain("wa.me/201000000000");
-    expect(decodeURIComponent(href)).toContain("/products/p/OMR-CARD-1");
+    expect(decodeURIComponent(href)).toContain("/products/p/");
+    expect(href).toContain(encodeURIComponent(productPagePath(makeProduct(), "toys")));
+    expect(decodeURIComponent(href)).not.toContain("OMR-CARD-1");
   });
 });

@@ -17,6 +17,7 @@
 
 import { useEffect } from "react";
 import type { Product } from "@/lib/productsClient";
+import type { ProductCatalog } from "@shared/productCatalog";
 import { displayCategoryName } from "@shared/taxonomy";
 import { resolveProductMetaDescription } from "@shared/productMetaDescriptions";
 import { isPubliclyVisible } from "@shared/products";
@@ -124,6 +125,14 @@ export function buildPageTitle(primary: string, suffix: string, maxLength: numbe
 }
 
 const JSON_LD_PRODUCT_ID = "omran-product-jsonld";
+
+/** تحويل حالة التوفر الموثقة إلى مفردات schema.org — "غير معروفة" لا تُدَّعى. */
+const SCHEMA_AVAILABILITY: Record<Product["availability"], string | null> = {
+  available: "https://schema.org/InStock",
+  unavailable: "https://schema.org/OutOfStock",
+  preorder: "https://schema.org/PreOrder",
+  unknown: null,
+};
 
 type HeadSnapshot = {
   title: string;
@@ -279,9 +288,10 @@ function serializeJsonLd(data: unknown): string {
 /**
  * Product SEO: title/description/canonical/OG + Product JSON-LD + BreadcrumbList.
  *
- * - يعرض البيانات الحقيقية فقط (name/description/sku/brand/category/images).
- * - بدون offer/price/availability/aggregateRating/review — لا بيانات موثقة لها.
- * - بوابte النشر المعتمدة: active + PUBLISHED + PASS (fail-closed).
+ * - يعرض البيانات الحقيقية فقط (name/description/sku/images/category/brand إن وُجدت).
+ * - Offer بعملة EGP وتوفر موثق، وبدون حقل price: المتجر لا ينشر أسعارًا.
+ * - بدون aggregateRating/review — لا بيانات موثقة لها.
+ * - بوابات النشر المعتمدة: active + PUBLISHED + PASS (fail-closed).
  */
 export function ProductStructuredData({
   product,
@@ -300,7 +310,8 @@ export function ProductStructuredData({
     if (!id) return;
 
     const catalogLabel = productCatalogLabel(catalogPath);
-    const productUrl = `${SITE_ORIGIN}${productPagePath(id, catalogPath === "/popup" ? "popup" : "toys")}`;
+    const catalog: ProductCatalog = catalogPath === "/popup" ? "popup" : "toys";
+    const productUrl = `${SITE_ORIGIN}${productPagePath(product, catalog)}`;
     const categoryDisplay = product.category ? displayCategoryName(product.category) : "";
 
     const images = Array.from(
@@ -337,8 +348,8 @@ export function ProductStructuredData({
     setCanonical(productUrl);
     ensureMeta("og:url", productUrl);
 
-    // Price enquiry only: mark up a descriptive WebPage, not an ineligible
-    // Merchant Product/Offer or unverifiable review/rating.
+    // Price enquiry only: the store publishes no price, so the Offer declares
+    // currency + availability and deliberately carries no price value.
     const pageSchema: Record<string, unknown> = {
       "@type": "WebPage",
       "@id": `${productUrl}#webpage`,
@@ -346,13 +357,40 @@ export function ProductStructuredData({
       url: productUrl,
       description,
       inLanguage: "ar-EG",
+      mainEntity: { "@id": `${productUrl}#product` },
     };
     if (images.length) pageSchema.primaryImageOfPage = { "@type": "ImageObject", contentUrl: images[0] };
+
+    const availabilityUrl = SCHEMA_AVAILABILITY[product.availability];
+    const offer: Record<string, unknown> = {
+      "@type": "Offer",
+      "@id": `${productUrl}#offer`,
+      url: productUrl,
+      priceCurrency: "EGP",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: BRAND_NAME },
+    };
+    if (availabilityUrl) offer.availability = availabilityUrl;
+
+    const productSchema: Record<string, unknown> = {
+      "@type": "Product",
+      "@id": `${productUrl}#product`,
+      name: product.name,
+      url: productUrl,
+      description,
+      sku: product.sku || id,
+      offers: offer,
+    };
+    if (images.length) productSchema.image = images;
+    if (categoryDisplay) productSchema.category = categoryDisplay;
+    // العلامة التجارية تُذكر فقط إذا وردت في مصدر الكتالوج؛ لا تُستنتج من الاسم.
+    if (product.brand) productSchema.brand = { "@type": "Brand", name: product.brand };
 
     const schema = {
       "@context": "https://schema.org",
       "@graph": [
         pageSchema,
+        productSchema,
         {
           "@type": "BreadcrumbList",
           "@id": `${productUrl}#breadcrumbs`,

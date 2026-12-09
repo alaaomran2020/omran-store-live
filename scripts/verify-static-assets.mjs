@@ -62,24 +62,44 @@ const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 if (!sitemap.includes("<urlset") || sitemap.includes("<!DOCTYPE")) fail("Invalid sitemap XML document");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, "&"));
 if (!urls.length || new Set(urls).size !== urls.length) fail("Empty or duplicated sitemap entries");
+// مسار المنتج صار مقطعًا مقروءًا من الاسم بدل المعرّف الداخلي. المقطع المقبول:
+// حروف عربية/لاتينية وأرقام وشرطة فقط بعد فك الترميز، وبلا نقاط أو شرطة مائلة
+// أو أي رمز يقدر يخرج عن مجلد الملفات الثابتة.
+const PRODUCT_PATH = /^\/(?:products|popup)\/p\/([^/]+)$/;
+const SAFE_SEGMENT = /^[\p{L}\p{N}_-]{1,80}$/u;
+
 for (const raw of urls) {
   let url;
   try { url = new URL(raw); } catch { fail("Invalid sitemap URL: " + raw); }
   if (url.origin !== origin) fail("Foreign sitemap host: " + raw);
   if (/^\/(admin|account|404)(\/|$)/.test(url.pathname)) fail("Private sitemap URL: " + raw);
   if (url.search) fail("Query-string URL in sitemap: " + raw);
+
+  const productMatch = url.pathname.match(PRODUCT_PATH);
+  let decodedPathname = url.pathname;
   if (/^\/(products|popup)\/p\//.test(url.pathname)) {
-    if (!/^\/(products|popup)\/p\/[A-Za-z0-9_-]+$/.test(url.pathname)) fail("Unsafe product path: " + raw);
+    if (!productMatch) fail("Unsafe product path: " + raw);
+    let segment;
+    try { segment = decodeURIComponent(productMatch[1]); } catch { fail("Undecodable product path: " + raw); }
+    if (!SAFE_SEGMENT.test(segment)) fail("Unsafe product path: " + raw);
+    decodedPathname = url.pathname.slice(0, productMatch[0].length - productMatch[1].length) + segment;
   }
-  const staticPath = url.pathname === "/" ? "index.html" : url.pathname.slice(1) + ".html";
-  checkFile(path.join(root, staticPath));
-  const html = fs.readFileSync(path.join(root, staticPath), "utf8");
+
+  const staticPath = decodedPathname === "/" ? "index.html" : decodedPathname.slice(1) + ".html";
+  const resolved = path.resolve(root, staticPath);
+  if (!resolved.startsWith(root + path.sep)) fail("Unsafe sitemap path: " + raw);
+  checkFile(resolved);
+  const html = fs.readFileSync(resolved, "utf8");
   const canonicals = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/gi)];
   if (canonicals.length !== 1 || canonicals[0][1] !== raw) fail("Noncanonical sitemap entry " + raw);
-  if (/^\/(products|popup)\/p\//.test(url.pathname)) {
+  if (productMatch) {
     if (!html.includes("id=\"omran-product-jsonld\"")) fail("Product detail lacks first-response WebPage markup: " + raw);
     if (!html.includes(url.pathname.slice(url.pathname.lastIndexOf("/") + 1))) fail("Product details are missing in initial HTML: " + raw);
-    if (/"@type":"Product"|"@type":"Offer"/.test(html)) fail("Unsupported Merchant Product/Offer markup in price-enquiry shell: " + raw);
+    // سياسة السعر عبر واتساب: Product/Offer مسموحان الآن (للفهم الآلي)، لكن أي
+    // رقم سعر أو تقييم مخترع في الصفحة يظل مرفوضًا.
+    if (/"price"\s*:\s*"?\d/.test(html) || /"priceSpecification"|"aggregateRating"|"review"\s*:/.test(html)) {
+      fail("Invented price or rating markup in price-enquiry shell: " + raw);
+    }
   }
 }
 console.log(`[static-assets] PASS: ${pages.length} HTML shells, ${generatedAssets.size} hashed assets, ${urls.length} sitemap URLs`);

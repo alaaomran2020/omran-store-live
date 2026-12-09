@@ -90,7 +90,7 @@ export function buildBulkInquiryUrl(
   const lines = [
     "السلام عليكم، هذا استفسار من كتالوج عمران تويز (omrantoys.store) عن أسعار وتوفر الأصناف التالية (جملة أو قطاعي):",
     ...selected.slice(0, MAX_INQUIRY_ITEMS).map((item, index) =>
-      `${index + 1}. ${item.name.slice(0, 60)} — كود: ${item.id}`
+      `${index + 1}. ${item.name.slice(0, 60)}`
     ),
     "",
     "ممكن الأسعار والكميات المتاحة وحد طلب الجملة إن وجد؟",

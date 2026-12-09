@@ -400,12 +400,16 @@ footer[dir="rtl"] {
 #featured-products [data-testid="product-card"] img { object-fit: contain; background: white; }
 @media (max-width: 1279px) { .premium-brand-header > .container { gap: .65rem; } }
 @media (max-width: 767px) {
-  .premium-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.25rem; }
+  /* الموبايل: العنوان والوصف يُضغطان حتى يظهر زرّا الهيرو داخل أول شاشة
+     (390×844) بدل نزولهما تحت الطية. */
+  .premium-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 1.25rem; }
   .premium-hero-copy { text-align: center; }
-  .premium-hero-copy h1 { font-size: clamp(2.6rem, 9vw, 3.5rem); }
-  .premium-hero-copy > p { margin-inline: auto; }
-  .premium-hero-copy > div { justify-content: center; }
-  .premium-hero-showcase { border-radius: 1.5rem; padding: 1rem; }
+  .premium-hero-copy h1 { font-size: clamp(1.9rem, 7.4vw, 2.35rem); line-height: 1.3; margin-block: 0.6rem; }
+  .premium-hero-copy > p:first-child { font-size: 0.68rem; }
+  .premium-hero-copy > p { margin-inline: auto; font-size: 0.84rem; line-height: 1.7; }
+  .premium-hero-copy > div { margin-top: 1rem; justify-content: center; }
+  .premium-hero-copy > div a { min-height: 2.75rem; }
+  .premium-hero-showcase { border-radius: 1.5rem; padding: 0.85rem; }
   .premium-brand-header input { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

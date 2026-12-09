@@ -65,7 +65,9 @@ describe("تفاصيل المنتج", () => {
     render(<ProductDetailsDialog product={product} onClose={vi.fn()} />);
 
     const dialog = screen.getByRole("dialog", { name: product.name });
-    expect(within(dialog).getByText("OT-TEST-1")).toBeTruthy();
+    // كود الصنف الداخلي لا يظهر للعميل داخل نافذة التفاصيل.
+    expect(within(dialog).queryByText("OT-TEST-1")).toBeNull();
+    expect(within(dialog).queryByText(/كود/)).toBeNull();
     expect(within(dialog).getByText("متاح للاستفسار")).toBeTruthy();
     expect(within(dialog).getByText("Omran Kids")).toBeTruthy();
     expect(within(dialog).getByText("3–8 سنة")).toBeTruthy();
@@ -74,7 +76,9 @@ describe("تفاصيل المنتج", () => {
 
     const ctas = within(dialog).getAllByRole("link", { name: "اسأل عن السعر والتوفر" }) as HTMLAnchorElement[];
     expect(ctas.length).toBeGreaterThan(0);
-    expect(decodeURIComponent(ctas[0].href)).toContain("الكود: OT-TEST-1");
+    // المعرّف الداخلي لا يُرسل للعميل ولا يظهر في رسالة واتساب.
+    expect(decodeURIComponent(ctas[0].href)).not.toContain("OT-TEST-1");
+    expect(decodeURIComponent(ctas[0].href)).not.toContain("الكود");
     expect(decodeURIComponent(ctas[0].href)).toContain("التصنيف: ألعاب تنكرية");
     expect(within(dialog).queryByText(/250|ج\.م|إضافة للسلة|مقارنة/)).toBeNull();
   });

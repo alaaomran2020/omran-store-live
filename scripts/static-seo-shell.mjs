@@ -67,6 +67,13 @@ const PUBLIC_PAGE_FALLBACKS = Object.freeze({
 
 const ORIGIN = "https://omrantoys.store";
 
+/** حالة التوفر الموثقة → مفردات schema.org؛ "غير معروفة" لا تُدَّعى. */
+const SCHEMA_AVAILABILITY = Object.freeze({
+  available: "https://schema.org/InStock",
+  unavailable: "https://schema.org/OutOfStock",
+  preorder: "https://schema.org/PreOrder",
+});
+
 function htmlEscape(value) {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -177,7 +184,7 @@ export function selectHomeDiscoveryProducts(toys, popup) {
   });
 }
 
-export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode) {
+export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode, slugOf = product => product.id) {
   if (!["home", "toys", "popup"].includes(mode)) throw new Error("Invalid catalog preview mode");
   if (!Array.isArray(approvedProducts)) throw new Error("Missing approved catalog for SEO preview");
   const title = mode === "home" ? "لعب أطفال وهدايا في طنطا | عمران تويز" :
@@ -190,7 +197,8 @@ export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode) {
   const links = approvedProducts.map((product, index) => {
     if (!product?.id || !/^[A-Za-z0-9_-]+$/.test(product.id) || !product.name?.trim()) return "";
     const catalog = /^(POP-)/i.test(product.id) ? "popup" : "toys";
-    const href = (catalog === "popup" ? "/popup/p/" : "/products/p/") + encodeURIComponent(product.id);
+    // مقطع مقروء من الاسم؛ المعرّف الداخلي لا يظهر في أي رابط عام.
+    const href = (catalog === "popup" ? "/popup/p/" : "/products/p/") + encodeURIComponent(slugOf(product));
     const image = typeof (product.processedImage || product.image) === "string" ? (product.processedImage || product.image) : "";
     const photo = index < 12 && image.startsWith("/products/") && !image.includes("..")
       ? '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(product.name) + '" width="240" height="240" loading="lazy" decoding="async" /> ' : "";
@@ -206,14 +214,33 @@ export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode) {
 }
 
 /**
+ * صفحة تحويل دائمة من رابط منتج قديم بالمعرّف الداخلي إلى الرابط المقروء.
+ * تعمل كشبكة أمان إذا لم يلتقط التحويل 301 على الحافة، فلا ينكسر أي رابط قديم.
+ */
+export function renderProductRedirectShell(targetPath, productName) {
+  if (typeof targetPath !== "string" || !targetPath.startsWith("/") || !targetPath.includes("/p/")) {
+    throw new Error("Invalid product redirect target");
+  }
+  const target = ORIGIN + targetPath;
+  const label = String(productName || "").trim() || "المنتج";
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" />' +
+    '<title>' + htmlEscape(label) + ' | عمران تويز</title>' +
+    '<link rel="canonical" href="' + htmlEscape(target) + '" />' +
+    '<meta name="robots" content="noindex, follow" />' +
+    '<meta http-equiv="refresh" content="0; url=' + htmlEscape(target) + '" />' +
+    '<script>location.replace(' + JSON.stringify(target) + ');</script>' +
+    '</head><body><p><a href="' + htmlEscape(target) + '">' + htmlEscape(label) + '</a></p></body></html>';
+}
+
+/**
  * Static product detail head. With WhatsApp-only prices, Product/Offer markup
  * is deliberately not claimed: these are informative WebPage results.
  */
-export function renderProductSeoShell(baseHtml, product, catalog, relatedProducts = []) {
+export function renderProductSeoShell(baseHtml, product, catalog, relatedProducts = [], slugOf = item => item.id) {
   if (!product?.id || !/^[A-Za-z0-9_-]+$/.test(product.id) || !product.name?.trim()) throw new Error("Invalid approved product");
   if (!["toys", "popup"].includes(catalog)) throw new Error("Invalid catalog");
   const section = catalog === "popup" ? "/popup" : "/products";
-  const url = ORIGIN + section + "/p/" + encodeURIComponent(product.id);
+  const url = ORIGIN + section + "/p/" + encodeURIComponent(slugOf(product));
   const name = product.name.trim();
   const title = [name, catalog === "popup" ? "POP UP" : "عمران تويز"].join(" | ").slice(0, 90);
   // Defence in depth: never put a supplier/wholesale price in SEO,
@@ -226,7 +253,7 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 160);
   const description = resolveProductMetaDescription(product.id, defaultDescription);
   const candidate = product.processedImage || product.image;
-  const image = typeof candidate === "string" && candidate.startsWith("/products/") && !candidate.includes("..") ? ORIGIN + candidate : ORIGIN + "/brand/logo.png";
+  const image = typeof candidate === "string" && candidate.startsWith("/products/") && !candidate.includes("..") ? ORIGIN + candidate : ORIGIN + "/brand/og-share-1200x630.jpg";
   let html = renderStaticSeoShell(baseHtml, section);
   html = replaceRequired(html, /<title>[\s\S]*?<\/title>/i, "<title>" + htmlEscape(title) + "</title>", "product title");
   html = replaceRequired(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, '<link rel="canonical" href="' + htmlEscape(url) + '" />', "product canonical");
@@ -238,10 +265,29 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
   html = replaceMeta(html, "name", "twitter:title", title);
   html = replaceMeta(html, "name", "twitter:description", description);
   html = replaceMeta(html, "name", "twitter:image", image);
+  // Offer بعملة EGP وتوفر موثق فقط إن وُجد في الكتالوج، وبدون حقل price
+  // لأن المتجر لا ينشر أسعارًا (الاستفسار عبر واتساب).
+  const offer = {
+    "@type": "Offer", "@id": url + "#offer", url, priceCurrency: "EGP",
+    itemCondition: "https://schema.org/NewCondition",
+    seller: { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "شركة عمران التجارية" }
+  };
+  const availability = SCHEMA_AVAILABILITY[product.availability];
+  if (availability) offer.availability = availability;
+  const productNode = {
+    "@type": "Product", "@id": url + "#product", name, url, description,
+    sku: String(product.sku || product.id), offers: offer
+  };
+  if (image) productNode.image = [image];
+  const categoryLabelForSchema = String(product.category || "").trim();
+  if (categoryLabelForSchema) productNode.category = categoryLabelForSchema;
+  if (product.brand) productNode.brand = { "@type": "Brand", name: String(product.brand) };
   const structured = {
     "@context": "https://schema.org", "@graph": [
       { "@type": "WebPage", "@id": url + "#webpage", url, name, description,
-        inLanguage: "ar-EG", primaryImageOfPage: { "@type": "ImageObject", contentUrl: image } },
+        inLanguage: "ar-EG", primaryImageOfPage: { "@type": "ImageObject", contentUrl: image },
+        mainEntity: { "@id": url + "#product" } },
+      productNode,
       { "@type": "BreadcrumbList", "@id": url + "#breadcrumbs", itemListElement: [
         { "@type": "ListItem", position: 1, name: "الرئيسية", item: ORIGIN + "/" },
         { "@type": "ListItem", position: 2, name: catalog === "popup" ? "POP UP" : "لعب الأطفال", item: ORIGIN + section },
@@ -263,13 +309,12 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(name) +
       '" width="480" height="480" loading="eager" decoding="async" />',
     '<p>' + htmlEscape(description) + '</p>',
-    '<p>كود الصنف: ' + htmlEscape(String(product.sku || product.id)) + '</p>',
     '<p>السعر والتوفر بالاستفسار عبر واتساب.</p></article>',
     '<section aria-label="منتجات مشابهة"><h2>منتجات أخرى من نفس القسم</h2><ul>',
-    ...relatedProducts.filter(other => other?.id && other.id !== product.id &&
-      /^[A-Za-z0-9_-]+$/.test(other.id) && other.name?.trim()).slice(0, 4)
+    ...relatedProducts.filter(other => other?.id && other.id !== product.id && other.name?.trim())
+      .slice(0, 4)
       .map(other => '<li><a href="' + section + '/p/' +
-        encodeURIComponent(other.id) + '">' + htmlEscape(other.name) + '</a></li>'),
+        encodeURIComponent(slugOf(other)) + '">' + htmlEscape(other.name) + '</a></li>'),
     '</ul></section></main>'
   ].join("");
   return replaceRequired(html, /<div id="root"><\/div>/i,

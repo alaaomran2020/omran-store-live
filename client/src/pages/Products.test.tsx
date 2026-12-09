@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Products from "@/pages/Products";
 import { PUBLIC_PRODUCTS_SNAPSHOT } from "@/lib/publicProductsSnapshot";
+import { productPagePath } from "@shared/productPaths";
 import { POPUP_PRODUCTS_SNAPSHOT } from "@/lib/popupProductsSnapshot";
 import { displayCategoryName } from "@shared/taxonomy";
 
@@ -141,7 +142,8 @@ describe("كتالوج المنتجات مع fallback محلي", () => {
 
     fireEvent.click(within(cards()[0]).getByRole("link", { name: "التفاصيل" }));
     await waitFor(() => expect(screen.getByTestId("product-details")).toBeTruthy());
-    expect(window.location.pathname).toBe(`/products/p/${encodeURIComponent(filteredIds[0]!)}`);
+    const firstFiltered = PUBLIC_PRODUCTS_SNAPSHOT.find(product => product.id === filteredIds[0])!;
+    expect(window.location.pathname).toBe(productPagePath(firstFiltered, "toys"));
     expect(window.location.search).toBe("");
 
     fireEvent.click(screen.getByRole("button", { name: "إغلاق" }));
@@ -238,10 +240,10 @@ describe("كتالوج المنتجات مع fallback محلي", () => {
     await waitFor(() => expect(cards()).toHaveLength(initialVisibleCount));
 
     const detailsLink = within(cards()[0]).getByRole("link", { name: "التفاصيل" });
-    expect(detailsLink.getAttribute("href")).toBe(`/products/p/${encodeURIComponent(newestProducts[0].id)}`);
+    expect(detailsLink.getAttribute("href")).toBe(productPagePath(newestProducts[0], "toys"));
     fireEvent.click(detailsLink);
     await waitFor(() => expect(screen.getByTestId("product-details")).toBeTruthy());
-    expect(window.location.pathname).toBe(`/products/p/${encodeURIComponent(newestProducts[0].id)}`);
+    expect(window.location.pathname).toBe(productPagePath(newestProducts[0], "toys"));
 
     window.history.replaceState({}, "", "/products");
     fireEvent.popState(window);

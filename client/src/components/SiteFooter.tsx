@@ -7,7 +7,6 @@ import VipSignup from "@/components/VipSignup";
 export const FOOTER_NAVIGATION = [
   { label: "الرئيسية", href: "/" },
   { label: "لعب الأطفال", href: "/products" },
-  { label: "POP UP", href: "/popup" },
   { label: "مزايا وعروض", href: "/rewards" },
 ] as const;
 
@@ -45,7 +44,7 @@ function getSocialLinks(socialBrand: "omran" | "popup") {
   return [
     {
       label: "Instagram",
-      account: "@omrantoys.store",
+      account: SOCIAL_EMBED_CONFIG.instagramProfileHandle,
       href: SOCIAL_EMBED_CONFIG.instagramProfileUrl,
       icon: Instagram,
       accent: "from-fuchsia-500/20 via-pink-500/10 to-orange-400/10",

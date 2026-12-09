@@ -10,7 +10,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import { RamadanSeasonBanner } from "@/components/RamadanSeasonBanner";
 import { searchCatalog } from "@/lib/catalogSearch";
 import { resolveCatalogIndexing } from "@/lib/catalogIndexing";
-import { productIdFromPath, productPagePath } from "@shared/productPaths";
+import { productPagePath, productSegmentFromPath, productSlug, resolveProductSegment } from "@shared/productPaths";
 import { ProductStructuredData, setRobotsMeta } from "@/components/SeoMetadata";
 import { SOCIAL_EMBED_CONFIG } from "@/lib/socialEmbeds";
 import { getInitialProductsSnapshot, loadPublishedCatalog, type Product, type ProductAvailability } from "@/lib/productsClient";
@@ -54,7 +54,7 @@ function readInitialParams(catalog: ProductCatalog) {
     tag: params.get("tag") ?? ALL,
     availability: ["available", "unavailable", "preorder", "unknown"].includes(availability ?? "") ? availability! : ALL,
     sort,
-    product: params.get("product") || productIdFromPath(window.location.pathname, window.location.pathname.startsWith("/popup") ? "popup" : "toys"),
+    product: params.get("product") || productSegmentFromPath(window.location.pathname, window.location.pathname.startsWith("/popup") ? "popup" : "toys"),
   };
 }
 
@@ -73,7 +73,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
   const [tag, setTag] = useState<string>(initial.tag);
   const [availability, setAvailability] = useState<string>(initial.availability);
   const [sort, setSort] = useState<ProductSortMode>(initial.sort);
-  const [openProductId, setOpenProductId] = useState<string | null>(initial.product);
+  const [openProductSegment, setOpenProductSegment] = useState<string | null>(initial.product);
   // Keep the shopper's filtered results URL while a clean product permalink is open.
   // This is navigation state only; individual product permalinks stay unchanged.
   const catalogReturnUrl = useRef<string | null>(null);
@@ -168,9 +168,9 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
     window.history.replaceState({}, "", url.toString());
   }, []);
 
-  const pushProductUrl = useCallback((productId: string) => {
+  const pushProductUrl = useCallback((product: Product) => {
     const url = new URL(window.location.href);
-    const href = productPagePath(productId, catalog);
+    const href = productPagePath(product, catalog);
     if (window.location.pathname === href) return;
     const catalogPath = catalog === "popup" ? "/popup" : "/products";
     if (url.pathname === catalogPath && !url.searchParams.has("product")) {
@@ -181,7 +181,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
 
   useEffect(() => {
     const syncProductFromUrl = () => {
-      setOpenProductId(new URL(window.location.href).searchParams.get("product") || productIdFromPath(window.location.pathname, catalog));
+      setOpenProductSegment(new URL(window.location.href).searchParams.get("product") || productSegmentFromPath(window.location.pathname, catalog));
     };
     window.addEventListener("popstate", syncProductFromUrl);
     return () => window.removeEventListener("popstate", syncProductFromUrl);
@@ -192,7 +192,19 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
     updateUrl({ search: value || null });
   }, [updateUrl]);
 
-  const openProduct = products.find(product => product.id === openProductId) ?? null;
+  const openProductResolution = useMemo(
+    () => (openProductSegment ? resolveProductSegment(openProductSegment, products, catalog) : ({ kind: "missing" } as const)),
+    [openProductSegment, products, catalog]
+  );
+  const openProduct = openProductResolution.kind === "missing" ? null : openProductResolution.product;
+
+  /* رابط قديم بالمعرّف الداخلي (أو ?product=) يُحوَّل إلى الرابط المقروء
+     دون إعادة تحميل، فلا ينكسر أي رابط منشور ولا يبقى المعرّف في العنوان. */
+  useEffect(() => {
+    if (openProductResolution.kind !== "legacy") return;
+    if (!productSegmentFromPath(window.location.pathname, catalog)) return;
+    window.history.replaceState({}, "", openProductResolution.canonicalPath + window.location.search);
+  }, [catalog, openProductResolution]);
   const relatedProducts = useMemo(() => {
     if (!openProduct) return [];
     return findSimilarProducts(products, openProduct, 3);
@@ -208,7 +220,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
       Array.from(new URLSearchParams(window.location.search).entries()).map(([key, value]) => [key, value] as [string, string | null])
     );
     const state = resolveCatalogIndexing({
-      urlParams: { ...urlParams, product: urlParams.product || productIdFromPath(window.location.pathname, catalog) },
+      urlParams: { ...urlParams, product: urlParams.product || productSegmentFromPath(window.location.pathname, catalog) },
       productOpen: Boolean(openProduct),
       catalogLoaded,
       productFoundInCatalog: Boolean(openProduct),
@@ -216,7 +228,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
     setRobotsMeta(state.robots);
   }, [catalog, catalogLoaded, openProduct, search, category, age, brand, tag, availability, sort]);
   const handleOpenDetails = useCallback((product: Product) => {
-    setOpenProductId(product.id);
+    setOpenProductSegment(productSlug(product));
     trackEvent("product_view", {
       product: product.name,
       product_id: product.id,
@@ -224,11 +236,11 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
       category: product.category,
       catalog,
     });
-    pushProductUrl(product.id);
+    pushProductUrl(product);
   }, [catalog, pushProductUrl]);
   const handleCloseDetails = useCallback(() => {
-    setOpenProductId(null);
-    if (productIdFromPath(window.location.pathname, catalog)) {
+    setOpenProductSegment(null);
+    if (productSegmentFromPath(window.location.pathname, catalog)) {
       window.history.replaceState(
         {},
         "",
@@ -240,7 +252,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
     catalogReturnUrl.current = null;
   }, [catalog, updateUrl]);
   const handleSelectRelatedProduct = useCallback((product: Product) => {
-    setOpenProductId(product.id);
+    setOpenProductSegment(productSlug(product));
     trackEvent("product_view", {
       product: product.name,
       product_id: product.id,
@@ -249,7 +261,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
       catalog,
       source: "related_products",
     });
-    pushProductUrl(product.id);
+    pushProductUrl(product);
   }, [catalog, pushProductUrl]);
   const handleCategoryFilter = (value: string) => {
     setCategory(value);

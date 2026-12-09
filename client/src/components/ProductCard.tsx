@@ -5,7 +5,7 @@ import { isPopUpProduct } from "@/lib/productCatalog";
 import { productPagePath } from "@shared/productPaths";
 import { displayCategoryName } from "@shared/taxonomy";
 import { trackWhatsAppInquiry } from "@/lib/analytics";
-import { Info, Images, MessageCircle, Play, Copy } from "lucide-react";
+import { Info, Images, MessageCircle, Play } from "lucide-react";
 import { addInquiryProduct, removeInquiryProduct, useInquiryItems, MAX_INQUIRY_ITEMS } from "@/lib/inquiryCart";
 
 const AVAILABILITY_LABELS: Record<Product["availability"], string> = {
@@ -28,7 +28,7 @@ export function ProductCard({
   const isPopup = isPopUpProduct(product);
   const inquiryItems = useInquiryItems();
   const selectedForInquiry = inquiryItems.some(item => item.id === product.id);
-  const productHref = productPagePath(product.id, isPopup ? "popup" : "toys");
+  const productHref = productPagePath(product, isPopup ? "popup" : "toys");
 
   const waUrl = buildWhatsAppUrl(product, {
     pageUrl:
@@ -84,11 +84,8 @@ export function ProductCard({
 
       <div className={`flex flex-1 flex-col gap-2 ${isPopup ? "p-3 sm:p-4" : "p-2.5 sm:p-4"}`}>
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-extrabold leading-5 text-brand-ink sm:min-h-0 sm:text-base sm:leading-6">{product.name}</h3>
-        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold leading-4 sm:text-[11px]">
-          <span className="text-brand-muted">
-            <span>كود الصنف: </span><b dir="ltr" className="ms-1 inline-block select-all">{product.sku || product.id}</b>
-            <button type="button" className="ms-1 rounded-md p-1 text-brand-blue hover:bg-brand-sky" aria-label={`نسخ كود الصنف ${product.sku || product.id}`} title="نسخ الكود" onClick={() => { if (navigator.clipboard) void navigator.clipboard.writeText(product.sku || product.id).catch(() => {}); }}><Copy size={13} aria-hidden="true" /></button>
-          </span>
+        {/* كود الصنف الداخلي لا يُعرض للعميل: الاسم هو ما يُشارك ويُطلب به. */}
+        <div className="flex flex-wrap items-center justify-end gap-1.5 text-[10px] font-bold leading-4 sm:text-[11px]">
           <span className={`rounded-full px-2.5 py-1 ${product.availability === "unavailable" ? "bg-red-50 text-brand-red" : "bg-brand-sky text-brand-navy"}`}>
             {AVAILABILITY_LABELS[product.availability]}
           </span>

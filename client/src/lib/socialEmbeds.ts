@@ -1,7 +1,9 @@
 import { OPENING_PROFILE } from "@shared/openingProfile";
 
 export const SOCIAL_EMBED_CONFIG = {
-  instagramProfileUrl: "https://www.instagram.com/omrantoys.store/",
+  // الحساب الرسمي: @omran_for_toys_gifts (الحساب القديم omrantoys.store مهجور ولا يُستخدم).
+  instagramProfileUrl: "https://www.instagram.com/omran_for_toys_gifts/",
+  instagramProfileHandle: "@omran_for_toys_gifts",
   instagramFeaturedPostUrl: "https://www.instagram.com/p/DcTpBu2lOt8/",
   facebookPageUrl: "https://www.facebook.com/profile.php?id=61590544803396&locale=ar_AR",
   popupInstagramProfileUrl: "https://www.instagram.com/popup.gifts_balloons?stkn=MmxoajAyNDNocG00",

@@ -9,6 +9,7 @@ import {
   STATIC_SITEMAP_ENTRIES,
 } from "./sitemap";
 import { SITE_ORIGIN } from "./site";
+import { productPagePath } from "./productPaths";
 import type { Product } from "./products";
 
 function makeProduct(overrides: Partial<Product>): Product {
@@ -56,11 +57,23 @@ describe("buildSitemapEntries", () => {
   it("only lists products that pass the publication gate", () => {
     const entries = buildSitemapEntries(PRODUCTS);
     const locs = entries.map(e => e.loc);
-    expect(locs).toContain(`${SITE_ORIGIN}/products/p/OMR-A-1`);
-    expect(locs).toContain(`${SITE_ORIGIN}/popup/p/POP-B-1`);
+    expect(locs).toContain(`${SITE_ORIGIN}${productPagePath(PRODUCTS[0], "toys")}`);
+    expect(locs).toContain(`${SITE_ORIGIN}${productPagePath(PRODUCTS[1], "popup")}`);
     for (const excluded of ["OMR-C-REJECTED", "OMR-D-QA", "OMR-E-OFF"]) {
       expect(locs.some(loc => loc.includes(excluded))).toBe(false);
     }
+  });
+
+  it("uses readable product segments and never the internal item code", () => {
+    const locs = buildSitemapEntries(PRODUCTS).map(entry => entry.loc);
+    expect(locs.some(loc => loc.includes("OMR-") || loc.includes("POP-"))).toBe(false);
+    expect(locs).toContain(`${SITE_ORIGIN}/products/p/${encodeURIComponent("لعبة-تعليمية")}`);
+  });
+
+  it("keeps /popup out of the sitemap while the section has no published products", () => {
+    const locs = buildSitemapEntries(PRODUCTS).map(entry => entry.loc);
+    expect(locs).not.toContain(`${SITE_ORIGIN}/popup`);
+    expect(locs).not.toContain(`${SITE_ORIGIN}/popup/videos`);
   });
 
   it("never emits search/filter/sort query URLs", () => {
@@ -83,6 +96,8 @@ describe("buildSitemapEntries", () => {
     expect(new Set(locs).size).toBe(locs.length);
     expect(productSitemapPath("POP-X", "popup")).toBe("/popup/p/POP-X");
     expect(productSitemapPath("TOY X", "toys")).toBe("/products/p/TOY%20X");
+    expect(productSitemapPath({ id: "OMR-INTAKE-20261120-15", name: "لعبة Flashlight" }, "toys"))
+      .toBe(`/products/p/${encodeURIComponent("لعبة-flashlight")}`);
   });
 
   it("never lists legacy query-string product URLs", () => {
