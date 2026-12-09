@@ -21,6 +21,14 @@ describe("SiteFooter", () => {
     expect(FOOTER_NAVIGATION.map(link => link.href as string)).not.toContain("/popup");
   });
 
+  it("رابط فيسبوك في الفوتر يشير للصفحة الرسمية العاملة لا للمعرّف الميت", () => {
+    render(<SiteFooter />);
+    const facebook = screen.getByRole("link", { name: /Facebook/ });
+    expect(facebook.getAttribute("href")).toBe("https://www.facebook.com/1184688341391558");
+    const footerHtml = screen.getByRole("contentinfo").innerHTML;
+    expect(footerHtml).not.toContain("61590544803396");
+  });
+
   it("روابط الحسابات الرسمية تشير إلى @omran_for_toys_gifts لا الحساب المهجور", () => {
     render(<SiteFooter />);
     const instagram = screen.getByRole("link", { name: /Instagram/ });

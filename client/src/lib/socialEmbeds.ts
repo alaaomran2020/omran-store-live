@@ -5,7 +5,8 @@ export const SOCIAL_EMBED_CONFIG = {
   instagramProfileUrl: "https://www.instagram.com/omran_for_toys_gifts/",
   instagramProfileHandle: "@omran_for_toys_gifts",
   instagramFeaturedPostUrl: "https://www.instagram.com/p/DcTpBu2lOt8/",
-  facebookPageUrl: "https://www.facebook.com/profile.php?id=61590544803396&locale=ar_AR",
+  // صفحة «شركة عمران التجارية» الرسمية (المعرّف القديم 61590544803396 لم يعد موجودًا).
+  facebookPageUrl: "https://www.facebook.com/1184688341391558",
   popupInstagramProfileUrl: "https://www.instagram.com/popup.gifts_balloons?stkn=MmxoajAyNDNocG00",
   popupFacebookPageUrl: "https://www.facebook.com/profile.php?id=61589179737729",
   /**
