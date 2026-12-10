@@ -360,7 +360,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
           <CatalogBreadcrumbs catalog={catalog} category={category === ALL ? undefined : category} className="lg:col-span-2" />
           <div>
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${isPopup ? "bg-[#f6e8fb] text-[#6b278f]" : "bg-brand-yellow/25 text-brand-navy"}`}><Sparkles size={15} /> {isPopup ? "POP UP – Gifts & Balloons" : isRamadanCategory ? "مجموعة رمضان" : "كتالوج لعب الأطفال"}</span>
-            <h1 className={`mt-4 max-w-3xl text-[2rem] font-extrabold leading-[1.16] sm:mt-5 sm:text-5xl lg:text-6xl ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`}>
+            <h1 className={`mt-4 max-w-3xl text-[1.75rem] font-extrabold leading-[1.22] sm:mt-5 sm:text-5xl lg:text-6xl ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`}>
               {isPopup ? <>هدايا، بالونات ومستلزمات حفلات <span className="text-[#8a3aaa]">POP UP</span></> : isRamadanCategory ? <>مفارش وزينة رمضان من <span className="text-brand-blue">شركة عمران التجارية</span></> : <>لعب أطفال في طنطا من <span className="text-brand-blue">شركة عمران التجارية</span></>}
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:mt-5 sm:text-lg sm:leading-8">{isPopup ? "اكتشف هدايا وبالونات ومستلزمات حفلات POP UP، وللسعر والتوفر تواصل معنا عبر واتساب." : isRamadanCategory ? "شوف صور مفارش السفرة والخداديات والزينة الرمضانية، واسأل عن السعر والمقاس والتوفر عبر واتساب." : "تصفح صور لعب الأطفال وتفاصيلها، واختار حسب السن أو القسم، وللاستفسار عن الجملة والقطاعي والتوفر تواصل معنا عبر واتساب."}</p>
@@ -382,7 +382,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
                 <p className={`text-xs font-bold sm:text-sm ${isPopup ? "text-[#a13b87]" : "text-brand-red"}`}>{isPopup ? "Gifts & Balloons & Party Supplies" : "اكتشف الاختيار المناسب"}</p>
                 <h2 className={`mt-1 text-2xl font-extrabold sm:text-3xl ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`}>{isPopup ? "كتالوج POP UP" : isRamadanCategory ? "منتجات رمضان" : "كتالوج لعب الأطفال"}</h2>
               </div>
-              <button type="button" onClick={() => productsQuery.refetch()} aria-label="تحديث الكتالوج" className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-bold transition active:scale-95 focus-visible:outline-none focus-visible:ring-4 sm:rounded-full sm:px-4 ${isPopup ? "border-[#e4d3ee] text-[#6b278f] hover:border-[#8a3aaa] hover:bg-white focus-visible:ring-[#8a3aaa]" : "border-brand-border text-brand-blue hover:border-brand-blue hover:bg-brand-blue/5 focus-visible:ring-brand-blue"}`}><RefreshCw size={16} className={productsQuery.isFetching ? "animate-spin motion-reduce:animate-none" : ""} /><span className="hidden sm:inline">تحديث</span></button>
+              <button type="button" onClick={() => productsQuery.refetch()} aria-label="تحديث الكتالوج" className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-bold transition active:scale-95 focus-visible:outline-none focus-visible:ring-4 sm:rounded-full sm:px-4 ${isPopup ? "border-[#e4d3ee] text-[#6b278f] hover:border-[#8a3aaa] hover:bg-white focus-visible:ring-[#8a3aaa]" : "border-brand-border text-brand-blue hover:border-brand-blue hover:bg-brand-blue/5 focus-visible:ring-brand-blue"}`}><RefreshCw size={16} className={productsQuery.isFetching ? "animate-spin motion-reduce:animate-none" : ""} /><span className="hidden sm:inline">تحديث</span></button>
             </div>
             {products.length > 0 && (
               <div className="mb-5 space-y-3 sm:mb-8 sm:space-y-4">
@@ -406,7 +406,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
                       {ageChip(ALL, "كل الأعمار")}
                       {availableAgeRanges.map(range => ageChip(range.key, range.key === "13+" ? "13+ سنة" : `${range.key} سنوات`))}
                     </div>
-                    <p className="mt-2.5 text-[11px] leading-5 text-brand-muted sm:mt-3 sm:text-xs sm:leading-6">اختار الفئة العمرية المناسبة لعرض المنتجات المتاحة ليها.</p>
+                    <p className="mt-2.5 text-xs leading-5 text-brand-muted sm:mt-3 sm:leading-6">اختار الفئة العمرية المناسبة لعرض المنتجات المتاحة ليها.</p>
                   </div>
                 )}
                 <ProductFacetControls

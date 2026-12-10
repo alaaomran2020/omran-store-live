@@ -26,12 +26,12 @@ export function CatalogBreadcrumbs({ catalog, category, productName, className =
     <Breadcrumb aria-label="مسار الصفحة" className={className}>
       <BreadcrumbList className="flex-nowrap overflow-hidden text-xs font-bold text-brand-muted sm:text-sm">
         <BreadcrumbItem className="shrink-0">
-          <BreadcrumbLink href="/" className="hover:text-brand-blue">الرئيسية</BreadcrumbLink>
+          <BreadcrumbLink href="/" className="inline-flex min-h-6 items-center hover:text-brand-blue">الرئيسية</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator className="shrink-0" />
         <BreadcrumbItem className="shrink-0">
           {category || productName ? (
-            <BreadcrumbLink href={catalogPath} className="hover:text-brand-blue">{catalogLabel}</BreadcrumbLink>
+            <BreadcrumbLink href={catalogPath} className="inline-flex min-h-6 items-center hover:text-brand-blue">{catalogLabel}</BreadcrumbLink>
           ) : (
             <BreadcrumbPage className="font-extrabold text-brand-navy">{catalogLabel}</BreadcrumbPage>
           )}
@@ -41,7 +41,7 @@ export function CatalogBreadcrumbs({ catalog, category, productName, className =
             <BreadcrumbSeparator className="shrink-0" />
             <BreadcrumbItem className={productName ? "shrink-0" : "min-w-0"}>
               {productName ? (
-                <BreadcrumbLink href={categoryPath} className="hover:text-brand-blue">{category}</BreadcrumbLink>
+                <BreadcrumbLink href={categoryPath} className="inline-flex min-h-6 items-center hover:text-brand-blue">{category}</BreadcrumbLink>
               ) : (
                 <BreadcrumbPage className="truncate font-extrabold text-brand-navy">{category}</BreadcrumbPage>
               )}

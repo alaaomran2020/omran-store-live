@@ -69,12 +69,12 @@ export function ProductCard({
             sizesHint="(max-width: 639px) calc((100vw - 2.5rem) / 2), (max-width: 1023px) calc((100vw - 3rem) / 2), 25vw"
           />
           {product.category && (
-            <span className="absolute end-2 top-2 inline-flex max-w-[70%] truncate rounded-full bg-brand-surface/95 px-2 py-1 text-[10px] font-bold text-brand-navy shadow-sm ring-1 ring-brand-border sm:end-3 sm:top-3 sm:px-3 sm:text-[11px]">
+            <span className="absolute end-2 top-2 inline-flex max-w-[70%] truncate rounded-full bg-brand-surface/95 px-2 py-1 text-xs font-bold text-brand-navy shadow-sm ring-1 ring-brand-border sm:end-3 sm:top-3 sm:px-3">
               {displayCategoryName(product.category)}
             </span>
           )}
           {(product.galleryImages.length > 0 || product.videoUrl) && (
-            <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-full bg-brand-navy/85 px-2 py-1 text-[10px] font-bold text-white sm:bottom-3 sm:start-3">
+            <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-full bg-brand-navy/85 px-2 py-1 text-xs font-bold text-white sm:bottom-3 sm:start-3">
               {product.videoUrl ? <Play size={12} aria-hidden="true" /> : <Images size={12} aria-hidden="true" />}
               {product.videoUrl ? "فيديو" : `${product.galleryImages.length + 1} صور`}
             </span>
@@ -85,7 +85,7 @@ export function ProductCard({
       <div className={`flex flex-1 flex-col gap-2 ${isPopup ? "p-3 sm:p-4" : "p-2.5 sm:p-4"}`}>
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-extrabold leading-5 text-brand-ink sm:min-h-0 sm:text-base sm:leading-6">{product.name}</h3>
         {/* كود الصنف الداخلي لا يُعرض للعميل: الاسم هو ما يُشارك ويُطلب به. */}
-        <div className="flex flex-wrap items-center justify-end gap-1.5 text-[10px] font-bold leading-4 sm:text-[11px]">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 text-xs font-bold leading-4">
           <span className={`rounded-full px-2.5 py-1 ${product.availability === "unavailable" ? "bg-red-50 text-brand-red" : "bg-brand-sky text-brand-navy"}`}>
             {AVAILABILITY_LABELS[product.availability]}
           </span>
@@ -93,18 +93,18 @@ export function ProductCard({
 
         <div className="mt-auto grid grid-cols-1 gap-1.5 pt-1">
           {waUrl && (
-            <a href={waUrl} target="_blank" rel="noreferrer" onClick={handleWhatsAppClick} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-whatsapp px-2.5 py-2.5 text-[12px] font-black leading-4 text-white transition active:scale-[0.98] hover:bg-whatsapp-hover focus-visible:ring-4 focus-visible:ring-whatsapp-hover motion-reduce:transition-none motion-reduce:active:scale-100 max-[359px]:gap-1 max-[359px]:px-1.5 max-[359px]:text-[11px] sm:min-h-12 sm:gap-2 sm:px-4 sm:text-sm">
+            <a href={waUrl} target="_blank" rel="noreferrer" onClick={handleWhatsAppClick} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-whatsapp px-2.5 py-2.5 text-[13px] font-black leading-4 text-white transition active:scale-[0.98] hover:bg-whatsapp-hover focus-visible:ring-4 focus-visible:ring-whatsapp-hover motion-reduce:transition-none motion-reduce:active:scale-100 max-[359px]:gap-1 max-[359px]:px-1.5 max-[359px]:text-[12px] sm:min-h-12 sm:gap-2 sm:px-4 sm:text-sm">
               <MessageCircle size={16} aria-hidden="true" className="shrink-0" />
               <span>اسأل عن السعر</span>
             </a>
           )}
           <div className={isPopup ? "" : "grid grid-cols-2 gap-1.5"}>
             {!isPopup && (
-              <button type="button" disabled={!selectedForInquiry && inquiryItems.length >= MAX_INQUIRY_ITEMS} onClick={() => selectedForInquiry ? removeInquiryProduct(product.id) : addInquiryProduct(product)} aria-pressed={selectedForInquiry} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-brand-blue/25 px-1.5 py-2 text-[11px] font-black text-brand-blue hover:bg-brand-sky disabled:cursor-not-allowed disabled:opacity-40 sm:text-xs">
+              <button type="button" disabled={!selectedForInquiry && inquiryItems.length >= MAX_INQUIRY_ITEMS} onClick={() => selectedForInquiry ? removeInquiryProduct(product.id) : addInquiryProduct(product)} aria-pressed={selectedForInquiry} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-brand-blue/25 px-1.5 py-2 text-center text-xs font-black leading-4 text-brand-blue hover:bg-brand-sky disabled:cursor-not-allowed disabled:opacity-40">
                 {selectedForInquiry ? "إزالة من القائمة" : "أضف للاستفسار"}
               </button>
             )}
-            <a href={productHref} onClick={event => { event.preventDefault(); onOpenDetails(product); }} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[12px] font-black text-brand-blue transition active:scale-[0.98] hover:bg-brand-sky focus-visible:ring-4 focus-visible:ring-brand-blue motion-reduce:transition-none motion-reduce:active:scale-100 sm:gap-2 sm:px-4 sm:text-sm">
+            <a href={productHref} onClick={event => { event.preventDefault(); onOpenDetails(product); }} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-brand-blue/25 px-1.5 py-2 text-center text-xs font-black leading-4 text-brand-blue transition active:scale-[0.98] hover:bg-brand-sky focus-visible:ring-4 focus-visible:ring-brand-blue motion-reduce:transition-none motion-reduce:active:scale-100 sm:gap-2 sm:px-4 sm:text-sm">
               التفاصيل <Info size={14} aria-hidden="true" />
             </a>
           </div>

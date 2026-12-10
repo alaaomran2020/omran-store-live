@@ -7,7 +7,7 @@ export default function AnnouncementBar() {
 
   return (
     <aside aria-label="مستجدات المتجر" className="overflow-hidden border-b border-brand-blue/20 bg-brand-navy text-white">
-      <div className="container flex min-h-10 items-center gap-2 overflow-hidden py-2 text-xs font-bold sm:gap-3 sm:text-sm">
+      <div className="container flex min-h-10 items-center gap-2 overflow-hidden py-2 text-[13px] leading-5 font-bold sm:gap-3 sm:text-sm">
         <Megaphone size={16} className="shrink-0 text-brand-yellow" aria-hidden="true" />
 
         <div className="min-w-0 flex-1 overflow-hidden">
@@ -17,7 +17,7 @@ export default function AnnouncementBar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  className="whitespace-nowrap hover:text-brand-yellow"
+                  className="inline-flex min-h-6 items-center whitespace-nowrap hover:text-brand-yellow"
                 >
                   {item.message}
                 </a>
