@@ -62,7 +62,7 @@ export function SmartProductSearch({ value, onChange, result, isPopup }: Props) 
           type="button"
           onClick={() => choose("")}
           aria-label="مسح البحث"
-          className="absolute start-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-brand-muted transition hover:bg-brand-cream hover:text-brand-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue"
+          className="absolute start-1.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-brand-muted transition hover:bg-brand-cream hover:text-brand-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue"
         >
           <X size={16} aria-hidden="true" />
         </button>

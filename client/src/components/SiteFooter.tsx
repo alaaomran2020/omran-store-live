@@ -202,7 +202,7 @@ function FooterSocial({ socialBrand }: { socialBrand: "omran" | "popup" }) {
                   {label}
                   <BadgeCheck size={14} className="text-brand-yellow" aria-hidden="true" />
                 </span>
-                <span className="mt-0.5 block truncate text-[11px] font-semibold text-white/58">{account}</span>
+                <span className="mt-0.5 block break-words text-xs font-semibold leading-5 text-white/65">{account}</span>
               </span>
             </span>
             <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black/10 text-white/45 transition group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-white">
@@ -226,7 +226,7 @@ function FooterBottom() {
         </p>
         <a
           href="/"
-          className="inline-flex min-h-10 items-center rounded-lg px-2 text-xs font-bold text-white/55 transition hover:bg-white/[0.05] hover:text-white/75 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/10"
+          className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-bold text-white/55 transition hover:bg-white/[0.05] hover:text-white/75 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/10"
         >
           omrantoys.store · شركة عمران التجارية
         </a>
