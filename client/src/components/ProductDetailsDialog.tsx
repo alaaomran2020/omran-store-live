@@ -205,7 +205,7 @@ export function ProductDetailsDialog({
                       </span>
                     )}
                   </div>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="list" aria-label={`ألوان ${product.name}`}>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={`ألوان ${product.name}`}>
                     {colors.map(color => {
                       const active = selectedColor === color;
                       return (
@@ -280,7 +280,7 @@ export function ProductDetailsDialog({
               )}
 
               {product.tags.length > 0 && (
-                <div aria-label="وسوم المنتج">
+                <div role="group" aria-label="وسوم المنتج">
                   <p className="mb-2 text-sm font-extrabold text-brand-navy">مميزات وتصنيفات</p>
                   <ul className="flex flex-wrap gap-2">
                     {product.tags.map(tag => (
@@ -318,7 +318,7 @@ export function ProductDetailsDialog({
                 </section>
               )}
 
-              <div className="rounded-2xl bg-brand-sky p-3.5 text-sm leading-7 text-brand-navy sm:p-4">
+              <div role="status" aria-live="polite" className="rounded-2xl bg-brand-sky p-3.5 text-sm leading-7 text-brand-navy sm:p-4">
                 {selectionSummary.length > 0
                   ? <>اختياراتك: <strong>{selectionSummary.join(" · ")}</strong>. ابعتها مباشرة على واتساب لمعرفة السعر والتوفر والتفاصيل.</>
                   : "ابعت استفسار مباشر على واتساب لمعرفة السعر والتوفر والتفاصيل."}

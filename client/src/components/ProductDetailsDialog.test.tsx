@@ -278,4 +278,61 @@ describe("تفاصيل المنتج — سلوك التركيز داخل الن�
     expect(within(group).getByRole("button", { name: "صغير" }).getAttribute("aria-pressed")).toBe("true");
     expect(within(group).getByRole("button", { name: "كبير" }).getAttribute("aria-pressed")).toBe("false");
   });
+
+it("يعرض حاوية الألوان كمجموعة مسماة بأزرار aria-pressed بدل قائمة", () => {
+    const productWithColors: Product = {
+      ...product,
+      description: "الألوان المتاحة: أسود، أحمر",
+    };
+    render(<ProductDetailsDialog product={productWithColors} onClose={vi.fn()} />);
+
+    const colorGroup = screen.getByRole("group", { name: `ألوان ${productWithColors.name}` });
+    expect(colorGroup).toBeTruthy();
+    expect(within(colorGroup).queryByRole("list")).toBeNull();
+    expect(colorGroup.querySelector('[role="list"]')).toBeNull();
+
+    const black = within(colorGroup).getByRole("button", { name: "أسود" });
+    const red = within(colorGroup).getByRole("button", { name: "أحمر" });
+    expect(black.getAttribute("aria-pressed")).toBe("true");
+    expect(red.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("يعرض وسوم المنتج داخل مجموعة مسماة", () => {
+    render(<ProductDetailsDialog product={product} onClose={vi.fn()} />);
+
+    const tagsGroup = screen.getByRole("group", { name: "وسوم المنتج" });
+    expect(tagsGroup).toBeTruthy();
+    expect(within(tagsGroup).getByText("حفلات")).toBeTruthy();
+    expect(within(tagsGroup).getByText("خفيفة")).toBeTruthy();
+  });
+
+  it("يعلن ملخص الاختيارات عبر منطقة status مهذبة ويتحدث عند تغيير اللون", async () => {
+    const productWithColors: Product = {
+      ...product,
+      description: "الألوان المتاحة: أسود، أحمر",
+    };
+    render(<ProductDetailsDialog product={productWithColors} onClose={vi.fn()} />);
+
+    const findSummary = () => {
+      const summary = screen
+        .getAllByRole("status")
+        .find(el => (el.textContent ?? "").includes("اختياراتك"));
+      expect(summary).toBeTruthy();
+      return summary as HTMLElement;
+    };
+
+    await waitFor(() => expect(findSummary().textContent).toContain("أسود"));
+    const summary = findSummary();
+    expect(summary.getAttribute("aria-live")).toBe("polite");
+
+    const colorGroup = screen.getByRole("group", { name: `ألوان ${productWithColors.name}` });
+    fireEvent.click(within(colorGroup).getByRole("button", { name: "أحمر" }));
+
+    await waitFor(() => {
+      const updated = findSummary();
+      expect(updated.textContent).toContain("أحمر");
+      expect(updated.textContent).not.toContain("أسود");
+    });
+    expect(within(colorGroup).getByRole("button", { name: "أحمر" }).getAttribute("aria-pressed")).toBe("true");
+  });
 });
