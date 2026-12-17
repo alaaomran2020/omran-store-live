@@ -69,12 +69,12 @@ export default function BrandHeader() {
           {/* الجملة B2B عنصر أساسي في الهيدر على الموبايل أيضًا، لا داخل قائمة «المزيد». */}
           <a href="/#b2b" className={`inline-flex ${navClass(false)}`}>الجملة B2B</a>
           <a href="/#categories" className={`hidden xl:inline-flex ${navClass(false)}`}>الأقسام</a>
-          <a href="/#branches" className={`hidden xl:inline-flex ${navClass(false)}`}>الفروع</a>
+          <a href="/#branches" className={`hidden xl:inline-flex ${navClass(false)}`}>الفرع</a>
           <details className="premium-mobile-nav xl:hidden">
             <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-xl px-3 text-brand-navy">المزيد</summary>
             <div className="premium-mobile-nav-links">
               <a href="/#categories">الأقسام</a>
-              <a href="/#branches">الفروع</a>
+              <a href="/#branches">الفرع</a>
             </div>
           </details>
           <button

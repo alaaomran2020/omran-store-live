@@ -29,12 +29,5 @@ export const OPENING_PROFILE = {
       city: "طنطا",
       isPrimary: true,
     },
-    {
-      id: "al-stad",
-      name: "فرع الاستاد",
-      address: "أمام نادي سيتي كلوب ومطعم سي السيد، طنطا.",
-      city: "طنطا",
-      isPrimary: false,
-    },
   ],
 } as const;

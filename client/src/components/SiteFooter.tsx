@@ -159,13 +159,11 @@ function FooterCompanyInfo() {
           <span>المتجر الرسمي: omrantoys.store</span>
         </p>
         <address className="space-y-2 not-italic">
-          {STORE_BRANCHES.map((branch, index) => (
+          {STORE_BRANCHES.map(branch => (
             <p key={branch.id} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-white/68">
               <MapPin size={17} className="mt-1 shrink-0 text-brand-yellow" aria-hidden="true" />
               <span>
-                <strong className="text-white/85">
-                  {index === 0 ? "الفرع الرئيسي: " : `${branch.name}: `}
-                </strong>
+                <strong className="text-white/85">{branch.name}: </strong>
                 {branch.address}
               </span>
             </p>

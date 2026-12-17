@@ -43,10 +43,12 @@ describe("SiteFooter", () => {
     expect(screen.getAllByText("شركة عمران التجارية").length).toBeGreaterThan(0);
   });
 
-  it("يعرض بيانات الفروع وأرقام التواصل المعتمدة بالترتيب", () => {
+  it("يعرض فرع السيد البدوي الوحيد وأرقام التواصل المعتمدة", () => {
     render(<SiteFooter />);
     const footerText = screen.getByRole("contentinfo").textContent ?? "";
-    expect(footerText.indexOf("فرع السيد البدوي")).toBeLessThan(footerText.indexOf("فرع الاستاد"));
+    expect(footerText).toContain("فرع السيد البدوي");
+    expect(footerText).not.toContain("فرع الاستاد");
+    expect(footerText).not.toContain("سي السيد");
     expect(screen.getByRole("link", { name: /01555570269/ }).getAttribute("href")).toBe("tel:+201555570269");
     expect(screen.getByRole("link", { name: /0403336336/ }).getAttribute("href")).toBe("tel:+20403336336");
   });
