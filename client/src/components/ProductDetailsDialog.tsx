@@ -3,6 +3,8 @@ import type { Product } from "@/lib/productsClient";
 import { ProductMediaGallery } from "@/components/ProductMediaGallery";
 import { ProductImage } from "@/components/ProductImage";
 import { ProductSpecifications } from "@/components/ProductSpecifications";
+import { ProductContentSections } from "@/components/ProductContentSections";
+import { getProductContent } from "@shared/productContent";
 import { CatalogBreadcrumbs } from "@/components/CatalogBreadcrumbs";
 import { buildWhatsAppUrl } from "@/lib/productFormat";
 import { productPagePath } from "@shared/productPaths";
@@ -272,12 +274,22 @@ export function ProductDetailsDialog({
                 );
               })}
 
-              {product.description && (
-                <div>
-                  <p className="mb-1 text-sm font-extrabold text-brand-navy">عن المنتج</p>
-                  <p id={descriptionId} className="text-sm leading-7 text-brand-muted sm:leading-8">{product.description}</p>
-                </div>
-              )}
+              {(() => {
+                const content = getProductContent(product.id);
+                if (!content) {
+                  return product.description ? (
+                    <div>
+                      <p className="mb-1 text-sm font-extrabold text-brand-navy">عن المنتج</p>
+                      <p id={descriptionId} className="text-sm leading-7 text-brand-muted sm:leading-8">{product.description}</p>
+                    </div>
+                  ) : null;
+                }
+                return (
+                  <div id={descriptionId}>
+                    <ProductContentSections productId={product.id} />
+                  </div>
+                );
+              })()}
 
               {product.tags.length > 0 && (
                 <div aria-label="وسوم المنتج">

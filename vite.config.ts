@@ -3,7 +3,8 @@ import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
 import { writeSitemap, generateSitemapData } from "./scripts/sitemap-generate-core.mjs";
-import { renderStaticSeoShell, renderProductSeoShell, renderProductRedirectShell, renderCatalogDiscoveryShell, selectHomeDiscoveryProducts } from "./scripts/static-seo-shell.mjs";
+import { renderStaticSeoShell, renderProductSeoShell, renderProductRedirectShell, renderCatalogDiscoveryShell, renderCategorySeoShell, selectHomeDiscoveryProducts } from "./scripts/static-seo-shell.mjs";
+import { CATEGORY_PAGES, categoryPath } from "./shared/categoryContent.js";
 import { isPopUpProduct } from "./shared/productCatalog";
 import { legacyProductRedirects, productPagePath, productSlug } from "./shared/productPaths";
 import { OPENING_PROFILE } from "./shared/openingProfile";
@@ -321,6 +322,12 @@ function vitePluginSitemap(): Plugin {
   };
 }
 
+/** الصفحات التعريفية والسياسات: مسارات حقيقية تُبنى لها نسخة HTML أول. */
+const SITE_PAGE_ROUTES = ["/about", "/contact", "/shipping", "/returns", "/privacy", "/terms"] as const;
+
+/** صفحات التصنيفات مبنية من نفس مصدر نص التصنيفات الذي تعرضه الواجهة. */
+const CATEGORY_ROUTES = CATEGORY_PAGES.map(page => categoryPath(page.slug));
+
 const SPA_ROUTES = [
   "/products", "/popup", "/popup/videos", "/rewards", "/vip", "/vip/terms",
   "/vip/privacy", "/vip/staff-register", "/vip/qr-test", "/account", "/account/login",
@@ -355,12 +362,18 @@ function vitePluginSpaRouteShells(): Plugin {
       const popup = products.filter(product => isPopUpProduct(product));
       const homeProducts = selectHomeDiscoveryProducts(toys, popup);
       fs.writeFileSync(indexPath, renderCatalogDiscoveryShell(shell, homeProducts, "home", productSlug), "utf8");
-      for (const route of SPA_ROUTES) {
+      for (const route of [...SPA_ROUTES, ...SITE_PAGE_ROUTES, ...CATEGORY_ROUTES]) {
         const target = path.join(outDir, ...route.slice(1).split("/")) + ".html";
         fs.mkdirSync(path.dirname(target), { recursive: true });
         let html = renderStaticSeoShell(shell, route);
         if (route === "/products") html = renderCatalogDiscoveryShell(html, toys, "toys", productSlug);
         if (route === "/popup") html = renderCatalogDiscoveryShell(html, popup, "popup", productSlug);
+        if (route.startsWith("/categories/")) {
+          const slug = route.slice("/categories/".length);
+          const categoryPage = CATEGORY_PAGES.find(page => page.slug === slug);
+          if (!categoryPage) throw new Error("Unknown category route: " + route);
+          html = renderCategorySeoShell(html, categoryPage, toys, productSlug);
+        }
         fs.writeFileSync(target, html, "utf8");
       }
       // Same vetted snapshot and publication gate used by sitemap and storefront.
