@@ -65,28 +65,28 @@ describe("client/index.html — HTML الثابت (initial shell)", () => {
     expect(organization.logo).toBe("https://omrantoys.store/brand/logo.png");
     expect(organization.telephone).toContain("+201555570269");
     expect(organization.telephone).toContain("+20403336336");
-    expect((organization.address as Record<string, unknown>[])).toHaveLength(2);
+    expect((organization.address as Record<string, unknown>[])).toHaveLength(1);
 
     expect(website.url).toBe("https://omrantoys.store/");
     const action = website.potentialAction as Record<string, unknown>;
     expect(action["@type"]).toBe("SearchAction");
     expect(String(action.target)).toContain("/products?search=");
 
-    expect(stores).toHaveLength(2);
+    expect(stores).toHaveLength(1);
     expect(stores.map(s => s["@id"])).toEqual([
       "https://omrantoys.store/#store-sayyid-albadawi",
-      "https://omrantoys.store/#store-estad",
     ]);
     const addresses = stores.map(store => store.address as Record<string, unknown>);
     expect(addresses[0].streetAddress).toBe("ميدان السيد البدوي، شارع درب الأبشيهي");
-    expect(addresses[1].streetAddress).toBe("الاستاد، أمام نادي سيتي كلوب ومطعم سي السيد");
+    // مواعيد العمل مؤكدة من المالك: يوميًا من 10 صباحًا حتى 12 مساءً، بدون يوم إجازة.
+    expect(stores[0].openingHours).toBe("Mo-Su 10:00-24:00");
     for (const store of stores) {
       const address = store.address as Record<string, unknown>;
       expect(address.addressLocality).toBe("طنطا");
       expect(address.addressRegion).toBe("الغربية");
       expect(address.addressCountry).toBe("EG");
       expect(store.parentOrganization).toEqual({ "@id": "https://omrantoys.store/#organization" });
-      for (const field of ["openingHours", "geo", "priceRange", "aggregateRating", "telephone"]) {
+      for (const field of ["geo", "priceRange", "aggregateRating", "telephone"]) {
         expect(store).not.toHaveProperty(field);
       }
       expect(address).not.toHaveProperty("postalCode");

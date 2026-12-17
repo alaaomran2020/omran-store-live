@@ -81,19 +81,17 @@ export default function HomeSupportSections() {
         <div className="container">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-black text-brand-blue sm:text-sm">فروعنا في طنطا</p>
-              <h2 id="branches-title" className="mt-1 text-2xl font-black text-brand-navy sm:text-3xl">زورنا في الفرع الأقرب</h2>
+              <p className="text-xs font-black text-brand-blue sm:text-sm">فرعنا في طنطا</p>
+              <h2 id="branches-title" className="mt-1 text-2xl font-black text-brand-navy sm:text-3xl">زورنا في فرعنا في طنطا</h2>
             </div>
             <MapPin className="text-brand-blue" aria-hidden="true" />
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-2">
-            {STORE_BRANCHES.map((branch, index) => (
+            {STORE_BRANCHES.map(branch => (
               <article key={branch.id} className="omran-pressable rounded-[1.6rem] border border-brand-border bg-white p-5 shadow-[0_10px_26px_rgba(18,59,109,.07)]">
-                {index === 0 && (
-                  <span className="inline-flex rounded-full bg-brand-yellow px-2.5 py-1 text-[11px] font-black text-brand-navy">الفرع الرئيسي</span>
-                )}
-                <h3 className={`text-lg font-black text-brand-navy ${index === 0 ? "mt-3" : ""}`}>{branch.name}</h3>
+                <h3 className="text-lg font-black text-brand-navy">{branch.name}</h3>
                 <p className="mt-2 text-sm font-semibold leading-7 text-brand-muted">{branch.address}</p>
+                <p className="mt-2 text-sm font-bold text-brand-blue">يوميًا من 10 صباحًا حتى 12 مساءً</p>
               </article>
             ))}
           </div>

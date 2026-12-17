@@ -686,5 +686,5 @@ export function buildProductMetaDescription(id, fallback) {
   const lastSpace = cut.lastIndexOf(" ");
   const trimmed = (lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd();
   // لا ننهي الوصف بفاصلة أو نقطتين معلقة بعد القطع.
-  return trimmed.replace(/[،,؛;:\-]+$/u, "").trimEnd();
+  return trimmed.replace(/[،,؛;:-]+$/u, "").trimEnd();
 }
