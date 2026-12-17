@@ -4,6 +4,9 @@
  * route as the home page before JavaScript runs.
  */
 import { resolveProductMetaDescription } from "../shared/productMetaDescriptions.js";
+import { getProductContent, buildProductMetaDescription } from "../shared/productContent.js";
+import { getSitePage, SITE_PAGES } from "../shared/sitePages.js";
+import { CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "../shared/categoryContent.js";
 
 export const PUBLIC_PAGE_SEO = Object.freeze({
   "/products": {
@@ -34,6 +37,17 @@ export const PUBLIC_PAGE_SEO = Object.freeze({
     title: "خصوصية بيانات Omran VIP | شركة عمران التجارية",
     description: "اقرأ إشعار خصوصية برنامج Omran VIP للتعرف على البيانات المستخدمة وأغراض المعالجة والمشاركة والحماية، وكيفية التعامل مع طلبات الوصول والتصحيح والمحو.",
   },
+  // الصفحات التعريفية والسياسات: العنوان والوصف من نفس المصدر الذي تعرضه الواجهة.
+  ...Object.fromEntries(
+    Object.entries(SITE_PAGES).map(([route, page]) => [route, { title: page.title, description: page.description }])
+  ),
+  // صفحات التصنيفات: العنوان والوصف مبنيان على نص التصنيف نفسه.
+  ...Object.fromEntries(
+    CATEGORY_PAGES.map(page => [categoryPath(page.slug), {
+      title: page.name + " | عمران تويز - شركة عمران التجارية",
+      description: page.short,
+    }])
+  ),
 });
 
 /** Initial HTML summaries mirror already-approved public page copy; React replaces #root on hydration. */
@@ -95,6 +109,31 @@ function privateRoute(route) {
     route === "/vip/qr-test" || route === "/vip/staff-register";
 }
 
+/**
+ * جسم صفحة تعريفية أو سياسة في الـHTML الأول: نفس نص الواجهة بالحرف، بعناوين
+ * h2 ونقاط، وروابط داخلية للتنقل. لا يُعرض أي رقم تشغيلي غير مؤكد.
+ */
+export function renderSitePageBody(page) {
+  const sections = page.sections.map(section => {
+    const bullets = Array.isArray(section.bullets) && section.bullets.length
+      ? '<ul>' + section.bullets.map(item => '<li>' + htmlEscape(item) + '</li>').join("") + '</ul>'
+      : "";
+    const paragraphs = Array.isArray(section.paragraphs)
+      ? section.paragraphs.map(text => '<p>' + htmlEscape(text) + '</p>').join("")
+      : "";
+    return '<section><h2>' + htmlEscape(section.heading) + '</h2>' + paragraphs + bullets + '</section>';
+  }).join("");
+  const links = [
+    ["/", "الرئيسية"], ["/products", "لعب الأطفال"], ["/about", "من نحن"], ["/contact", "تواصل معنا"],
+    ["/shipping", "الشحن والتوصيل"], ["/returns", "الاستبدال والاسترجاع"], ["/privacy", "الخصوصية"], ["/terms", "الشروط"],
+  ].map(([href, label]) => '<a href="' + href + '">' + label + '</a>').join(" · ");
+  return '<main dir="rtl" aria-label="' + htmlEscape(page.h1) + '">' +
+    '<nav aria-label="مسار التصفح"><a href="/">الرئيسية</a> · <span>' + htmlEscape(page.h1) + '</span></nav>' +
+    '<h1>' + htmlEscape(page.h1) + '</h1><p>' + htmlEscape(page.intro) + '</p>' +
+    sections +
+    '<nav aria-label="روابط داخلية">' + links + '</nav></main>';
+}
+
 export function renderStaticSeoShell(baseHtml, route) {
   const is404 = route === "/404";
   const privatePage = privateRoute(route);
@@ -141,6 +180,12 @@ export function renderStaticSeoShell(baseHtml, route) {
       '  <meta name="robots" content="noindex, nofollow" />\n  </head>',
       "head"
     );
+  }
+  const sitePage = getSitePage(route);
+  if (sitePage) {
+    html = replaceRequired(html, /<div id="root"><\/div>/i,
+      '<div id="root">' + renderSitePageBody(sitePage) + '</div>', "site page root");
+    return html;
   }
   const fallback = PUBLIC_PAGE_FALLBACKS[route];
   if (fallback) {
@@ -251,7 +296,7 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     .replace(/\s+/g, " ").replace(/^\.\s*/, "").trim();
   const defaultDescription = (publicDescription || [name, product.category, "للسعر والتوفر تواصل معنا عبر واتساب"].filter(Boolean).join(" — "))
     .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 160);
-  const description = resolveProductMetaDescription(product.id, defaultDescription);
+  const description = resolveProductMetaDescription(product.id, buildProductMetaDescription(product.id, defaultDescription));
   const candidate = product.processedImage || product.image;
   const image = typeof candidate === "string" && candidate.startsWith("/products/") && !candidate.includes("..") ? ORIGIN + candidate : ORIGIN + "/brand/og-share-1200x630.jpg";
   let html = renderStaticSeoShell(baseHtml, section);
@@ -300,15 +345,31 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
   // Every product therefore has an H1, actual photo, readable description and
   // crawlable internal links even before Google renders the JavaScript app.
   const categoryLabel = String(product.category || "").trim();
+  const content = getProductContent(product.id);
+  const categoryPage = content && catalog === "toys" ? categoryPageForLabel(categoryLabel) : null;
+  const contentSections = content ? [
+    '<section aria-label="عن المنتج"><h2>عن المنتج</h2><p>' + htmlEscape(content.about) + '</p></section>',
+    '<section aria-label="لمين مناسب"><h2>لمين مناسب</h2><p>' + htmlEscape(content.suits) + '</p></section>',
+    '<section aria-label="إمتى وإزاي تستخدمه"><h2>إمتى وإزاي تستخدمه</h2><p>' + htmlEscape(content.use) + '</p></section>',
+    '<section aria-label="إيه اللي جواه"><h2>إيه اللي جواه</h2><p>' + htmlEscape(content.inside) + '</p></section>',
+    '<section aria-label="قبل ما تطلب"><h2>قبل ما تطلب</h2><p>' + htmlEscape(content.tip) + '</p></section>',
+    '<section aria-label="بيانات المنتج"><h2>بيانات المنتج</h2><dl>' +
+      content.facts.map(([label, value]) => '<dt>' + htmlEscape(label) + '</dt><dd dir="auto">' + htmlEscape(value) + '</dd>').join("") +
+      '</dl><p>أي تفاصيل مش مذكورة فوق (زي المقاس الكامل أو الخامة أو مصدر الطاقة) مش متأكدة عندنا، وبتتأكد مع فريق المتجر على واتساب قبل الشراء.</p></section>'
+  ].join("") : '<p>' + htmlEscape(description) + '</p>';
   const details = [
     '<main dir="rtl" aria-label="تفاصيل المنتج">',
     '<nav aria-label="مسار تصفح المنتج"><a href="/">الرئيسية</a> · <a href="' +
-      section + '">' + (catalog === "popup" ? "POP UP" : "ألعاب الأطفال") + '</a></nav>',
+      section + '">' + (catalog === "popup" ? "POP UP" : "ألعاب الأطفال") + '</a>' +
+      (categoryPage ? ' · <a href="' + htmlEscape(categoryPath(categoryPage.slug)) + '">' + htmlEscape(categoryPage.name) + '</a>' : '') +
+      '</nav>',
     '<article><h1>' + htmlEscape(name) + '</h1>',
-    categoryLabel ? '<p>القسم: ' + htmlEscape(categoryLabel) + '</p>' : '',
+    categoryLabel ? '<p>القسم: ' + (categoryPage
+      ? '<a href="' + htmlEscape(categoryPath(categoryPage.slug)) + '">' + htmlEscape(categoryPage.name) + '</a>'
+      : htmlEscape(categoryLabel)) + '</p>' : '',
     '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(name) +
       '" width="480" height="480" loading="eager" decoding="async" />',
-    '<p>' + htmlEscape(description) + '</p>',
+    contentSections,
     '<p>السعر والتوفر بالاستفسار عبر واتساب.</p></article>',
     '<section aria-label="منتجات مشابهة"><h2>منتجات أخرى من نفس القسم</h2><ul>',
     ...relatedProducts.filter(other => other?.id && other.id !== product.id && other.name?.trim())
@@ -319,4 +380,45 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
   ].join("");
   return replaceRequired(html, /<div id="root"><\/div>/i,
     '<div id="root">' + details + '</div>', "product root");
+}
+
+/** صفحة التصنيف المقابلة لاسم تصنيف المنتج في الكتالوج (أو null). */
+function categoryPageForLabel(label) {
+  const slug = categorySlugForLabel(label);
+  return slug ? CATEGORY_PAGES.find(page => page.slug === slug) ?? null : null;
+}
+
+/**
+ * جسم صفحة التصنيف: نص القسم الحقيقي + قائمة المنتجات المنشورة فيه، مع رابط
+ * لكل منتج. تُستخدم لبناء HTML أول قابل للفهرسة قبل تشغيل JavaScript.
+ */
+export function renderCategorySeoShell(baseHtml, categoryPage, products, slugOf = product => product.id) {
+  if (!categoryPage?.slug || !categoryPage.name) throw new Error("Invalid category page");
+  const route = categoryPath(categoryPage.slug);
+  const list = products
+    .filter(product => product?.id && product.name?.trim() && categoryPageForLabel(product.category)?.slug === categoryPage.slug)
+    .map(product => {
+      const image = typeof (product.processedImage || product.image) === "string" ? (product.processedImage || product.image) : "";
+      const photo = image.startsWith("/products/") && !image.includes("..")
+        ? '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(product.name) + '" width="200" height="200" loading="lazy" decoding="async" /> '
+        : "";
+      return '<li>' + photo + '<a href="/products/p/' + encodeURIComponent(slugOf(product)) + '">' + htmlEscape(product.name) + '</a></li>';
+    }).join("");
+  let html = renderStaticSeoShell(baseHtml, route);
+  const body = '<main dir="rtl" aria-label="' + htmlEscape(categoryPage.name) + '">' +
+    '<nav aria-label="مسار التصفح"><a href="/">الرئيسية</a> · <a href="/products">لعب الأطفال</a> · <span>' +
+      htmlEscape(categoryPage.name) + '</span></nav>' +
+    '<h1>' + htmlEscape(categoryPage.name) + '</h1>' +
+    '<p>' + htmlEscape(categoryPage.intro) + '</p>' +
+    '<section aria-label="قبل ما تطلب"><h2>قبل ما تطلب من القسم ده</h2><p>' + htmlEscape(categoryPage.guide) + '</p></section>' +
+    '<section aria-label="منتجات القسم"><h2>منتجات القسم المنشورة</h2><ul>' + list + '</ul></section>' +
+    '<section aria-label="إزاي تطلب"><h2>إزاي تطلب</h2><p>' +
+      'الأسعار والتوفر بيتأكدوا عبر واتساب قبل الطلب، وطلبات الجملة بتتنسق حسب عدد الكراتين أو الدستات الموضح في صفحة كل منتج. ' +
+      'ابعت اسم المنتج أو صورته على واتساب 01555570269، وفريق المتجر بيأكدلك السعر والتوفر وطريقة الاستلام أو التوصيل.' +
+    '</p></section>' +
+    '<nav aria-label="تصنيفات أخرى">' + CATEGORY_PAGES.filter(page => page.slug !== categoryPage.slug)
+      .map(page => '<a href="' + categoryPath(page.slug) + '">' + htmlEscape(page.name) + '</a>').join(" · ") + '</nav>' +
+    '</main>';
+  html = replaceRequired(html, /<div id="root"><\/div>/i, '<div id="root">' + body + '</div>', "category root");
+  return html;
 }

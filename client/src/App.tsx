@@ -35,6 +35,8 @@ const VipPrivacy = lazy(() => import("@/pages/VipPrivacy"));
 const VipQrTest = lazy(() => import("@/pages/VipQrTest"));
 const VipStaffRegistration = lazy(() => import("@/pages/VipStaffRegistration"));
 const VipTerms = lazy(() => import("@/pages/VipTerms"));
+const StoreInfoPage = lazy(() => import("@/pages/StoreInfoPage"));
+const CategoryPage = lazy(() => import("@/pages/CategoryPage"));
 
 /**
  * كل مسارات الإدارة تُركّب AdminAccess نفسه (بوابة Cloudflare Access على
@@ -79,6 +81,9 @@ const ACCOUNT_PATHS = [
   "/account/settings",
 ];
 
+/** الصفحات التعريفية والسياسات — كلها من نفس مصدر المحتوى المشترك. */
+const SITE_PAGE_ROUTES = ["/about", "/contact", "/shipping", "/returns", "/privacy", "/terms"] as const;
+
 function Router() {
   return (
     <Switch>
@@ -89,6 +94,10 @@ function Router() {
       <Route path={"/popup/videos"} component={PopupVideos} />
       <Route path={"/popup"} component={PopUp} />
       <Route path={"/rewards"} component={Rewards} />
+      {SITE_PAGE_ROUTES.map(path => (
+        <Route key={path} path={path}>{() => <StoreInfoPage path={path} />}</Route>
+      ))}
+      <Route path={"/categories/:slug"}>{(params: { slug: string }) => <CategoryPage slug={params.slug} />}</Route>
       <Route path={"/vip"} component={VipProgram} />
       <Route path={"/vip/terms"} component={VipTerms} />
       <Route path={"/vip/privacy"} component={VipPrivacy} />

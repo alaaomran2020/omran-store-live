@@ -15,6 +15,7 @@ import { isPubliclyVisible, type Product } from "./products";
 import { SITE_ORIGIN } from "./site";
 import { isPopUpProduct, type ProductCatalog } from "./productCatalog";
 import { productPagePath, type ProductSegmentSource } from "./productPaths";
+import { CATEGORY_PAGES, categoryPath } from "./categoryContent.js";
 
 export type SitemapEntry = {
   loc: string;
@@ -29,6 +30,15 @@ export type SitemapEntry = {
 export const STATIC_SITEMAP_ENTRIES: readonly SitemapEntry[] = [
   { loc: "/", priority: 1.0 },
   { loc: "/products", priority: 0.9 },
+  // صفحات التصنيفات: نص حقيقي لكل قسم + قائمة منتجاته المنشورة.
+  ...CATEGORY_PAGES.map(page => ({ loc: categoryPath(page.slug), priority: 0.8 })),
+  // صفحات التعريف والسياسات: محتوى دائم ومهم لثقة الزائر.
+  { loc: "/about", priority: 0.7 },
+  { loc: "/contact", priority: 0.7 },
+  { loc: "/shipping", priority: 0.6 },
+  { loc: "/returns", priority: 0.6 },
+  { loc: "/privacy", priority: 0.5 },
+  { loc: "/terms", priority: 0.5 },
   { loc: "/rewards", priority: 0.7 },
   { loc: "/vip", priority: 0.7 },
   { loc: "/vip/terms", priority: 0.5 },

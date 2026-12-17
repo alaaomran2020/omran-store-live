@@ -15,12 +15,80 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/popup</loc>
-    <priority>0.9</priority>
+    <loc>https://omrantoys.store/categories/fawanis-ramadan</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/popup/videos</loc>
+    <loc>https://omrantoys.store/categories/mufarish-ramadan</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/hasalat</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/remot-control</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/tafa3ulya</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/mihan-w-tarkib</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/ta3limiya</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/haraka</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/sibaqat</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/musiqiya</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/3arayes</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/maiya</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/categories/tarkib</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/about</loc>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/contact</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/shipping</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/returns</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/privacy</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://omrantoys.store/terms</loc>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://omrantoys.store/rewards</loc>
@@ -39,327 +107,327 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0034</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D8%B1%D9%8A%D9%85%D9%88%D8%AA-%D8%AE%D8%B6%D8%B1%D8%A7%D8%A1</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0037</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D9%85%D9%81%D8%A7%D8%B1%D8%B4-%D9%81%D8%B1%D8%AF%D9%8A%D8%A9-%D8%A8%D9%8A%D8%AC-%D8%A8%D9%86%D9%82%D9%88%D8%B4-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0039</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1-%D8%A8%D9%8A%D8%AC-%D9%88%D8%A3%D8%B3%D9%88%D8%AF-%D8%A8%D9%86%D9%82%D9%88%D8%B4-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0040</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1-%D8%A3%D8%B3%D9%88%D8%AF-%D8%A8%D8%AE%D8%B7-%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B0%D9%87%D8%A8%D9%8A-%D9%88%D8%B4%D8%B1%D8%A7%D8%B4%D9%8A%D8%A8</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0042</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D9%83%D8%B3%D9%88%D8%A9-%D9%83%D9%86%D8%A8%D8%A9-%D9%88%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%83%D8%B1%D9%8A%D9%85%D9%8A-%D8%B0%D9%87%D8%A8%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0043</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A%D8%A9-%D9%83%D8%B1%D8%AA%D9%88%D9%86%D9%8A%D8%A9-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%88%D8%A7%D9%86</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0044</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A%D8%A9-%D9%83%D8%B1%D8%AA%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0047</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A3%D8%B3%D9%88%D8%AF-%D9%88%D8%A8%D9%8A%D8%AC-%D8%A8%D8%B2%D8%AE%D8%A7%D8%B1%D9%81-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0048</loc>
+    <loc>https://omrantoys.store/products/p/%D9%83%D8%B3%D9%88%D8%A9-%D9%88%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D8%B3%D9%88%D8%AF%D8%A7%D8%A1-%D8%A8%D8%B2%D8%AE%D8%A7%D8%B1%D9%81-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0049</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D9%88%D8%B1%D8%A7%D9%86%D8%B1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%83%D8%AD%D9%84%D9%8A-%D8%B0%D9%87%D8%A8%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0050</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D9%88%D9%85%D9%81%D8%B1%D8%B4-%D8%A8%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D8%AA-%D9%83%D8%B1%D8%AA%D9%88%D9%86%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0058</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1-%D8%B3%D9%81%D8%B1%D8%A9-%D9%88%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D9%83%D8%B1%D9%8A%D9%85%D9%8A-%D8%B0%D9%87%D8%A8%D9%8A-%D9%85%D9%83%D8%B1%D9%85%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0059</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A%D8%A9-%D9%83%D8%B1%D8%AA%D9%88%D9%86%D9%8A%D8%A9-%D9%88%D9%85%D8%B3%D8%A7%D8%AC%D8%AF</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0060</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A3%D8%B5%D9%81%D8%B1-%D9%88%D8%B0%D9%87%D8%A8%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0061</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A3%D8%B3%D9%88%D8%AF-%D9%88%D8%B0%D9%87%D8%A8%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0062</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1-%D8%B3%D9%81%D8%B1%D8%A9-%D9%83%D8%B1%D9%8A%D9%85%D9%8A-%D8%A8%D8%B2%D8%AE%D8%A7%D8%B1%D9%81-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0063</loc>
+    <loc>https://omrantoys.store/products/p/%D8%AE%D8%AF%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%88%D8%A7%D9%86-%D8%A8%D9%86%D9%82%D9%88%D8%B4-%D8%B4%D8%B1%D9%82%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0064</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%81%D8%B1%D8%B4-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A-%D9%85%D8%B1%D8%A8%D8%B9-%D8%A3%D8%B3%D9%88%D8%AF-%D9%88%D8%A8%D9%8A%D8%AC</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0065</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%81%D8%B1%D8%B4-%D8%B3%D9%81%D8%B1%D8%A9-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%83%D8%B1%D9%8A%D9%85-%D9%85%D9%84%D9%88%D9%86</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0066</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%81%D8%B1%D8%B4-%D8%B3%D9%81%D8%B1%D8%A9-%D9%83%D8%A7%D9%85%D9%84-%D8%A8%D9%8A%D8%AC-%D8%A8%D8%AE%D8%B7-%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B0%D9%87%D8%A8%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-0069</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1-%D8%B3%D9%81%D8%B1%D8%A9-%D8%A8%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A%D8%A9-%D9%83%D8%B1%D8%AA%D9%88%D9%86%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-001</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B1%D8%A7%D9%86%D8%B1-%D8%B3%D9%81%D8%B1%D8%A9-%D8%A3%D8%B2%D8%B1%D9%82-%D8%A8%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-002</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A3%D9%85%D9%8A%D8%B1%D8%A7%D8%AA-25-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-003</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%83%D8%B1%D9%8A%D9%85-%D8%AE%D8%B4%D8%A8</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-004</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B9%D8%B1%D8%A8%D8%A9-%D8%A3%D9%85%D9%8A%D8%B1%D8%A7%D8%AA</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-005</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83-%D9%85%D8%B6%D9%8A%D8%A6%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-006</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-%D8%AE%D8%B4%D8%A8</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-007</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B1%D8%A8%D8%A7%D8%B9%D9%8A-%D8%A8%D8%AF%D8%A8%D8%AF%D9%88%D8%A8-25-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-008</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9-30-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-009</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-010</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B1%D9%8A%D8%B4%D8%A9-30-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-011</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B3%D8%AF%D8%A7%D8%B3%D9%8A-%D8%AE%D8%B4%D8%A8-%D8%A8%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-30-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-012</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B3%D8%AF%D8%A7%D8%B3%D9%8A-%D8%AE%D8%B4%D8%A8-45-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-013</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B9%D8%B1%D8%A8%D8%A9-%D8%A3%D9%85%D9%8A%D8%B1%D8%A7%D8%AA-%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-014</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B3%D8%AF%D8%A7%D8%B3%D9%8A-8-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-015</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A7%D9%84%D9%82%D8%AF%D8%B3-%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-016</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A8%D9%84%D9%88%D8%B1%D8%A9-%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83-%D8%A8%D8%B9%D8%B1%D9%88%D8%B3%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-017</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83-%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%A8%D8%AF%D8%A8%D8%AF%D9%88%D8%A8</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-018</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B1%D8%A8%D8%A7%D8%B9%D9%8A-8-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-019</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D9%85%D8%B9%D8%A9-%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-020</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B2%D8%AE%D8%B1%D9%81%D9%8A-%D8%A8%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D8%AA-%D8%A3%D8%B7%D9%81%D8%A7%D9%84</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-021</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%B1%D9%8A%D9%86%D8%AF</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-022</loc>
+    <loc>https://omrantoys.store/products/p/%D9%87%D9%84%D8%A7%D9%84-%D9%85%D8%B1%D8%AC%D9%8A%D8%AD%D8%A9-%D8%A8%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-30-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-023</loc>
+    <loc>https://omrantoys.store/products/p/%D9%87%D9%84%D8%A7%D9%84-%D8%AF%D8%B1%D8%AC-%D8%A8%D8%B9%D8%B1%D9%88%D8%B3%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-024</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AE%D8%B4%D8%A8-%D8%A8%D8%B2%D8%AE%D8%A7%D8%B1%D9%81-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-025</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AB%D9%85%D8%A7%D9%86%D9%8A-9-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-026</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A8%D9%84%D8%A8%D9%84%D9%88%D9%86%D8%A9-%D9%85%D8%B6%D9%8A%D8%A1</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-027</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AE%D8%B4%D8%A8-18-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-028</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%81%D9%88%D9%84-%D8%AE%D8%B4%D8%A8-%D9%85%D8%B6%D9%8A%D8%A6%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-029</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D9%85%D8%B4%D9%83%D8%A7%D8%A9-%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-030</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D9%82%D9%86%D8%A8%D9%84%D8%A9-22-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-031</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AF%D8%B1%D8%A7%D8%AA%D9%8A-33-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-032</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%B1-17-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-033</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AC%D8%A7%D9%85%D8%B9-%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-034</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%A8%D9%84%D9%88%D8%B1%D8%A9-%D8%AE%D8%B4%D8%A8-%D8%A8%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-30-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAM-2026-035</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%AE%D8%B4%D8%A8-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%83%D8%B1%D9%8A%D9%85-45-%D8%B3%D9%85</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261112-01</loc>
+    <loc>https://omrantoys.store/products/p/%D9%81%D8%A7%D9%86%D9%88%D8%B3-%D8%B3%D8%AF%D8%A7%D8%B3%D9%8A-%D8%A8%D8%B9%D8%B1%D9%88%D8%B3%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261112-02</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A8%D8%B4%D8%B9%D8%B1-%D9%83%D9%8A%D8%B1%D9%84%D9%8A-%D9%88%D9%86%D8%B8%D8%A7%D8%B1%D8%A9-%D9%88%D8%B1%D8%AF%D9%8A%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261112-03</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D8%B1-%D8%A7%D9%84%D9%86%D8%A7%D8%B7%D9%82-%D8%AF%D8%A7%D8%AE%D9%84-%D9%82%D9%81%D8%B5-talking-bird</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261112-04</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D9%85%D8%B7%D8%A8%D8%AE-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-47-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A8%D8%AD%D8%B3%D8%A8-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261112-05</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D8%A7%D9%84%D8%AF%D8%A8-%D8%A7%D9%84%D9%82%D8%B7%D8%A8%D9%8A-polar-bear</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261112-06</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D8%B3%D8%A8%D8%A7%D9%82-%D8%B1%D9%8A%D9%85%D9%88%D8%AA-%D9%85%D8%B9-%D8%AA%D8%AD%D9%83%D9%85-%D8%B9%D9%84%D9%89-%D8%B4%D9%83%D9%84-%D8%B9%D8%AC%D9%84%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-RAW-020</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D8%B3%D8%A8%D8%A7%D9%82-%D8%A8%D9%85%D9%82%D9%88%D8%AF-racing-dodge-games</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-CHAT-20261113-01</loc>
+    <loc>https://omrantoys.store/products/p/%D8%AD%D8%B5%D8%A7%D9%84%D8%A9-%D9%86%D9%82%D9%88%D8%AF-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AE%D8%B2%D9%86%D8%A9-%D9%88%D8%B1%D8%AF%D9%8A-%D9%88%D8%A3%D8%B3%D9%88%D8%AF</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-CHAT-20261113-02</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%B1%D8%B3%D9%85-%D9%88%D8%AA%D9%84%D9%88%D9%8A%D9%86-150-%D9%82%D8%B7%D8%B9%D8%A9-art-set</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-CHAT-20261113-03</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D9%83%D8%B1%D8%A7%D8%AA-%D9%85%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%85%D9%88%D9%87-%D8%A3%D8%B2%D8%B1%D9%82-mini-ak47</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-01</loc>
+    <loc>https://omrantoys.store/products/p/%D8%AC%D9%87%D8%A7%D8%B2-%D9%83%D8%A7%D8%B1%D9%8A%D9%88%D9%83%D9%8A-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%85%D8%B9-%D9%85%D9%8A%D9%83%D8%B1%D9%88%D9%81%D9%88%D9%86%D9%8A%D9%86</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-02</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D9%82%D8%A7%D8%B0%D9%81-%D8%B7%D8%A7%D8%A6%D8%B1%D8%A7%D8%AA-%D9%85%D9%84%D9%88%D9%86%D8%A9-air-batter</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-03</loc>
+    <loc>https://omrantoys.store/products/p/%D8%AD%D8%B5%D8%A7%D9%84%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%B3%D8%AA%D8%AA%D8%B4-%D8%B2%D8%B1%D9%82%D8%A7%D8%A1-mini-bank</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-04</loc>
+    <loc>https://omrantoys.store/products/p/%D8%AD%D8%B5%D8%A7%D9%84%D8%A9-%D9%86%D9%82%D9%88%D8%AF-%D9%88%D8%B1%D8%AF%D9%8A%D8%A9-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AE%D8%B2%D9%86%D8%A9</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-05</loc>
+    <loc>https://omrantoys.store/products/p/%D8%A8%D8%B1%D8%AC-%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-06</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D9%85%D8%B3%D8%AF%D8%B3-%D9%85%D9%8A%D8%A7%D9%87-%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-ice-rat</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-07</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-orbital</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-08</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B7%D9%82%D9%85-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-09</loc>
+    <loc>https://omrantoys.store/products/p/%D8%AD%D8%B5%D8%A7%D9%84%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%B3%D8%AA%D8%AA%D8%B4-%D8%A8%D9%86%D9%81%D8%B3%D8%AC%D9%8A%D8%A9-mini-bank</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-10</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D8%B9%D8%AC%D9%84%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-steering-wheel</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-11</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D9%81%D9%82%D8%A7%D8%B9%D8%A7%D8%AA-bubble-game</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-12</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-flashlight</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-13</loc>
+    <loc>https://omrantoys.store/products/p/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D8%AD%D8%B1%D9%83%D8%A7%D8%AA-%D8%A8%D9%87%D9%84%D9%88%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%B1%D9%8A%D9%85%D9%88%D8%AA-stunt-drift</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-14</loc>
+    <loc>https://omrantoys.store/products/p/%D9%84%D8%B9%D8%A8%D8%A9-%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9-%D8%A3%D8%B4%D9%83%D8%A7%D9%84-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%84%D9%88%D9%86%D8%A9-animal-shape-matching</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://omrantoys.store/products/p/OMR-INTAKE-20261120-15</loc>
+    <loc>https://omrantoys.store/products/p/%D9%85%D8%B6%D9%85%D8%A7%D8%B1-%D8%B3%D8%A8%D8%A7%D9%82-%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-contest-dream-of-track</loc>
     <priority>0.6</priority>
   </url>
 </urlset>
