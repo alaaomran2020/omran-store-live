@@ -51,10 +51,18 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: /0403336336/ }).getAttribute("href")).toBe("tel:+20403336336");
   });
 
-  it("لا يضيف روابط قانونية غير موجودة", () => {
+  it("يربط صفحات السياسات من الفوتر بعد إنشائها فعليًا", () => {
     render(<SiteFooter />);
-    expect(screen.queryByText("سياسة الخصوصية")).toBeNull();
-    expect(screen.queryByText("الشروط والأحكام")).toBeNull();
-    expect(screen.queryByText("الاستبدال والاسترجاع")).toBeNull();
+    const expected: Array<[string, string]> = [
+      ["من نحن", "/about"],
+      ["تواصل معنا", "/contact"],
+      ["الشحن والتوصيل", "/shipping"],
+      ["الاستبدال والاسترجاع", "/returns"],
+      ["سياسة الخصوصية", "/privacy"],
+      ["الشروط والأحكام", "/terms"],
+    ];
+    for (const [label, href] of expected) {
+      expect(screen.getByRole("link", { name: label }).getAttribute("href"), label).toBe(href);
+    }
   });
 });

@@ -10,6 +10,16 @@ export const FOOTER_NAVIGATION = [
   { label: "مزايا وعروض", href: "/rewards" },
 ] as const;
 
+/** صفحات التعريف والسياسات — مربوطة من الفوتر عشان الزائر ومحرك البحث يلاقوها. */
+export const FOOTER_INFO_NAVIGATION = [
+  { label: "من نحن", href: "/about" },
+  { label: "تواصل معنا", href: "/contact" },
+  { label: "الشحن والتوصيل", href: "/shipping" },
+  { label: "الاستبدال والاسترجاع", href: "/returns" },
+  { label: "سياسة الخصوصية", href: "/privacy" },
+  { label: "الشروط والأحكام", href: "/terms" },
+] as const;
+
 const whatsappUrl = (() => {
   const number = whatsappNumber();
   if (!number) return null;
@@ -105,6 +115,26 @@ function FooterNavigation() {
       <h2 id="footer-nav-title" className="text-sm font-black text-white">تصفح المتجر</h2>
       <ul className="mt-4 space-y-1.5">
         {FOOTER_NAVIGATION.map(link => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              className="inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-bold text-white/68 transition duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/15"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function FooterInfoNavigation() {
+  return (
+    <nav aria-labelledby="footer-info-title">
+      <h2 id="footer-info-title" className="text-sm font-black text-white">معلومات وسياسات</h2>
+      <ul className="mt-4 space-y-1.5">
+        {FOOTER_INFO_NAVIGATION.map(link => (
           <li key={link.href}>
             <a
               href={link.href}
@@ -244,9 +274,10 @@ export default function SiteFooter({ socialBrand = "omran" }: SiteFooterProps) {
       <div className="pointer-events-none absolute -start-24 top-8 hidden h-48 w-48 sm:block rounded-full bg-brand-blue/20 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -end-24 bottom-20 hidden h-56 w-56 sm:block rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden="true" />
 
-      <div className="container relative grid gap-9 py-10 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-[1.25fr_.65fr_1.25fr_1fr] lg:gap-10 lg:py-14">
+      <div className="container relative grid gap-9 py-10 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-[1.25fr_.6fr_.8fr_1.15fr_1fr] lg:gap-8 lg:py-14">
         <FooterBrand />
         <FooterNavigation />
+        <FooterInfoNavigation />
         <FooterCompanyInfo />
         <FooterSocial socialBrand={socialBrand} />
       </div>

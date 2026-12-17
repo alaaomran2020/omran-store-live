@@ -20,6 +20,7 @@ import type { Product } from "@/lib/productsClient";
 import type { ProductCatalog } from "@shared/productCatalog";
 import { displayCategoryName } from "@shared/taxonomy";
 import { resolveProductMetaDescription } from "@shared/productMetaDescriptions";
+import { buildProductMetaDescription } from "@shared/productContent";
 import { isPubliclyVisible } from "@shared/products";
 import { productPagePath } from "@shared/productPaths";
 import {
@@ -331,7 +332,7 @@ export function ProductStructuredData({
             .filter(Boolean)
             .join(" ")
         );
-    const description = resolveProductMetaDescription(id, defaultDescription);
+    const description = resolveProductMetaDescription(id, buildProductMetaDescription(id, defaultDescription));
     const ogImage = safeAbsoluteUrl(images[0] ?? null) ?? SOCIAL_FALLBACK_IMAGE;
 
     const previous = captureHeadState();

@@ -1,0 +1,125 @@
+// @vitest-environment node
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { PUBLIC_PRODUCTS_SNAPSHOT } from "./lib/publicProductsSnapshot";
+import { getProductContent, buildProductMetaDescription } from "@shared/productContent";
+import { SITE_PAGES } from "@shared/sitePages";
+import { CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "@shared/categoryContent";
+import { buildSitemapEntries } from "@shared/sitemap";
+import {
+  PUBLIC_PAGE_SEO,
+  renderStaticSeoShell,
+  renderProductSeoShell,
+  renderCategorySeoShell,
+} from "../../scripts/static-seo-shell.mjs";
+
+const shell = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const wordCount = (value: string) => (value.match(/[A-Za-z0-9\u0600-\u06FF]+/g) ?? []).length;
+
+describe("محتوى صفحات المنتجات", () => {
+  it("كل منتج منشور له محتوى كامل، ومفيش منتج منشور بدون نص", () => {
+    for (const product of PUBLIC_PRODUCTS_SNAPSHOT) {
+      const content = getProductContent(product.id);
+      expect(content, product.id).not.toBeNull();
+      const words = wordCount([content!.about, content!.suits, content!.use, content!.inside, content!.tip].join(" "));
+      expect(words, `${product.id} كلمات`).toBeGreaterThanOrEqual(45);
+      expect(content!.facts.length, `${product.id} حقائق`).toBeGreaterThan(0);
+    }
+  });
+
+  it("لا يوجد وصفان متطابقان بين المنتجات (إصلاح التكرار)", () => {
+    const abouts = new Map<string, string>();
+    for (const product of PUBLIC_PRODUCTS_SNAPSHOT) {
+      const content = getProductContent(product.id)!;
+      const previous = abouts.get(content.about);
+      expect(previous, `تكرار بين ${product.id} و${previous}`).toBeUndefined();
+      abouts.set(content.about, product.id);
+    }
+  });
+
+  it("وصف الميتا لكل منتج فريد وطوله داخل الحد", () => {
+    const seen = new Map<string, string>();
+    for (const product of PUBLIC_PRODUCTS_SNAPSHOT) {
+      const meta = buildProductMetaDescription(product.id, product.description);
+      expect(meta.length, product.id).toBeLessThanOrEqual(158);
+      expect(meta.endsWith(" "), product.id).toBe(false);
+      const previous = seen.get(meta);
+      expect(previous, `ميتا مكرر بين ${product.id} و${previous}`).toBeUndefined();
+      seen.set(meta, product.id);
+    }
+  });
+
+  it("HTML الأول لصفحة المنتج فيه الأقسام وبيانات المنتج ورابط التصنيف", () => {
+    const product = PUBLIC_PRODUCTS_SNAPSHOT[0];
+    const html = renderProductSeoShell(shell, product, "toys", [], (item: { id: string }) => item.id);
+    const content = getProductContent(product.id)!;
+    for (const heading of ["عن المنتج", "لمين مناسب", "إمتى وإزاي تستخدمه", "إيه اللي جواه", "قبل ما تطلب", "بيانات المنتج"]) {
+      expect(html, heading).toContain(heading);
+    }
+    expect(html).toContain(content.about.slice(0, 30));
+    const slug = categorySlugForLabel(product.category);
+    if (slug) expect(html).toContain(categoryPath(slug));
+    expect(html).not.toMatch(/\d+\s*(جنيه|ج\.م)/);
+  });
+});
+
+describe("الصفحات التعريفية والسياسات", () => {
+  it("كل صفحة لها عنوان ووصف داخل الحدود ومحتوى حقيقي", () => {
+    for (const [route, page] of Object.entries(SITE_PAGES)) {
+      expect(page.title.length, route).toBeLessThanOrEqual(70);
+      expect(page.description.length, route).toBeLessThanOrEqual(160);
+      expect(page.sections.length, route).toBeGreaterThanOrEqual(3);
+      const words = wordCount([page.intro, ...page.sections.flatMap(section => [...(section.paragraphs ?? []), ...(section.bullets ?? [])])].join(" "));
+      expect(words, route).toBeGreaterThanOrEqual(120);
+      expect(PUBLIC_PAGE_SEO[route], route).toBeTruthy();
+    }
+  });
+
+  it("HTML الأول لكل صفحة يحتوي كل عناوين الأقسام ونصها", () => {
+    for (const [route, page] of Object.entries(SITE_PAGES)) {
+      const html = renderStaticSeoShell(shell, route);
+      expect(html, route).toContain(page.h1);
+      for (const section of page.sections) {
+        expect(html, `${route} · ${section.heading}`).toContain(section.heading);
+      }
+      expect(html, route).not.toMatch(/محتاج تأكيد/);
+    }
+  });
+
+  it("سياسة الاستبدال مبنية على المدد القانونية المطلوبة", () => {
+    const returns = SITE_PAGES["/returns"];
+    const text = [returns.intro, ...returns.sections.flatMap(section => [...(section.paragraphs ?? []), ...(section.bullets ?? [])])].join(" ");
+    expect(text).toContain("14 يوم");
+    expect(text).toContain("30 يوم");
+    expect(text).toContain("181");
+  });
+});
+
+describe("صفحات التصنيفات", () => {
+  it("كل تصنيف موجود في الكتالوج المنشور له صفحة تصنيف", () => {
+    for (const product of PUBLIC_PRODUCTS_SNAPSHOT) {
+      expect(categorySlugForLabel(product.category), product.id).not.toBeNull();
+    }
+    for (const page of CATEGORY_PAGES) {
+      expect(page.intro.length, page.slug).toBeGreaterThan(80);
+      expect(wordCount(page.intro + " " + page.guide), page.slug).toBeGreaterThanOrEqual(60);
+    }
+  });
+
+  it("HTML الأول لصفحة التصنيف يسرد منتجاتها المنشورة", () => {
+    const page = CATEGORY_PAGES[0];
+    const products = PUBLIC_PRODUCTS_SNAPSHOT.filter(product => categorySlugForLabel(product.category) === page.slug);
+    const html = renderCategorySeoShell(shell, page, PUBLIC_PRODUCTS_SNAPSHOT, (item: { id: string }) => item.id);
+    expect(products.length).toBeGreaterThan(0);
+    expect(html).toContain(page.name);
+    expect(html).toContain(products[0].name);
+  });
+});
+
+describe("خريطة الموقع تشمل الصفحات الجديدة", () => {
+  it("تضم صفحات التعريف والسياسات وكل التصنيفات", () => {
+    const entries = buildSitemapEntries(PUBLIC_PRODUCTS_SNAPSHOT).map(entry => entry.loc);
+    for (const route of Object.keys(SITE_PAGES)) expect(entries).toContain("https://omrantoys.store" + route);
+    for (const page of CATEGORY_PAGES) expect(entries).toContain("https://omrantoys.store" + categoryPath(page.slug));
+  });
+});
