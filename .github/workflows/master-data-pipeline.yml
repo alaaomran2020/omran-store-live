@@ -5,14 +5,14 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "public/catalog/products.csv"
+      - "data/catalog/products.csv"
       - "scripts/master-data-pipeline.mjs"
       - ".github/workflows/master-data-pipeline.yml"
       - "docs/MASTER-SCHEMA-V1.md"
   push:
     branches: [main]
     paths:
-      - "public/catalog/products.csv"
+      - "data/catalog/products.csv"
       - "scripts/master-data-pipeline.mjs"
       - ".github/workflows/master-data-pipeline.yml"
       - "docs/MASTER-SCHEMA-V1.md"
@@ -43,5 +43,5 @@ jobs:
           set -euo pipefail
           ! grep -R "secrets\." .github/workflows/master-data-pipeline.yml
           ! grep -R "googleapis\.com\|generativelanguage" scripts/master-data-pipeline.mjs docs/MASTER-SCHEMA-V1.md
-          git diff --exit-code -- public/catalog/products.csv
+          git diff --exit-code -- data/catalog/products.csv
           echo "API-free contract: PASS"

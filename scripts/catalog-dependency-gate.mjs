@@ -4,7 +4,7 @@
  *
  * The storefront has exactly ONE catalog source of truth:
  *
- *   public/catalog/products.csv   (repository-controlled)
+ *   data/catalog/products.csv   (repository-controlled)
  *     -> scripts/generate-public-products-snapshot.ts   (build time, no network for data)
  *       -> client/src/lib/publicProductsSnapshot.ts     (bundled, same data the sitemap uses)
  *

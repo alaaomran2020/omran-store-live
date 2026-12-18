@@ -8,7 +8,7 @@ import { POPUP_PRODUCTS_SNAPSHOT } from "./popupProductsSnapshot";
  *
  * لا يوجد أي نداء كتالوج خارجي وقت التشغيل: لا Apps Script، ولا Google Sheet،
  * ولا بوابة Make. اللقطة تُولَّد وتُتحقَّق وقت البناء من
- * `public/catalog/products.csv` المملوك للمستودع، وهي نفس البيانات التي يبني
+ * `data/catalog/products.csv` المملوك للمستودع، وهي نفس البيانات التي يبني
  * منها الـsitemap وبيانات SEO المهيكلة — فلا يمكن أن تختلف الواجهة عن الفهرسة.
  */
 

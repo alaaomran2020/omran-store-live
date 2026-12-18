@@ -11,7 +11,7 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 
 const inputPath = resolve(process.argv[2] || ".ramadan-source/products.json");
-const csvPath = resolve("public/catalog/products.csv");
+const csvPath = resolve("data/catalog/products.csv");
 const records = JSON.parse((await readFile(inputPath, "utf8")).replace(/^\uFEFF/, ""));
 if (!Array.isArray(records) || records.length !== 36) {
   throw new Error("Expected exactly 36 verified media rows from D1");

@@ -19,7 +19,7 @@
                     },
     "github":  {
                    "repository":  "alaaomran2020/omran-store-live",
-                   "catalog_path":  "public/catalog/products.csv"
+                   "catalog_path":  "data/catalog/products.csv"
                },
     "publication_gate":  {
                              "active":  true,

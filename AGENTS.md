@@ -10,7 +10,7 @@ These are repository-wide instructions for AI coding agents (including Codex). R
 
 ## Architecture and product data
 - Follow the actual repo architecture: React + TypeScript + Tailwind + Vite, static Cloudflare Pages storefront.
-- The **repository's production catalog source is `public/catalog/products.csv`**, transformed at build time into the public snapshot. Do not introduce runtime Google Sheet, Apps Script, Make, or other external catalog fallbacks. Follow `README.md` and existing product publication guards.
+- The **repository's production catalog source is `data/catalog/products.csv`**, transformed at build time into the public snapshot. Do not introduce runtime Google Sheet, Apps Script, Make, or other external catalog fallbacks. Follow `README.md` and existing product publication guards.
 - Egypt System may be the external operational inventory reference, but a historical September backup is **read-only lookup material**, not a live catalog source. Do not import old SQL directly into production, infer current stock or prices, or write to an Egypt System database. Match new items against a current export including item codes, barcodes and units; flag uncertain matches and duplicates for review.
 - Do not modify live catalog content, product IDs, slugs, canonicals, product URLs, stock, prices, or public media references without explicit owner approval and verified input data. New product images start in the existing review pipeline; do not publish automatically.
 - Keep the separate POP UP catalog separate. Do not remove or bypass product-intake security, publication guards, access checks, or existing integration gates. The isolated intake security migration remains review-only unless separately authorized.

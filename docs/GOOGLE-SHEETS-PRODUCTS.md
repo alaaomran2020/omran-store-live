@@ -3,7 +3,7 @@
 > ⚠️ **وثيقة تاريخية.** هذا المسار لم يعد معماريّة الإنتاج.
 >
 > مصدر الحقيقة الوحيد للكتالوج الآن هو ملف المستودع
-> `public/catalog/products.csv`، ويحوّله البناء إلى
+> `data/catalog/products.csv`، ويحوّله البناء إلى
 > `client/src/lib/publicProductsSnapshot.ts`. لا Google Sheet حي ولا Apps
 > Script ولا Make يغذّي كتالوج الإنتاج، ولم يعد `VITE_PRODUCTS_SHEET_URL`
 > موجودًا. راجع `docs/CURRENT-ARCHITECTURE.md` و`README.md`.

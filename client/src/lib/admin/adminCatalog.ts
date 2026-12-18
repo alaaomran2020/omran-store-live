@@ -202,18 +202,6 @@ async function fetchGatewayCatalog(signal?: AbortSignal): Promise<AdminProduct[]
   return products;
 }
 
-async function fetchBundledCsv(signal?: AbortSignal): Promise<AdminProduct[]> {
-  const response = await fetch("/catalog/products.csv", { signal, cache: "no-store" });
-  if (!response.ok) throw new Error(`bundled_csv_${response.status}`);
-  const csv = await response.text();
-  if (!csv.trim() || /^\s*<(!doctype|html)/i.test(csv)) {
-    throw new Error("bundled_csv_invalid");
-  }
-  return parseProductsCsv(csv, { includeInactive: true }).map(product =>
-    enrich(product, {})
-  );
-}
-
 function snapshotCatalog(): AdminProduct[] {
   const all: Product[] = [
     ...PUBLIC_PRODUCTS_SNAPSHOT,
@@ -223,7 +211,7 @@ function snapshotCatalog(): AdminProduct[] {
 }
 
 /**
- * يجلب كتالوج الإدارة الكامل. لا يرمي أبدًا في الوجهات الطبيعية: يجرّب المصادر
+ * كتالوج الإدارة الكامل. لا يرمي أبدًا في الوجهات الطبيعية: يجرّب المصادر
  * بالترتيب ويُرجع المصدر المستخدم فعليًا (للإفصاح الصادق في الواجهة).
  */
 export async function fetchAdminCatalog(): Promise<AdminCatalogPayload> {
@@ -237,13 +225,6 @@ export async function fetchAdminCatalog(): Promise<AdminCatalogPayload> {
     // البوابة غير متاحة/محظورة — جرّب الكتالوج المضمّن.
   } finally {
     clearTimeout(timer);
-  }
-
-  try {
-    const bundled = await fetchBundledCsv();
-    if (bundled.length > 0) return { products: bundled, source: "bundled-csv", fetchedAt };
-  } catch {
-    // استمر للقطات.
   }
 
   return { products: snapshotCatalog(), source: "bundle-snapshots", fetchedAt };

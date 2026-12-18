@@ -257,8 +257,8 @@ if (exists("client/src/lib/makeGateway.ts")) {
 
 // --- Single catalog source of truth -----------------------------------------
 assert(
-  exists("public/catalog/products.csv"),
-  "missing catalog source of truth: public/catalog/products.csv"
+  exists("data/catalog/products.csv"),
+  "missing catalog source of truth: data/catalog/products.csv"
 );
 
 if (exists("client/src/lib/productsClient.ts")) {
@@ -288,7 +288,7 @@ if (exists("client/src/lib/productsClient.ts")) {
 if (exists("scripts/generate-public-products-snapshot.ts")) {
   const generator = read("scripts/generate-public-products-snapshot.ts");
   assert(
-    generator.includes("public/catalog/products.csv"),
+    generator.includes("data/catalog/products.csv"),
     "snapshot generator must read the repository catalog source of truth"
   );
   assert(

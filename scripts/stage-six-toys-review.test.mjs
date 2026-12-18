@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 const root=process.cwd();
 const base=resolve(root,"docs/product-intake/2026-11-10-six-products");
-const catalog=await readFile(resolve(root,"public/catalog/products.csv"),"utf8");
+const catalog=await readFile(resolve(root,"data/catalog/products.csv"),"utf8");
 const list=JSON.parse(await readFile(resolve(base,"review-catalog.json"),"utf8"));
 const original=JSON.parse(await readFile(resolve(base,"products.pending.json"),"utf8"));
 const rows=catalog.split(/\r?\n/).filter(r=>r.startsWith("OMR-INTAKE-20261112-"));

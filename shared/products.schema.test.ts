@@ -60,7 +60,7 @@ describe("Products v3 schema compatibility", () => {
 // actual publication parser; a stale review_reason can silently hide them.
 describe("20 November 2026 intake publication", () => {
   it("includes all 15 approved products with same-origin images", () => {
-    const csv = readFileSync(resolve(process.cwd(), "public/catalog/products.csv"), "utf8");
+    const csv = readFileSync(resolve(process.cwd(), "data/catalog/products.csv"), "utf8");
     const visible = parseProductsCsv(csv);
     const newlyPublished = visible.filter(product => product.id.startsWith("OMR-INTAKE-20261120-"));
     expect(newlyPublished).toHaveLength(15);

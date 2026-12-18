@@ -26,6 +26,6 @@ git push origin main        # بيدك أنت، ليس مني
 - الصور الأصلية `*-original.jpg` لم تُفقد: موجودة في تاريخ `main`، ويمكن استرجاعها بـ:
 ```bash
 git checkout 90fd7ea -- public/products/processed/toys-20261120/
-git checkout 90fd7ea -- public/catalog/products.csv
+git checkout 90fd7ea -- data/catalog/products.csv
 ```
 - روابط المنتجات القديمة تعمل في كل الأحوال: التحويلات مضافة في `_redirects` وفي صفحات HTML، ولو رجع الكود القديم تعمل الروابط القديمة كما كانت.

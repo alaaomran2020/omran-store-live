@@ -29,7 +29,7 @@ env:
   # Single catalog source of truth: the repository file in this very checkout.
   # No Apps Script, no live Google Sheet, no Make gateway, no network fetch for
   # catalog DATA. The build is therefore deterministic for a given commit.
-  CATALOG_SOURCE_FILE: public/catalog/products.csv
+  CATALOG_SOURCE_FILE: data/catalog/products.csv
 
 jobs:
   validate-storefront:
