@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parseProductsCsv } from "@shared/products";
 import { PUBLIC_PRODUCTS_SNAPSHOT } from "./publicProductsSnapshot";
 
-const source = readFileSync(new URL("../../../public/catalog/products.csv", import.meta.url), "utf8");
+const source = readFileSync(new URL("../../../data/catalog/products.csv", import.meta.url), "utf8");
 const generated = JSON.parse(readFileSync(new URL("../../../public/data/products.generated.json", import.meta.url), "utf8")) as {
   products: { id: string; price?: number | null; description?: string }[];
 };

@@ -15,7 +15,7 @@ is moved to runtime APIs. See [migration/rollback checklist](docs/PRODUCT-INTAKE
 
 - Static Vite storefront على Cloudflare Pages فقط.
 - لا Backend ولا API ولا VPS ولا MySQL ولا Docker ولا Cloudflare Tunnel ولا Worker runtime.
-- **مصدر الحقيقة الوحيد للكتالوج هو ملف المستودع `public/catalog/products.csv`.**
+- **مصدر الحقيقة الوحيد للكتالوج هو ملف المستودع `data/catalog/products.csv`.**
   يحوّله البناء إلى لقطة مضمّنة داخل `client/src/lib/publicProductsSnapshot.ts`
   عبر `scripts/generate-public-products-snapshot.ts` — بلا أي نداء شبكة للبيانات.
 - منتجات POP UP الخمسة معزولة داخل `client/src/lib/popupProductsSnapshot.ts`.
@@ -30,7 +30,7 @@ is moved to runtime APIs. See [migration/rollback checklist](docs/PRODUCT-INTAKE
     `VITE_PRODUCTS_SHEET_URL`).
 - بيانات المنتجات الإنتاجية محمية: لا تُعدَّل المعرفات أو الروابط أو الأسماء أو
   الأسعار أو التوفر أو الأوصاف أو مراجع الصور إلا عبر تعديل مُعتمد على
-  `public/catalog/products.csv`.
+  `data/catalog/products.csv`.
 - Product Image Intake داخل `/admin/product-intake` لاستقبال صور من Camera / Upload / Facebook / Instagram / WhatsApp / Telegram / Sync.
 - أي صورة جديدة تبدأ `NEEDS_REVIEW` ولا تُنشر تلقائيًا.
 - حقول Intake في Sheet: `image_source`, `image_source_ref`, `image_verification_status`, `image_match_key`, `intake_channel`, `intake_notes`.
@@ -73,7 +73,7 @@ pnpm sitemap:generate
 مسار النشر حتمي:
 
 ```
-public/catalog/products.csv            ← مصدر الحقيقة (داخل المستودع)
+data/catalog/products.csv            ← مصدر الحقيقة (داخل المستودع)
   → scripts/generate-public-products-snapshot.ts   (وقت البناء، بلا شبكة للبيانات)
     → client/src/lib/publicProductsSnapshot.ts     (مضمّن في الحزمة)
       → الواجهة + sitemap + البيانات المهيكلة      (نفس المصدر بالضبط)

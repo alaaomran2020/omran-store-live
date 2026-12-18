@@ -10,7 +10,7 @@
 - No writes to the office SQL database by this migration. Never install software directly on the existing office SQL server as part of the storefront changes.
 
 ## Immediate public catalog transition
-- Old toys and miscellaneous items: `active=FALSE` in `public/catalog/products.csv` (archived in Git).
+- Old toys and miscellaneous items: `active=FALSE` in `data/catalog/products.csv` (archived in Git).
 - Temporarily retain: rows in `فوانيس رمضان` plus clearly seasonal textiles (مفارش، رانر، ستائر، خداديات، كسوة). Seasonal hanging decor excluded unless re-approved.
 - Legacy POP UP product snapshot retired (all five) until approved re-intake; original Git revision remains recoverable.
 - Rebuild static snapshot + sitemap + HTML product shells from the same approved source. Verify forbidden IDs absent from initial HTML, rendered UI, and sitemap.
@@ -56,7 +56,7 @@ Run on an authorized **office PC** that already has read access to Egypt System.
 - Default: NOT PUBLISHED. Only after confirmed image and item identity, owner-approved status `PUBLISHED + PASS`.
 - Never pull back changes from the public website into Egypt System.
 - Do not expose cost, retail, wholesale, supplier info, staff, or full stock figures in public output.
-- Existing runtime still uses build-time `public/catalog/products.csv`. Continuous Egypt System -> Cloudflare product sync is NOT implemented by this PR.
+- Existing runtime still uses build-time `data/catalog/products.csv`. Continuous Egypt System -> Cloudflare product sync is NOT implemented by this PR.
 - Future importer must be idempotent, protect confirmed identifiers, leave manual approval intact, handle empty export and zero stock separately, and preserve the last-good published catalog if an export fails.
 
 ## Recovery playbook

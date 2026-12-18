@@ -4,7 +4,7 @@
  *
  * هذا السكربت لا يكتب إلى Google Sheets ولا يستخدم Service Account أو أي API key.
  * وظيفته فقط:
- * 1) قراءة الكتالوج الحالي من ملف المستودع `public/catalog/products.csv`
+ * 1) قراءة الكتالوج الحالي من ملف المستودع `data/catalog/products.csv`
  *    (مصدر الحقيقة الوحيد) أو snapshot محلي للمراجعة.
  * 2) مقارنة automation/product-metadata.json بالبيانات الحالية.
  * 3) إنشاء خطة INSERT / UPDATE / HOLD محلية للمراجعة البشرية.
@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // مصدر الحقيقة الوحيد للكتالوج: ملف المستودع. لا Apps Script ولا Sheet حي.
-const CATALOG_CSV_FILE = "public/catalog/products.csv";
+const CATALOG_CSV_FILE = "data/catalog/products.csv";
 
 const PLAN_JSON = "automation/sheet-upsert-plan.json";
 const PLAN_CSV = "automation/sheet-upsert-plan.csv";

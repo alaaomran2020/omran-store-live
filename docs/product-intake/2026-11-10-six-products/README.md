@@ -8,7 +8,7 @@
 
 - الصور الست الأصلية موجودة في حزمة Google Drive الخاصة `02_QA_RESULTS/Omran_6_Original_Photos_REVIEW_ONLY_2026-11-11.zip`. تم التحقق من SHA-256 لكل صورة مقابل سجل `products.pending.json`.
 - ست صور WebP مستخرجة من الأصول بعد تغيير التنسيق/الحجم فقط، بلا تعديل تركيب المنتج أو نص العبوة: `public/products/processed/toys-20261112/photo-XX-original.webp`.
-- تمت إضافة **ستة صفوف فقط على فرع التطوير** إلى `public/catalog/products.csv` بمعرّفات مستقلة للموقع `OMR-INTAKE-20261112-01` إلى `06`؛ هذه **ليست** SKU/Barcode ولا `EgyptSystem.Item_Id`.
+- تمت إضافة **ستة صفوف فقط على فرع التطوير** إلى `data/catalog/products.csv` بمعرّفات مستقلة للموقع `OMR-INTAKE-20261112-01` إلى `06`؛ هذه **ليست** SKU/Barcode ولا `EgyptSystem.Item_Id`.
 - بعد اعتماد صاحب المتجر تحديث جميع منتجات هذه المجموعة، جرى إعداد الصفوف لحالة `active=TRUE` و`workflow_status=PUBLISHED` و`qa_status=PASS`. الصورة الأساسية هي استوديو مُحسّن بالذكاء الاصطناعي من صورة المنتج الأصلي؛ تُحفظ الصور الحقيقية بجوارها للمراجعة والتوثيق. لا تُستخدم الصور الاصطناعية كدليل على تفاصيل غير واضحة في الأصل.
 - السعر، المخزون، كود Egypt System، الباركود ووحدة البيع غير مختلقة. منتج PHOTO-05 معلم `age_min=14` استنادًا إلى العبوة، مع تنبيه السلامة ضمن الوصف.
 - `review-catalog.json` يتضمن أسماء ووصفًا ومصادر صور وأصنافًا قديمة مشابهة للمراجعة، و`review-gallery.html` معرض محلي منفصل يعرض الصور الأصلية. جميع الصور التجارية المحسّنة داخل `public/products/processed/toys-20261112/omran-toy-XX-studio.webp`.

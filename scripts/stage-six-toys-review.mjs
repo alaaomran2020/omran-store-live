@@ -3,7 +3,7 @@ import {resolve} from "node:path";
 const root=process.cwd();
 const d=resolve(root,"docs/product-intake/2026-11-10-six-products");
 const source=JSON.parse(await readFile(resolve(d,"products.pending.json"),"utf8"));
-const catalog=resolve(root,"public/catalog/products.csv");
+const catalog=resolve(root,"data/catalog/products.csv");
 const current=await readFile(catalog,"utf8");
 const columns=current.split(/\r?\n/,1)[0].replace(/^\uFEFF/,"").split(",");
 const expected=["id","name","price","category","description","image","active","sort_order","product_prompt","workflow_status","qa_status","source_drive_id","processed_image","review_reason","sku","age_min","age_max"];

@@ -3,7 +3,7 @@ import type { Product } from "@shared/products";
 /**
  * AUTO-GENERATED last-known-good public catalog snapshot.
  *
- * Source of truth: public/catalog/products.csv (repository-controlled).
+ * Source of truth: data/catalog/products.csv (repository-controlled).
  * Images: verified at build time and staged into same-origin Cloudflare Pages assets.
  * Generator: scripts/generate-public-products-snapshot.ts
  * Gate: active=true + workflow_status=PUBLISHED + qa_status=PASS.

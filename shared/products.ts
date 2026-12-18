@@ -741,7 +741,7 @@ export function searchProducts(products: Product[], query: string): Product[] {
  * ⚠️ أُزيلت هنا دوال جلب الكتالوج من Google Sheet (`normalizeSheetUrl`،
  * `fetchProductsPayload`) وكذلك نوع `FetchLike`.
  *
- * مصدر الحقيقة الوحيد للكتالوج صار ملف المستودع `public/catalog/products.csv`
+ * مصدر الحقيقة الوحيد للكتالوج صار ملف المستودع `data/catalog/products.csv`
  * الذي يُحوَّل وقت البناء إلى اللقطة المضمّنة عبر
  * `scripts/generate-public-products-snapshot.ts` باستخدام `parseProductsCsv`.
  * لا تُعِد إضافة أي دالة تجلب كتالوجًا من Apps Script أو Google Sheet أو Make.

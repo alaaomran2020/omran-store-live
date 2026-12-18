@@ -36,7 +36,7 @@ Missing price or quantity is allowed. The storefront must use WhatsApp inquiry i
 
 This repository does not use Gemini API, Google Sheets API, service accounts, access tokens, or repository secrets for the Master Data Pipeline.
 
-Google Drive and Google Sheets remain the operational workspace for human-managed product data. When approved catalog data is synchronized/exported into `public/catalog/products.csv`, GitHub Actions performs local validation only.
+Google Drive and Google Sheets remain the operational workspace for human-managed product data. When approved catalog data is synchronized/exported into `data/catalog/products.csv`, GitHub Actions performs local validation only.
 
 AI-generated copy may be prepared manually in ChatGPT or Google AI Studio and then reviewed before being written to the operational sheet. AI enrichment never grants publication approval.
 

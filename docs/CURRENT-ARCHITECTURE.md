@@ -81,7 +81,7 @@ Cloudflare Access، وهي غير مفعّلة حتى تُنشر البوابة 
 ### Catalog source of truth (single, repository-controlled)
 
 ```
-public/catalog/products.csv                      <- the only catalog source of truth
+data/catalog/products.csv                      <- the only catalog source of truth
   -> scripts/generate-public-products-snapshot.ts   (build time; no network for data)
     -> client/src/lib/publicProductsSnapshot.ts     (bundled toys catalog)
        client/src/lib/popupProductsSnapshot.ts      (bundled POP UP catalog, isolated)
@@ -104,7 +104,7 @@ public/catalog/products.csv                      <- the only catalog source of t
   catalog action.
 - Production catalog records are protected: product IDs, slugs, URLs, names,
   prices, availability, descriptions, options and image references must not be
-  altered except through an approved change to `public/catalog/products.csv`.
+  altered except through an approved change to `data/catalog/products.csv`.
 - The only network access during a build is downloading an approved product
   image from its documented provenance so it can be served same-origin. That
   is a media step, not a catalog data source, and the deploy job verifies every

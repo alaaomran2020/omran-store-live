@@ -30,7 +30,7 @@
 
 React + TypeScript + Tailwind + Vite وpnpm؛ المشروع الموثّق على Cloudflare Pages هو `omrantoys-live-app`. المسار التنفيذي:
 
-`public/catalog/products.csv → generate-public-products-snapshot.ts → publicProductsSnapshot.ts → واجهة المتجر + sitemap + HTML ثابت`.
+`data/catalog/products.csv → generate-public-products-snapshot.ts → publicProductsSnapshot.ts → واجهة المتجر + sitemap + HTML ثابت`.
 
 Egypt System هو السجل التجاري الوحيد القابل للتحرير وفق قرار 31 أكتوبر؛ CSV الحالي إسقاط انتقالي. Google Drive هدف مرآة استرداد، ولا يوجد في هذا الفحص إثبات تشغيل مزامنة أو نسخ SQL احتياطي أو ناشر متصل. لم يُفتح أي سجل خاص أو تُنفذ عمليات على هذه الأنظمة.
 

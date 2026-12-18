@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-const CATALOG_PATH = 'public/catalog/products.csv';
+const CATALOG_PATH = 'data/catalog/products.csv';
 const TEST_PRODUCT_ID = process.env.TEST_PRODUCT_ID || '';
 
 function parseCsv(text) {

@@ -102,4 +102,18 @@ for (const raw of urls) {
     }
   }
 }
+// الكتالوج الخام ملف داخلي: مصدر البناء الوحيد، وممنوع يتنشر في dist/public
+// (كان بينسخ لـ dist/public/catalog/products.csv ويبقى متاح للتحميل العام).
+const leakedCatalog = ["catalog/products.csv", "catalog/products-full.csv"]
+  .map(rel => path.resolve(root, rel))
+  .filter(file => fs.existsSync(file));
+if (leakedCatalog.length > 0) {
+  fail("Raw catalog CSV leaked into the published output: " + leakedCatalog.join(", "));
+}
+const catalogDir = path.resolve(root, "catalog");
+if (fs.existsSync(catalogDir)) {
+  const stray = fs.readdirSync(catalogDir).filter(name => name.toLowerCase().endsWith(".csv"));
+  if (stray.length > 0) fail("CSV files present in published catalog directory: " + stray.join(", "));
+}
+
 console.log(`[static-assets] PASS: ${pages.length} HTML shells, ${generatedAssets.size} hashed assets, ${urls.length} sitemap URLs`);

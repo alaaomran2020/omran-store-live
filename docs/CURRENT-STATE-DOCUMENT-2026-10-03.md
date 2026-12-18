@@ -110,17 +110,17 @@ The repository contains a large amount of historical automation and operational 
 
 - Current fallback snapshot: **29 approved toy products** in `client/src/lib/publicProductsSnapshot.ts`.
 - Current POP UP snapshot: **5 approved POP UP products** in `client/src/lib/popupProductsSnapshot.ts`.
-- Commit-pinned CSV fallback: **29 data rows** in `public/catalog/products.csv`.
+- Commit-pinned CSV fallback: **29 data rows** in `data/catalog/products.csv`.
 - Production fetch observed through the public site: 29 toy products and 5 POP UP products in the generated sitemap.
 - Public publication gate is fail-closed: `active === true` AND `workflow_status === PUBLISHED` AND `qa_status === PASS`.
 - Product IDs, names, descriptions, prices, image declarations, and publication fields are preserved as source data; no product data was changed in this audit.
 
 | Existing data | Source | Used by | Dependencies | Risk |
 |---|---|---|---|---|
-| Approved toy catalog | External Apps Script/Google Sheet feed at deployment/runtime, then `public/catalog/products.csv` fallback | `scripts/generate-public-products-snapshot.ts`, `productsClient.ts`, `/products`, sitemap | publication guard, CSV parser, image bundle guard | External feed can be unavailable or change between deployments; fallback is safe but can be stale. |
+| Approved toy catalog | External Apps Script/Google Sheet feed at deployment/runtime, then `data/catalog/products.csv` fallback | `scripts/generate-public-products-snapshot.ts`, `productsClient.ts`, `/products`, sitemap | publication guard, CSV parser, image bundle guard | External feed can be unavailable or change between deployments; fallback is safe but can be stale. |
 | Approved snapshot | `client/src/lib/publicProductsSnapshot.ts` | initial render, live-catalog fallback, sitemap, product JSON-LD | `shared/products.ts`, local image assets | Snapshot is last-known-good, but content changes require a controlled commit/deploy. |
 | POP UP catalog | `client/src/lib/popupProductsSnapshot.ts` | `/popup`, POP UP sitemap entries, popup product dialogs | `shared/productCatalog.ts` | Separate catalog must not be mixed with toys. |
-| CSV catalog | `public/catalog/products.csv` | CI fallback, admin fallback, operational audit | pinned raw GitHub URL in workflow | Can lag the live Sheet; currently protected by commit-pinned fallback. |
+| CSV catalog | `data/catalog/products.csv` | CI fallback, admin fallback, operational audit | pinned raw GitHub URL in workflow | Can lag the live Sheet; currently protected by commit-pinned fallback. |
 | Product media | `public/products/processed/` and `public/products/popup/` | product cards, gallery, dialogs, bundle guard | local asset paths and generated variants | Processed WebP sources now expose same-origin 320/640/960 `srcSet` candidates; approved originals and declared fallbacks remain intact. |
 | Category media | `public/categories/` | homepage category cards and hero | approved PNG sources plus derived WebP references | Six approved PNGs remain preserved; homepage cards now use committed full/320/640 WebP derivatives and responsive `srcSet`. |
 | Brand/company content | `shared/openingProfile.ts`, `shared/site.ts`, `shared/storeContent.ts`, `client/index.html` | homepage, header/footer, JSON-LD, opening consistency gate | Vite build consistency plugin | Duplicate content surfaces can drift if changed outside the canonical profile. |

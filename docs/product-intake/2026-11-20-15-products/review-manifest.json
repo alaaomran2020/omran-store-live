@@ -2,7 +2,7 @@
   "kind": "OMRAN_PHOTO_INTAKE_PUBLIC_WEB_CATALOG",
   "created_on": "2026-11-20",
   "scope": "15 owner-supplied WhatsApp product photos",
-  "catalog_source": "public/catalog/products.csv",
+  "catalog_source": "data/catalog/products.csv",
   "unified_sheet": "https://docs.google.com/spreadsheets/d/1R-6wcwy5KWXY1uznNVCx6MB4vB0JTS3omGinEJA7tCc/edit",
   "ready_for_publication": true,
   "source_images_public": false,
