@@ -1,5 +1,6 @@
 import BrandHeader from "@/components/BrandHeader";
 import HomeHero from "@/components/HomeHero";
+import RamadanCampaignGrid from "@/components/RamadanCampaignGrid";
 import HomeProductShowcase from "@/components/HomeProductShowcase";
 import SiteFooter from "@/components/SiteFooter";
 import AnnouncementBar from "@/components/AnnouncementBar";
@@ -19,6 +20,7 @@ export default function Storefront() {
       {SHOW_RAMADAN_PROMO && <RamadanSeasonRibbon />}
       <BrandHeader />
       <HomeHero />
+      <RamadanCampaignGrid />
       <main id={MAIN_CONTENT_ID} tabIndex={-1}>
         <HomeCategoryHighlights compact />
         <HomeProductShowcase />
