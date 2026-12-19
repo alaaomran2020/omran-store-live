@@ -440,3 +440,272 @@ footer[dir="rtl"] {
   .premium-brand-header *, .premium-home-hero * { transition: none !important; animation: none !important; }
   .premium-brand-header *:hover, .premium-home-hero *:hover { transform: none !important; }
 }
+
+
+/* --------------------------------------------------------------------------
+   OMRAN — THE MAGIC OF RAMADAN 2027
+   Seasonal visual layer. Commerce, catalog and routing remain untouched.
+   ----------------------------------------------------------------------- */
+:root {
+  --ramadan-midnight: #101a35;
+  --ramadan-gold: #d6ad63;
+  --ramadan-champagne: #f1dfc0;
+  --ramadan-emerald: #123f36;
+  --ramadan-ivory: #faf6ef;
+  --ramadan-ink: #171717;
+  --ramadan-glow: 0 24px 70px rgba(8, 15, 34, .22);
+}
+.ramadan-2027-hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--ramadan-ivory);
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(214,173,99,.23), transparent 32%),
+    radial-gradient(ellipse at 8% 95%, rgba(18,63,54,.75), transparent 42%),
+    linear-gradient(125deg, #0b142b 0%, var(--ramadan-midnight) 52%, #1a2c43 100%);
+  border-color: rgba(214,173,99,.28);
+}
+.ramadan-2027-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .18;
+  pointer-events: none;
+  background-image:
+    linear-gradient(30deg, transparent 47%, rgba(241,223,192,.16) 49%, transparent 51%),
+    linear-gradient(150deg, transparent 47%, rgba(241,223,192,.12) 49%, transparent 51%);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 90%, transparent);
+}
+.ramadan-2027-hero::after {
+  content: "☾";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: 4%;
+  top: -5.8rem;
+  color: rgba(214,173,99,.18);
+  font-family: Georgia, serif;
+  font-size: clamp(15rem, 34vw, 30rem);
+  line-height: 1;
+  transform: rotate(-18deg);
+  pointer-events: none;
+  text-shadow: 0 0 70px rgba(214,173,99,.15);
+}
+.ramadan-2027-hero .premium-hero-layout {
+  position: relative;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 5.25rem);
+}
+.ramadan-hero-copy { color: var(--ramadan-ivory); }
+.ramadan-hero-kicker {
+  display: inline-flex !important;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(214,173,99,.4);
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  color: var(--ramadan-champagne) !important;
+  font-size: .78rem !important;
+  letter-spacing: .015em;
+  backdrop-filter: blur(12px);
+}
+.ramadan-hero-kicker::before { display: none !important; }
+.ramadan-hero-copy h1 {
+  color: var(--ramadan-ivory) !important;
+  font-size: clamp(2.7rem, 5.2vw, 5.25rem) !important;
+  line-height: 1.28 !important;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin-block: 1.2rem !important;
+}
+.ramadan-hero-title-accent {
+  color: var(--ramadan-gold);
+  text-shadow: 0 8px 34px rgba(214,173,99,.18);
+}
+.ramadan-hero-copy > p:not(.ramadan-hero-kicker) {
+  max-width: 34rem;
+  color: rgba(250,246,239,.82) !important;
+  line-height: 2 !important;
+}
+.ramadan-hero-copy a:first-child {
+  background: linear-gradient(135deg, #e8c98e, #c79a4d) !important;
+  color: #172039 !important;
+  box-shadow: 0 12px 32px rgba(214,173,99,.2);
+}
+.ramadan-hero-copy a:first-child:hover {
+  background: linear-gradient(135deg, #f5dfb3, #d6ad63) !important;
+  box-shadow: 0 16px 36px rgba(214,173,99,.28);
+}
+.ramadan-hero-showcase {
+  border-color: rgba(214,173,99,.3);
+  background: rgba(250,246,239,.97);
+  box-shadow: var(--ramadan-glow);
+}
+.ramadan-hero-showcase .premium-showcase-label { color: var(--ramadan-midnight); }
+.ramadan-hero-showcase .premium-showcase-footnote { color: #6f624e; }
+.ramadan-2027-hero .premium-hero-product:hover {
+  border-color: var(--ramadan-gold);
+  box-shadow: 0 14px 30px rgba(16,26,53,.16);
+}
+.ramadan-campaign-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  background: var(--ramadan-ivory);
+}
+.ramadan-campaign-heading { margin-bottom: 1.5rem; }
+.ramadan-campaign-heading p {
+  color: #8b6a35;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.ramadan-campaign-heading h2 {
+  margin-top: .35rem;
+  color: var(--ramadan-midnight);
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.4;
+}
+.ramadan-campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ramadan-campaign-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 230px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(16,26,53,.1);
+  border-radius: 1.4rem;
+  background: var(--ramadan-midnight);
+  box-shadow: 0 8px 24px rgba(16,26,53,.08);
+  transition: transform 240ms cubic-bezier(.2,0,0,1), box-shadow 240ms, border-color 240ms;
+}
+.ramadan-campaign-card:nth-child(1),
+.ramadan-campaign-card:nth-child(2) { grid-column: span 2; }
+.ramadan-campaign-card:nth-child(3),
+.ramadan-campaign-card:nth-child(4),
+.ramadan-campaign-card:nth-child(5) { grid-column: span 2; min-height: 205px; }
+.ramadan-campaign-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(.2,0,0,1);
+}
+.ramadan-campaign-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8,15,34,.02) 15%, rgba(8,15,34,.18) 38%, rgba(8,15,34,.88) 100%);
+}
+.ramadan-campaign-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214,173,99,.75);
+  box-shadow: 0 18px 38px rgba(16,26,53,.16);
+}
+.ramadan-campaign-card:hover img { transform: scale(1.045); }
+.ramadan-campaign-card:focus-visible { outline: 3px solid var(--ramadan-gold); outline-offset: 4px; }
+.ramadan-campaign-card-copy {
+  position: absolute;
+  inset-inline: 1.1rem;
+  bottom: 1.1rem;
+  color: white;
+}
+.ramadan-campaign-card-copy span {
+  display: block;
+  color: var(--ramadan-champagne);
+  font-size: .68rem;
+  font-weight: 800;
+}
+.ramadan-campaign-card-copy strong {
+  display: block;
+  margin-top: .2rem;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 900;
+  line-height: 1.5;
+}
+.ramadan-campaign-card-copy em {
+  display: inline-flex;
+  margin-top: .55rem;
+  color: var(--ramadan-champagne);
+  font-size: .75rem;
+  font-style: normal;
+  font-weight: 800;
+}
+[data-testid="product-card"] {
+  border-color: rgba(16,26,53,.1);
+  box-shadow: 0 5px 20px rgba(16,26,53,.055);
+  transition: transform 220ms cubic-bezier(.2,0,0,1), box-shadow 220ms, border-color 220ms;
+}
+[data-testid="product-card"]:hover {
+  border-color: rgba(214,173,99,.65);
+  box-shadow: 0 16px 34px rgba(16,26,53,.11);
+}
+.premium-brand-header {
+  border-bottom-color: rgba(214,173,99,.35) !important;
+}
+.premium-brand-header > .container { background: transparent; }
+footer[dir="rtl"] {
+  background-image: linear-gradient(145deg, #101a35 0%, #123f36 58%, #0d182c 100%);
+  border-top: 1px solid rgba(214,173,99,.28);
+}
+@media (min-width: 768px) {
+  .ramadan-2027-hero .premium-hero-layout { min-height: 540px; }
+}
+@media (max-width: 767px) {
+  .ramadan-2027-hero::after {
+    inset-inline-start: -3.5rem;
+    top: -2.5rem;
+    font-size: 15rem;
+  }
+  .ramadan-2027-hero .premium-hero-layout {
+    padding-block: 1.5rem 1.8rem;
+    gap: 1.25rem;
+  }
+  .ramadan-hero-copy h1 {
+    font-size: clamp(2.15rem, 9vw, 2.8rem) !important;
+    margin-block: .75rem !important;
+  }
+  .ramadan-hero-copy > p:not(.ramadan-hero-kicker) {
+    font-size: .9rem !important;
+    line-height: 1.85 !important;
+  }
+  .ramadan-hero-copy > div { gap: .65rem !important; }
+  .ramadan-hero-copy > div a { width: 100%; }
+  .ramadan-hero-showcase { padding: .75rem; border-radius: 1.2rem; }
+  .ramadan-campaign-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .ramadan-campaign-card,
+  .ramadan-campaign-card:nth-child(n) {
+    grid-column: span 1;
+    min-height: 185px;
+    border-radius: 1rem;
+  }
+  .ramadan-campaign-card:first-child { grid-column: 1 / -1; min-height: 220px; }
+  .ramadan-campaign-card-copy { inset-inline: .8rem; bottom: .8rem; }
+  .ramadan-campaign-card-copy strong { font-size: 1rem; }
+}
+@media (max-width: 380px) {
+  .ramadan-campaign-grid { gap: .55rem; }
+  .ramadan-campaign-card,
+  .ramadan-campaign-card:nth-child(n) { min-height: 160px; }
+  .ramadan-campaign-card:first-child { min-height: 190px; }
+  .ramadan-campaign-card-copy { inset-inline: .65rem; bottom: .65rem; }
+  .ramadan-campaign-card-copy strong { font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ramadan-campaign-card,
+  .ramadan-campaign-card img,
+  [data-testid="product-card"] { transition: none !important; }
+  .ramadan-campaign-card:hover { transform: none; }
+  .ramadan-campaign-card:hover img { transform: none; }
+}
