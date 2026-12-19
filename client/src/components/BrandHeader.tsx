@@ -59,7 +59,8 @@ export default function BrandHeader() {
 
         <nav className="mt-2 flex items-center justify-between gap-2 border-t border-brand-border/70 pt-2 lg:mt-0 lg:border-0 lg:pt-0" aria-label="أقسام المتجر">
           <div className="hidden items-center gap-1 lg:flex">
-            <a href="/products" className={navClass(pathname === "/products")} aria-current={pathname === "/products" ? "page" : undefined}>الفوانيس والمنتجات</a>
+            <a href="/products" className={navClass(pathname === "/products")} aria-current={pathname === "/products" ? "page" : undefined}>لعب الأطفال</a>
+            <a href="/products?category=%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86#feed" className={navClass(false)}>فوانيس رمضان</a>
             <a href="/#b2b" className={navClass(false)}>البيع بالجملة</a>
             <a href="/#branches" className={navClass(false)}>فروعنا</a>
           </div>
@@ -70,7 +71,8 @@ export default function BrandHeader() {
               القائمة
             </summary>
             <div className="premium-mobile-nav-links" aria-label="روابط المتجر">
-              <a href="/products" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>🏮 فوانيس ومنتجات رمضان</a>
+              <a href="/products" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>لعب الأطفال</a>
+              <a href="/products?category=%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86#feed" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>🏮 فوانيس رمضان</a>
               <a href="/#b2b" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>البيع بالجملة والقطاعي</a>
               <a href="/#branches" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>عناوين الفروع ومواعيد العمل</a>
             </div>
