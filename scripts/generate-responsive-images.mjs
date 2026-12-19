@@ -6,7 +6,9 @@ const ROOT = "public/products/processed";
 // نفس عروض `srcset` في ProductImage: يجب أن يوجد كل عرض مُعلَن، وإلا 404
 // للنسخة الصغيرة ورجوع إلى الصورة الكاملة (سبب تحميل 1400px لعرض 64px).
 const WIDTHS = [320, 480, 640, 960];
-const VARIANT_RE = /-(320|640|960)\.webp$/i;
+// الصور المصدرية قد تكون WebP أو JPEG؛ الـsrcset يعلن نسخ WebP لكل عرض.
+const SOURCE_EXT_RE = /\.(?:webp|jpe?g)$/i;
+const VARIANT_RE = /-(320|480|640|960)\.webp$/i;
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -14,7 +16,7 @@ async function walk(dir) {
   for (const entry of entries) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) files.push(...await walk(full));
-    else if (entry.isFile() && extname(entry.name).toLowerCase() === ".webp" && !VARIANT_RE.test(entry.name)) files.push(full);
+    else if (entry.isFile() && SOURCE_EXT_RE.test(entry.name) && !VARIANT_RE.test(entry.name)) files.push(full);
   }
   return files;
 }
@@ -35,8 +37,7 @@ async function main() {
     const metadata = await sharp(source).metadata();
     if (!metadata.width) continue;
     for (const width of WIDTHS) {
-      if (metadata.width <= width) continue;
-      const target = source.replace(/\.webp$/i, `-${width}.webp`);
+      const target = source.replace(SOURCE_EXT_RE, `-${width}.webp`);
       if (!await needsWrite(source, target)) continue;
       await mkdir(dirname(target), { recursive: true });
       await sharp(source)
