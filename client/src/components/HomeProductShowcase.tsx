@@ -6,56 +6,53 @@ const ProductDetailsDialog = lazy(() =>
     default: module.ProductDetailsDialog,
   }))
 );
-import { filterProductsByCatalog } from "@/lib/productCatalog";
 import {
   getInitialProductsSnapshot,
   type Product,
 } from "@/lib/productsClient";
 import { findSimilarProducts } from "@/lib/similarProducts";
 
+const LANTERN_CATEGORY = "فوانيس رمضان";
+const LANTERN_CATEGORY_URL = `/products?category=${encodeURIComponent(LANTERN_CATEGORY)}#feed`;
+
 export default function HomeProductShowcase() {
   const [openProduct, setOpenProduct] = useState<Product | null>(null);
-  const catalogProducts = useMemo(
-    () => filterProductsByCatalog(getInitialProductsSnapshot().products, "toys"),
+  const lanternProducts = useMemo(
+    () => getInitialProductsSnapshot().products.filter(product => product.category.trim() === LANTERN_CATEGORY),
     []
   );
-  // Recently appended approved toys (including Ramadan lanterns) appear first.
-  // Use the media declared by each catalog product; do not invent promo images.
   const products = useMemo(
-    () =>
-      [...catalogProducts].sort((a, b) => b.rowIndex - a.rowIndex).slice(0, 8),
-    [catalogProducts]
+    () => [...lanternProducts].sort((a, b) => b.rowIndex - a.rowIndex).slice(0, 8),
+    [lanternProducts]
   );
   const related = useMemo(
-    () =>
-      openProduct ? findSimilarProducts(catalogProducts, openProduct) : [],
-    [openProduct, catalogProducts]
+    () => openProduct ? findSimilarProducts(lanternProducts, openProduct) : [],
+    [openProduct, lanternProducts]
   );
 
   return (
     <section
       id="featured-products"
+      data-home-product-category="فوانيس رمضان"
       className="scroll-mt-28 border-b border-brand-border bg-brand-cream py-8 sm:py-11"
       aria-labelledby="featured-products-title"
     >
       <div className="container">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-black text-brand-blue sm:text-sm">
-              وصل جديد
-            </p>
+            <p className="text-xs font-black text-brand-blue sm:text-sm">تشكيلة رمضان 2027</p>
             <h2
               id="featured-products-title"
               className="font-hand-ar mt-1 text-3xl font-bold text-brand-navy sm:text-4xl"
             >
-              أحدث منتجاتنا
+              فوانيس رمضان
             </h2>
           </div>
           <a
-            href="/products#feed"
+            href={LANTERN_CATEGORY_URL}
             className="hidden min-h-11 items-center gap-2 rounded-xl bg-white px-3 text-sm font-black text-brand-navy shadow-sm ring-1 ring-brand-border transition hover:bg-brand-sky sm:inline-flex"
           >
-            عرض كل المنتجات <ArrowLeft size={16} aria-hidden="true" />
+            عرض كل الفوانيس <ArrowLeft size={16} aria-hidden="true" />
           </a>
         </div>
 
@@ -73,19 +70,16 @@ export default function HomeProductShowcase() {
         ) : (
           <div className="mt-6 rounded-[1.6rem] border border-brand-border bg-white p-6 text-center sm:p-8">
             <p className="text-lg font-black text-brand-navy">
-              مفيش منتجات متاحة للعرض حاليًا.
-            </p>
-            <p className="mx-auto mt-2 max-w-lg text-sm font-semibold leading-7 text-brand-muted">
-              ادخل على صفحة المنتجات أو ارجع تاني بعد تحديث الكتالوج.
+              فوانيس رمضان هتظهر هنا بمجرد تفعيل المنتجات المعتمدة.
             </p>
           </div>
         )}
 
         <a
-          href="/products#feed"
+          href={LANTERN_CATEGORY_URL}
           className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand-blue/20 bg-white px-4 py-2 text-sm font-black text-brand-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25 sm:hidden"
         >
-          عرض كل المنتجات <ArrowLeft size={16} aria-hidden="true" />
+          عرض كل الفوانيس <ArrowLeft size={16} aria-hidden="true" />
         </a>
       </div>
 
@@ -96,7 +90,7 @@ export default function HomeProductShowcase() {
               role="status"
               className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-3 rounded-xl border border-brand-border bg-white p-4 text-brand-navy shadow-lg"
             >
-              جاري تحميل تفاصيل المنتج…
+              جاري تحميل تفاصيل الفانوس…
               <button
                 type="button"
                 onClick={() => setOpenProduct(null)}
