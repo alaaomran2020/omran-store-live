@@ -58,6 +58,28 @@ for (const page of pages) {
   }
 }
 if (!generatedAssets.size) fail("No built JS or CSS assets were referenced by HTML shells");
+// كل رابط srcset معلن في أي shell لازم تكون نسخته موجودة في dist؛ وإلا المتصفح
+// يطلب ملفًا غير موجود (404) ويرجع للأصل الكامل، وده اللي بيثقّل صفحة الكتالوج.
+const srcSetUrls = new Set();
+for (const page of pages) {
+  const html = fs.readFileSync(page, "utf8");
+  for (const match of html.matchAll(/\ssrcset=["']([^"']+)["']/gi)) {
+    for (const candidate of match[1].split(",")) {
+      const url = candidate.trim().split(/\s+/)[0];
+      if (url) srcSetUrls.add(url);
+    }
+  }
+}
+if (!srcSetUrls.size) fail("No responsive srcset URLs found in HTML shells");
+for (const raw of srcSetUrls) {
+  if (!raw.startsWith("/")) fail("Relative or foreign srcset URL: " + raw);
+  let decoded;
+  try { decoded = decodeURIComponent(raw); } catch { fail("Undecodable srcset URL: " + raw); }
+  const dest = path.resolve(root, "." + decoded);
+  if (!dest.startsWith(root + path.sep)) fail("Unsafe srcset path: " + decoded);
+  checkFile(dest);
+}
+
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 if (!sitemap.includes("<urlset") || sitemap.includes("<!DOCTYPE")) fail("Invalid sitemap XML document");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, "&"));
