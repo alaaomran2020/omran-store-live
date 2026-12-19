@@ -736,3 +736,73 @@ footer[dir="rtl"] {
   border-color: var(--ramadan-gold) !important;
   box-shadow: 0 0 0 4px rgba(214,173,99,.16) !important;
 }
+
+
+/* Ramadan storefront mobile UX: comfortable reach, clear hierarchy, robust menus. */
+.premium-brand-header {
+  padding-bottom: max(.25rem, env(safe-area-inset-bottom, 0px));
+}
+.premium-brand-header :is(a, button, summary, input) {
+  -webkit-tap-highlight-color: transparent;
+}
+.premium-brand-header :is(a, button, summary) {
+  touch-action: manipulation;
+}
+.premium-mobile-nav summary::-webkit-details-marker { display: none; }
+.premium-mobile-nav[open] summary {
+  background: var(--color-brand-sky);
+  border-color: color-mix(in srgb, var(--color-brand-blue) 30%, var(--color-brand-border));
+}
+.premium-mobile-nav-links {
+  z-index: 60;
+  width: min(19rem, calc(100vw - 2rem));
+  max-height: min(65vh, 28rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .55rem;
+  border: 1px solid var(--color-brand-border);
+  border-radius: 1.1rem;
+  background: var(--color-brand-surface);
+  box-shadow: 0 18px 48px rgba(16, 35, 63, .2);
+}
+.premium-mobile-nav-links a {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem .9rem;
+  border-radius: .8rem;
+  color: var(--color-brand-navy);
+  font-size: .875rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.premium-mobile-nav-links a:active { background: var(--color-brand-sky); }
+.premium-brand-header input[type="search"] {
+  min-height: 2.875rem;
+  font-size: 16px; /* prevent iOS auto-zoom on focus */
+}
+.premium-brand-header :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--color-brand-blue);
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .premium-brand-header > .container { padding-inline: 12px; }
+  .premium-brand-header nav { gap: .5rem; }
+  .premium-brand-header nav > a { min-width: 0; }
+  .premium-brand-header nav > a:last-child { letter-spacing: -.01em; }
+  .premium-brand-header .premium-mobile-nav summary { min-width: 6.8rem; }
+  .premium-hero-copy h1 { font-size: clamp(1.8rem, 8vw, 2.45rem); line-height: 1.35; }
+  .premium-hero-copy > div { gap: .65rem; }
+  .premium-hero-copy > div a { min-height: 3rem; width: 100%; }
+  .premium-hero-showcase { padding: .8rem; border-radius: 1.25rem; }
+  .premium-showcase-label [lang] { font-size: .52rem; }
+  .premium-hero-media { height: 104px; }
+  .premium-hero-product-main .premium-hero-media { height: clamp(165px, 52vw, 220px); }
+  #featured-products [data-testid="product-card"] { border-radius: 1rem; }
+  #featured-products [data-testid="product-card"] :is(a, button) { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-mobile-nav-links,
+  .premium-brand-header :is(a, button, summary) { scroll-behavior: auto; transition: none !important; }
+}
