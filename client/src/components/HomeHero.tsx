@@ -1,24 +1,28 @@
 import { ProductImage } from "@/components/ProductImage";
 import { getInitialProductsSnapshot } from "@/lib/productsClient";
-import { filterProductsByCatalog } from "@/lib/productCatalog";
 import { productPagePath } from "@shared/productPaths";
 import { ArrowLeft, MessageCircle, MoonStar } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappNumber } from "@/lib/productFormat";
 
+const LANTERN_CATEGORY = "فوانيس رمضان";
+
 export default function HomeHero() {
-  const featured = filterProductsByCatalog(getInitialProductsSnapshot().products, "toys")
+  const featured = getInitialProductsSnapshot().products
+    .filter(product => product.category.trim() === LANTERN_CATEGORY)
     .filter(product => product.availability !== "unavailable")
-    .sort((a, b) => b.rowIndex - a.rowIndex).slice(0, 3);
+    .sort((a, b) => b.rowIndex - a.rowIndex)
+    .slice(0, 3);
   const number = whatsappNumber();
   const whatsappUrl = number
-    ? `https://wa.me/${number}?text=${encodeURIComponent("مرحبًا، أريد الاستفسار عن منتجات عمران تويز.")}`
+    ? `https://wa.me/${number}?text=${encodeURIComponent("مرحبًا، أريد الاستفسار عن فوانيس رمضان من شركة عمران التجارية.")}`
     : null;
 
   return (
     <section
       data-omran-hero
       data-ramadan-2027-hero
+      data-home-focus="ramadan-lanterns"
       className="premium-home-hero ramadan-2027-hero border-b border-brand-border"
       aria-labelledby="home-hero-title"
     >
@@ -29,19 +33,19 @@ export default function HomeHero() {
             id="home-hero-title"
             className="mt-3 text-3xl font-bold leading-[1.22] text-brand-navy sm:text-4xl"
           >
-            <span className="block">رمضان أحلى</span>
-            <span className="block ramadan-hero-title-accent">مع عمران</span>
+            <span className="block">فوانيس رمضان</span>
+            <span className="block ramadan-hero-title-accent">نور وفرحة مع عمران</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm font-bold leading-7 text-brand-muted sm:text-lg sm:leading-8">
-            كل فرحة رمضان تبدأ من هنا. اكتشف تشكيلة عمران من الفوانيس والهدايا والألعاب وتفاصيل تملأ البيت بهجة، واستفسر عن الجملة والقطاعي عبر واتساب.
+            اكتشف تشكيلة فوانيس رمضان المعتمدة من شركة عمران التجارية. للاستفسار عن المقاسات والأسعار والتوافر، تواصل معنا مباشرة.
           </p>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href="/products?category=ramadan-lanterns#feed"
+              href={`/products?category=${encodeURIComponent(LANTERN_CATEGORY)}#feed`}
               className="omran-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand-navy px-6 py-3 text-sm font-black text-white shadow-[0_10px_24px_rgba(18,59,109,.16)] hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25 sm:text-base"
             >
-              اكتشف تشكيلة رمضان
+              تصفح كل الفوانيس
               <ArrowLeft size={18} aria-hidden="true" />
             </a>
             {whatsappUrl && (
@@ -58,14 +62,14 @@ export default function HomeHero() {
                 className="omran-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-whatsapp px-6 py-3 text-sm font-black text-white hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/25 sm:text-base"
               >
                 <MessageCircle size={18} aria-hidden="true" />
-                اسأل على واتساب
+                اسأل عن الفوانيس على واتساب
               </a>
             )}
           </div>
         </div>
         {featured.length > 0 && (
-          <div className="premium-hero-showcase" aria-label="من منتجات عمران">
-            <div className="premium-showcase-label"><span>من عالم اللعب</span><span lang="en" dir="ltr">OMRAN / PLAY & DISCOVER</span></div>
+          <div className="premium-hero-showcase" aria-label="فوانيس رمضان من عمران">
+            <div className="premium-showcase-label"><span>تشكيلة فوانيس رمضان</span><span lang="en" dir="ltr">OMRAN / RAMADAN LANTERNS</span></div>
             <div className="premium-showcase-grid">
               {featured.map((product, index) => (
                 <a key={product.id} href={productPagePath(product.id, "toys")} className={`premium-hero-product ${index === 0 ? "premium-hero-product-main" : ""}`}>
@@ -74,7 +78,7 @@ export default function HomeHero() {
                 </a>
               ))}
             </div>
-            <p className="premium-showcase-footnote">مساحة للخيال. وقت للمرح.</p>
+            <p className="premium-showcase-footnote">فوانيس تنوّر ليالي رمضان.</p>
           </div>
         )}
       </div>
