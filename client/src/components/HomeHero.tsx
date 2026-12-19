@@ -2,7 +2,7 @@ import { ProductImage } from "@/components/ProductImage";
 import { getInitialProductsSnapshot } from "@/lib/productsClient";
 import { filterProductsByCatalog } from "@/lib/productCatalog";
 import { productPagePath } from "@shared/productPaths";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, MessageCircle, MoonStar } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappNumber } from "@/lib/productFormat";
 
@@ -18,33 +18,30 @@ export default function HomeHero() {
   return (
     <section
       data-omran-hero
-      className="premium-home-hero border-b border-brand-border bg-brand-cream"
+      data-ramadan-2027-hero
+      className="premium-home-hero ramadan-2027-hero border-b border-brand-border"
       aria-labelledby="home-hero-title"
     >
       <div className="container premium-hero-layout">
-        <div className="premium-hero-copy">
-          <p className="text-sm font-black text-brand-blue">
-            عمران تويز · شركة عمران التجارية
-          </p>
+        <div className="premium-hero-copy ramadan-hero-copy">
+          <p className="ramadan-hero-kicker"><MoonStar size={16} aria-hidden="true" /> رمضان 2027 · شركة عمران التجارية</p>
           <h1
             id="home-hero-title"
             className="mt-3 text-3xl font-bold leading-[1.22] text-brand-navy sm:text-4xl"
           >
-            <span className="inline">لعب أطفال في طنطا</span>
-            <span className="block text-brand-blue">
-              وهدايا من عمران تويز
-            </span>
+            <span className="block">رمضان أحلى</span>
+            <span className="block ramadan-hero-title-accent">مع عمران</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm font-bold leading-7 text-brand-muted sm:text-lg sm:leading-8">
-            تصفح ألعاب الأطفال والهدايا من شركة عمران التجارية في طنطا، واسأل عن أسعار الجملة والقطاعي والكميات عبر واتساب.
+            كل فرحة رمضان تبدأ من هنا. اكتشف تشكيلة عمران من الفوانيس والهدايا والألعاب وتفاصيل تملأ البيت بهجة، واستفسر عن الجملة والقطاعي عبر واتساب.
           </p>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href="/products#feed"
+              href="/products?category=ramadan-lanterns#feed"
               className="omran-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-brand-navy px-6 py-3 text-sm font-black text-white shadow-[0_10px_24px_rgba(18,59,109,.16)] hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25 sm:text-base"
             >
-              تصفح اللعب
+              اكتشف تشكيلة رمضان
               <ArrowLeft size={18} aria-hidden="true" />
             </a>
             {whatsappUrl && (
