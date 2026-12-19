@@ -709,3 +709,30 @@ footer[dir="rtl"] {
   .ramadan-campaign-card:hover { transform: none; }
   .ramadan-campaign-card:hover img { transform: none; }
 }
+
+
+/* Seasonal ribbon and editorial Ramadan collection panel. */
+.ramadan-ribbon {
+  background: linear-gradient(105deg, #101a35, #183a3c 72%, #101a35) !important;
+  color: #f1dfc0 !important;
+  border-color: rgba(214,173,99,.38) !important;
+}
+.ramadan-ribbon svg { color: #d6ad63 !important; }
+.ramadan-ribbon a { color: #f1dfc0 !important; }
+[data-ramadan-season] { background: #faf6ef !important; border-color: rgba(214,173,99,.35) !important; }
+[data-ramadan-season] .ramadan-season-panel {
+  border: 1px solid rgba(214,173,99,.35);
+  background:
+    radial-gradient(ellipse at 80% 8%, rgba(214,173,99,.2), transparent 34%),
+    linear-gradient(125deg, #101a35 0%, #16394a 62%, #123f36 100%) !important;
+  box-shadow: 0 22px 58px rgba(16,26,53,.18);
+}
+[data-ramadan-season] .ramadan-season-panel > div[aria-hidden="true"] { opacity: .28; }
+.premium-brand-header {
+  background-color: rgba(250,246,239,.96) !important;
+  box-shadow: 0 8px 28px rgba(16,26,53,.075);
+}
+.premium-brand-header input:focus {
+  border-color: var(--ramadan-gold) !important;
+  box-shadow: 0 0 0 4px rgba(214,173,99,.16) !important;
+}
