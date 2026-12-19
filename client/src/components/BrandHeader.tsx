@@ -1,12 +1,10 @@
-import { useState } from "react";
-import { Menu, MessageCircle, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, MessageCircle, Moon, Search, Sun } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappNumber } from "@/lib/productFormat";
 import { useTheme } from "@/contexts/ThemeContext";
 
 export default function BrandHeader() {
   const { theme, toggleTheme } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
   const isPopup = pathname.startsWith("/popup");
   const number = whatsappNumber();
@@ -20,7 +18,6 @@ export default function BrandHeader() {
     `inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-sm font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/20 ${
       active ? "bg-brand-navy text-white shadow-sm" : "text-brand-navy hover:bg-brand-sky hover:text-brand-blue"
     }`;
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="premium-brand-header sticky top-0 z-40 border-b border-brand-border/80 bg-brand-surface/95 pt-[env(safe-area-inset-top)] shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
@@ -60,7 +57,7 @@ export default function BrandHeader() {
           <input id="header-product-search-mobile" name="search" type="search" placeholder="ابحث عن فانوس رمضان…" className="min-h-11 w-full rounded-xl border border-brand-border bg-muted py-2.5 pe-10 ps-4 text-sm font-bold text-brand-ink outline-none transition placeholder:text-brand-muted focus:border-brand-blue focus:bg-white focus:ring-4 focus:ring-brand-blue/10" />
         </form>
 
-        <nav className="mt-2 flex items-center justify-between gap-2 border-t border-brand-border/70 pt-2 lg:mt-0 lg:border-0 lg:pt-0" aria-label="التنقل الرئيسي">
+        <nav className="mt-2 flex items-center justify-between gap-2 border-t border-brand-border/70 pt-2 lg:mt-0 lg:border-0 lg:pt-0" aria-label="أقسام المتجر">
           <div className="hidden items-center gap-1 lg:flex">
             <a href="/products" className={navClass(pathname === "/products")} aria-current={pathname === "/products" ? "page" : undefined}>الفوانيس والمنتجات</a>
             <a href="/#b2b" className={navClass(false)}>البيع بالجملة</a>
