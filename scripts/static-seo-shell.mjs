@@ -8,6 +8,25 @@ import { getProductContent, buildProductMetaDescription } from "../shared/produc
 import { getSitePage, SITE_PAGES } from "../shared/sitePages.js";
 import { CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "../shared/categoryContent.js";
 
+
+// نفس عروض `srcset` في client/src/components/ProductImage.tsx: كل عرض مُعلَن
+// لازم تكون نسخته موجودة في dist، وإلا المتصفح يطلب ملفًا غير موجود (404)
+// ويرجع للأصل الكامل. الصور المصدرية WebP أو JPEG ونسخها WebP.
+const SRCSET_WIDTHS = [320, 480, 640, 960];
+const SRCSET_VARIANT_RE = /-(?:320|480|640|960)\.webp$/i;
+
+function responsiveImageSrcSet(image) {
+  if (typeof image !== "string" || !image.startsWith("/products/processed/")) return "";
+  if (!/\.(?:webp|jpe?g)$/i.test(image) || SRCSET_VARIANT_RE.test(image)) return "";
+  const base = image.replace(/\.(?:webp|jpe?g)$/i, "");
+  return SRCSET_WIDTHS.map(width => base + "-" + width + ".webp " + width + "w").join(", ");
+}
+
+function responsiveImageAttrs(image, sizes) {
+  const srcSet = responsiveImageSrcSet(image);
+  return srcSet ? ' srcset="' + htmlEscape(srcSet) + '" sizes="' + htmlEscape(sizes) + '"' : "";
+}
+
 export const PUBLIC_PAGE_SEO = Object.freeze({
   "/products": {
     title: "لعب أطفال في طنطا | كتالوج عمران تويز - شركة عمران التجارية",
@@ -246,7 +265,7 @@ export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode, sl
     const href = (catalog === "popup" ? "/popup/p/" : "/products/p/") + encodeURIComponent(slugOf(product));
     const image = typeof (product.processedImage || product.image) === "string" ? (product.processedImage || product.image) : "";
     const photo = index < 12 && image.startsWith("/products/") && !image.includes("..")
-      ? '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(product.name) + '" width="240" height="240" loading="lazy" decoding="async" /> ' : "";
+      ? '<img src="' + htmlEscape(image) + '"' + responsiveImageAttrs(image, "(max-width: 639px) 45vw, 240px") + ' alt="' + htmlEscape(product.name) + '" width="240" height="240" loading="lazy" decoding="async" /> ' : "";
     return '<li>' + photo + '<a href="' + htmlEscape(href) + '">' + htmlEscape(product.name) + '</a></li>';
   }).join("");
   const body = '<main dir="rtl" aria-label="الكتالوج المعتمد">' +
@@ -367,8 +386,8 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     categoryLabel ? '<p>القسم: ' + (categoryPage
       ? '<a href="' + htmlEscape(categoryPath(categoryPage.slug)) + '">' + htmlEscape(categoryPage.name) + '</a>'
       : htmlEscape(categoryLabel)) + '</p>' : '',
-    '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(name) +
-      '" width="480" height="480" loading="eager" decoding="async" />',
+    '<img src="' + htmlEscape(image) + '"' + responsiveImageAttrs(image, "(max-width: 639px) 92vw, 480px") +
+      ' alt="' + htmlEscape(name) + '" width="480" height="480" loading="eager" decoding="async" />',
     contentSections,
     '<p>السعر والتوفر بالاستفسار عبر واتساب.</p></article>',
     '<section aria-label="منتجات مشابهة"><h2>منتجات أخرى من نفس القسم</h2><ul>',
@@ -400,7 +419,7 @@ export function renderCategorySeoShell(baseHtml, categoryPage, products, slugOf 
     .map(product => {
       const image = typeof (product.processedImage || product.image) === "string" ? (product.processedImage || product.image) : "";
       const photo = image.startsWith("/products/") && !image.includes("..")
-        ? '<img src="' + htmlEscape(image) + '" alt="' + htmlEscape(product.name) + '" width="200" height="200" loading="lazy" decoding="async" /> '
+        ? '<img src="' + htmlEscape(image) + '"' + responsiveImageAttrs(image, "(max-width: 639px) 45vw, 200px") + ' alt="' + htmlEscape(product.name) + '" width="200" height="200" loading="lazy" decoding="async" /> '
         : "";
       return '<li>' + photo + '<a href="/products/p/' + encodeURIComponent(slugOf(product)) + '">' + htmlEscape(product.name) + '</a></li>';
     }).join("");

@@ -1,4 +1,5 @@
 import { ArrowLeft, MoonStar, Sparkles, Star } from "lucide-react";
+import { responsiveImageSrcSet } from "@/components/ProductImage";
 
 const RAMADAN_URL = "/products?category=ramadan-lanterns#feed";
 
@@ -66,6 +67,8 @@ export function RamadanSeasonBanner({ compact = false }: { compact?: boolean }) 
                 <div key={src} className="min-w-0 overflow-hidden rounded-2xl border border-[#f5d48c]/30 bg-[#eae1d0]/15 p-1 shadow-xl">
                   <img
                     src={src}
+                    srcSet={responsiveImageSrcSet(src)}
+                    sizes="(max-width: 640px) 30vw, 15vw"
                     alt={alt}
                     loading="lazy"
                     decoding="async"

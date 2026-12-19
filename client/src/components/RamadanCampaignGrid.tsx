@@ -1,4 +1,5 @@
 import { ArrowLeft, Sparkles } from "lucide-react";
+import { responsiveImageSrcSet } from "@/components/ProductImage";
 
 const campaigns = [
   {
@@ -49,7 +50,16 @@ export default function RamadanCampaignGrid() {
         <div className="ramadan-campaign-grid">
           {campaigns.map((campaign, index) => (
             <a className="ramadan-campaign-card" href={campaign.href} key={campaign.title} aria-label={`تصفح ${campaign.title}`}>
-              <img src={campaign.image} alt={campaign.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" width="640" height="480" />
+              <img
+                src={campaign.image}
+                srcSet={responsiveImageSrcSet(campaign.image)}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                alt={campaign.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                width="640"
+                height="480"
+              />
               <span className="ramadan-campaign-card-copy">
                 <span>{campaign.eyebrow}</span>
                 <strong>{campaign.title}</strong>
