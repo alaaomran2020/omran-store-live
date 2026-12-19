@@ -14,7 +14,6 @@ import { findSimilarProducts } from "@/lib/similarProducts";
 
 const LANTERN_CATEGORY = "فوانيس رمضان";
 const LANTERN_CATEGORY_URL = `/products?category=${encodeURIComponent(LANTERN_CATEGORY)}#feed`;
-const PUBLIC_CATALOG_URL = "/products#feed";
 
 export default function HomeProductShowcase() {
   const [openProduct, setOpenProduct] = useState<Product | null>(null);
@@ -76,7 +75,7 @@ export default function HomeProductShowcase() {
           </div>
         )}
 
-        <a href={PUBLIC_CATALOG_URL} className="sr-only">الكتالوج العام للمنتجات</a>
+        <a href="/products#feed" className="sr-only">الكتالوج العام للمنتجات</a>
         <a
           href={LANTERN_CATEGORY_URL}
           className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand-blue/20 bg-white px-4 py-2 text-sm font-black text-brand-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25 sm:hidden"
