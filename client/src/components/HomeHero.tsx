@@ -2,7 +2,7 @@ import { ProductImage } from "@/components/ProductImage";
 import { getInitialProductsSnapshot } from "@/lib/productsClient";
 import { filterProductsByCatalog } from "@/lib/productCatalog";
 import { productPagePath } from "@shared/productPaths";
-import { ArrowLeft, MessageCircle, MoonStar, Sparkles } from "lucide-react";
+import { ArrowLeft, MessageCircle, MoonStar } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappNumber } from "@/lib/productFormat";
 
