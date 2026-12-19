@@ -71,7 +71,7 @@ export default function BrandHeader() {
               القائمة
             </summary>
             <div className="premium-mobile-nav-links" aria-label="روابط المتجر">
-              <a href="/products" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>لعب الأطفال</a>
+              <a href="/products" aria-label="لعب الأطفال - قائمة الموبايل" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>لعب الأطفال</a>
               <a href="/products?category=%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86#feed" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>🏮 فوانيس رمضان</a>
               <a href="/#b2b" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>البيع بالجملة والقطاعي</a>
               <a href="/#branches" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>عناوين الفروع ومواعيد العمل</a>
