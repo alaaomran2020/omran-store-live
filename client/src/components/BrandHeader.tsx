@@ -64,15 +64,15 @@ export default function BrandHeader() {
             <a href="/#branches" className={navClass(false)}>فروعنا</a>
           </div>
 
-          <details className="premium-mobile-nav relative lg:hidden" open={menuOpen} onToggle={event => setMenuOpen((event.currentTarget as HTMLDetailsElement).open)}>
+          <details className="premium-mobile-nav relative lg:hidden">
             <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-surface px-4 text-sm font-black text-brand-navy shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/20">
-              {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-              {menuOpen ? "إغلاق القائمة" : "القائمة"}
+              <Menu size={18} aria-hidden="true" />
+              القائمة
             </summary>
             <div className="premium-mobile-nav-links" aria-label="روابط المتجر">
-              <a href="/products" onClick={closeMenu}>🏮 فوانيس ومنتجات رمضان</a>
-              <a href="/#b2b" onClick={closeMenu}>البيع بالجملة والقطاعي</a>
-              <a href="/#branches" onClick={closeMenu}>عناوين الفروع ومواعيد العمل</a>
+              <a href="/products" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>🏮 فوانيس ومنتجات رمضان</a>
+              <a href="/#b2b" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>البيع بالجملة والقطاعي</a>
+              <a href="/#branches" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>عناوين الفروع ومواعيد العمل</a>
             </div>
           </details>
 
