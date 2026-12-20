@@ -27,7 +27,16 @@ const AccountApp = lazy(async () => {
   return { default: provider.withQueryClient(page.default) };
 });
 const NotFound = lazy(() => import("@/pages/NotFound"));
-const PopUp = lazy(() => import("@/pages/PopUp"));
+const PopUp = lazy(async () => {
+  // صفحة POP UP بتعيد استخدام صفحة المنتجات اللي بتقرأ بـreact-query، فلازم
+  // نفس الـQueryClientProvider. من غيره الصفحة كانت بترمي
+  // "No QueryClient set" ويروح للـErrorBoundary («حصل تحديث للمتجر»).
+  const [page, provider] = await Promise.all([
+    import("@/pages/PopUp"),
+    import("@/contexts/routeQueryClient"),
+  ]);
+  return { default: provider.withQueryClient(page.default) };
+});
 const PopupVideos = lazy(() => import("@/pages/PopupVideos"));
 const Rewards = lazy(() => import("@/pages/Rewards"));
 const VipProgram = lazy(() => import("@/pages/VipProgram"));
