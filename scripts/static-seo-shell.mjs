@@ -27,6 +27,21 @@ function responsiveImageAttrs(image, sizes) {
   return srcSet ? ' srcset="' + htmlEscape(srcSet) + '" sizes="' + htmlEscape(sizes) + '"' : "";
 }
 
+/**
+ * رابط preload لصورة الهيرو (LCP) في الـshell الأولي.
+ * المتصفح يبدأ تحميل الصورة بالعرض الصحيح قبل تنفيذ JavaScript، فلا تنتظر
+ * صورة الـLCP تركيب React. imagesrcset يمنع تحميل الأصل الثقيل (نفس عروض
+ * ProductImage.tsx بالحرف).
+ */
+function preloadImageLink(image, sizes) {
+  if (typeof image !== "string" || !image.startsWith("/products/") || image.includes("..")) return "";
+  const srcSet = responsiveImageSrcSet(image);
+  const responsive = srcSet
+    ? ' imagesrcset="' + htmlEscape(srcSet) + '" imagesizes="' + htmlEscape(sizes) + '"'
+    : "";
+  return '  <link rel="preload" as="image" href="' + htmlEscape(image) + '"' + responsive + ' fetchpriority="high" />\n';
+}
+
 export const PUBLIC_PAGE_SEO = Object.freeze({
   "/products": {
     title: "لعب أطفال في طنطا | كتالوج عمران تويز - شركة عمران التجارية",
@@ -248,7 +263,7 @@ export function selectHomeDiscoveryProducts(toys, popup) {
   });
 }
 
-export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode, slugOf = product => product.id) {
+export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode, slugOf = product => product.id, options = {}) {
   if (!["home", "toys", "popup"].includes(mode)) throw new Error("Invalid catalog preview mode");
   if (!Array.isArray(approvedProducts)) throw new Error("Missing approved catalog for SEO preview");
   const title = mode === "home" ? "لعب أطفال وهدايا في طنطا | عمران تويز" :
@@ -263,18 +278,20 @@ export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode, sl
     const catalog = /^(POP-)/i.test(product.id) ? "popup" : "toys";
     // مقطع مقروء من الاسم؛ المعرّف الداخلي لا يظهر في أي رابط عام.
     const href = (catalog === "popup" ? "/popup/p/" : "/products/p/") + encodeURIComponent(slugOf(product));
-    const image = typeof (product.processedImage || product.image) === "string" ? (product.processedImage || product.image) : "";
-    const photo = index < 12 && image.startsWith("/products/") && !image.includes("..")
-      ? '<img src="' + htmlEscape(image) + '"' + responsiveImageAttrs(image, "(max-width: 639px) 45vw, 240px") + ' alt="' + htmlEscape(product.name) + '" width="240" height="240" loading="lazy" decoding="async" /> ' : "";
-    return '<li>' + photo + '<a href="' + htmlEscape(href) + '">' + htmlEscape(product.name) + '</a></li>';
+    // لا صور في جسم الـshell: React بيستبدل هذا المحتوى بعد التحميل، فكل صورة
+    // هنا كانت طلبًا مكررًا يزاحم صورة الهيرو على نفس النطاق الترددي.
+    return '<li><a href="' + htmlEscape(href) + '">' + htmlEscape(product.name) + '</a></li>';
   }).join("");
   const body = '<main dir="rtl" aria-label="الكتالوج المعتمد">' +
     '<h1>' + htmlEscape(title) + '</h1><p>' + htmlEscape(introduction) + '</p>' +
     '<nav aria-label="تصفح كتالوج عمران"><a href="/">الرئيسية</a> · <a href="/products">ألعاب الأطفال</a> · <a href="/popup">بالونات وهدايا POP UP</a></nav>' +
     '<section aria-label="المنتجات المنشورة"><h2>منتجات يمكن تصفحها</h2><ul>' + links + '</ul></section>' +
     '</main>';
-  return replaceRequired(baseHtml, /<div id="root"><\/div>/i,
+  let html = replaceRequired(baseHtml, /<div id="root"><\/div>/i,
     '<div id="root">' + body + '</div>', "catalog root");
+  const preload = preloadImageLink(options.preloadImage, options.preloadSizes || "(max-width: 767px) 76vw, 40vw");
+  if (preload) html = replaceRequired(html, /<\/head>/i, preload + '  </head>', "hero preload");
+  return html;
 }
 
 /**
@@ -317,7 +334,8 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 160);
   const description = resolveProductMetaDescription(product.id, buildProductMetaDescription(product.id, defaultDescription));
   const candidate = product.processedImage || product.image;
-  const image = typeof candidate === "string" && candidate.startsWith("/products/") && !candidate.includes("..") ? ORIGIN + candidate : ORIGIN + "/brand/og-share-1200x630.jpg";
+  const imagePath = typeof candidate === "string" && candidate.startsWith("/products/") && !candidate.includes("..") ? candidate : "";
+  const image = imagePath ? ORIGIN + imagePath : ORIGIN + "/brand/og-share-1200x630.jpg";
   let html = renderStaticSeoShell(baseHtml, section);
   html = replaceRequired(html, /<title>[\s\S]*?<\/title>/i, "<title>" + htmlEscape(title) + "</title>", "product title");
   html = replaceRequired(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, '<link rel="canonical" href="' + htmlEscape(url) + '" />', "product canonical");
@@ -386,8 +404,8 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     categoryLabel ? '<p>القسم: ' + (categoryPage
       ? '<a href="' + htmlEscape(categoryPath(categoryPage.slug)) + '">' + htmlEscape(categoryPage.name) + '</a>'
       : htmlEscape(categoryLabel)) + '</p>' : '',
-    '<img src="' + htmlEscape(image) + '"' + responsiveImageAttrs(image, "(max-width: 639px) 92vw, 480px") +
-      ' alt="' + htmlEscape(name) + '" width="480" height="480" loading="eager" decoding="async" />',
+    '<img src="' + htmlEscape(image) + '"' + (imagePath ? responsiveImageAttrs(imagePath, "(max-width: 639px) 92vw, 480px") : "") +
+      ' alt="' + htmlEscape(name) + '" width="480" height="480" loading="eager" fetchpriority="high" decoding="async" />',
     contentSections,
     '<p>السعر والتوفر بالاستفسار عبر واتساب.</p></article>',
     '<section aria-label="منتجات مشابهة"><h2>منتجات أخرى من نفس القسم</h2><ul>',
@@ -417,11 +435,8 @@ export function renderCategorySeoShell(baseHtml, categoryPage, products, slugOf 
   const list = products
     .filter(product => product?.id && product.name?.trim() && categoryPageForLabel(product.category)?.slug === categoryPage.slug)
     .map(product => {
-      const image = typeof (product.processedImage || product.image) === "string" ? (product.processedImage || product.image) : "";
-      const photo = image.startsWith("/products/") && !image.includes("..")
-        ? '<img src="' + htmlEscape(image) + '"' + responsiveImageAttrs(image, "(max-width: 639px) 45vw, 200px") + ' alt="' + htmlEscape(product.name) + '" width="200" height="200" loading="lazy" decoding="async" /> '
-        : "";
-      return '<li>' + photo + '<a href="/products/p/' + encodeURIComponent(slugOf(product)) + '">' + htmlEscape(product.name) + '</a></li>';
+      // بدون صور: نفس سبب shell الكتالوج — React بيرسم بطاقات القسم بصورها.
+      return '<li><a href="/products/p/' + encodeURIComponent(slugOf(product)) + '">' + htmlEscape(product.name) + '</a></li>';
     }).join("");
   let html = renderStaticSeoShell(baseHtml, route);
   const body = '<main dir="rtl" aria-label="' + htmlEscape(categoryPage.name) + '">' +

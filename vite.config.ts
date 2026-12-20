@@ -245,6 +245,15 @@ const EDGE_HEADERS = [
   "/assets/*",
   "  Cache-Control: public, max-age=31536000, immutable",
   "",
+  "# صور المنتجات والعلامة والتصنيفات ملفات ثابتة داخل مجلدات مؤرخة. أسبوع في",
+  "# المتصفح يقلل الطلبات المتكررة ويبقي إعادة التحقق أسبوعية لو تغيرت صورة.",
+  "/products/*",
+  "  Cache-Control: public, max-age=604800",
+  "/brand/*",
+  "  Cache-Control: public, max-age=604800",
+  "/categories/*",
+  "  Cache-Control: public, max-age=604800",
+  "",
 ].join("\n");
 
 /*
@@ -361,7 +370,17 @@ function vitePluginSpaRouteShells(): Plugin {
       const toys = products.filter(product => !isPopUpProduct(product));
       const popup = products.filter(product => isPopUpProduct(product));
       const homeProducts = selectHomeDiscoveryProducts(toys, popup);
-      fs.writeFileSync(indexPath, renderCatalogDiscoveryShell(shell, homeProducts, "home", productSlug), "utf8");
+      // نفس اختيار HomeHero.tsx بالحرف: أول فانوس رمضان متاح هو صورة الـLCP
+      // على الرئيسية، فنعلن preload لها في الـshell الأولي.
+      const heroProduct = toys
+        .filter(product => String(product.category || "").trim() === "فوانيس رمضان")
+        .filter(product => product.availability !== "unavailable")
+        .sort((a, b) => (b.rowIndex ?? 0) - (a.rowIndex ?? 0))[0];
+      const heroImage = heroProduct ? heroProduct.processedImage || heroProduct.image || "" : "";
+      fs.writeFileSync(indexPath, renderCatalogDiscoveryShell(shell, homeProducts, "home", productSlug, {
+        preloadImage: heroImage,
+        preloadSizes: "(max-width: 767px) 76vw, 40vw",
+      }), "utf8");
       for (const route of [...SPA_ROUTES, ...SITE_PAGE_ROUTES, ...CATEGORY_ROUTES]) {
         const target = path.join(outDir, ...route.slice(1).split("/")) + ".html";
         fs.mkdirSync(path.dirname(target), { recursive: true });
