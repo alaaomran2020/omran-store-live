@@ -3,6 +3,7 @@ import type { Product } from "@/lib/productsClient";
 import { ProductMediaGallery } from "@/components/ProductMediaGallery";
 import { ProductImage } from "@/components/ProductImage";
 import { ProductSpecifications } from "@/components/ProductSpecifications";
+import { ContactTrustStrip } from "@/components/ContactTrustStrip";
 import { ProductContentSections } from "@/components/ProductContentSections";
 import { getProductContent } from "@shared/productContent";
 import { CatalogBreadcrumbs } from "@/components/CatalogBreadcrumbs";
@@ -193,6 +194,7 @@ export function ProductDetailsDialog({
                 )}
               </dl>
               {!isPopUpProduct(product) && <p className="text-xs font-bold leading-6 text-brand-muted">الاستفسار متاح جملة وقطاعي · أقل كمية لطلب الجملة حسب الصنف، اسألنا على واتساب.</p>}
+              <ContactTrustStrip tone="muted" className="mt-3" whatsappText={`مرحبًا، أريد الاستفسار عن ${product.name} من شركة عمران التجارية.`} />
 
               {colors.length > 0 && (
                 <div role="group" aria-labelledby={colorGroupId} className="rounded-2xl border border-brand-border bg-white p-3.5 sm:p-4">

@@ -4,6 +4,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import BrandHeader from "@/components/BrandHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ProductCard } from "@/components/ProductCard";
+import { ContactTrustStrip } from "@/components/ContactTrustStrip";
 import { MAIN_CONTENT_ID } from "@/lib/a11y";
 import { getInitialProductsSnapshot, type Product } from "@/lib/productsClient";
 import { productPagePath } from "@shared/productPaths";
@@ -45,6 +46,11 @@ export default function CategoryPage({ slug }: { slug: string }) {
           <h2 className="text-lg font-extrabold text-brand-navy">قبل ما تطلب من القسم ده</h2>
           <p className="mt-2 leading-8 text-brand-muted">{page.guide}</p>
         </section>
+
+        <ContactTrustStrip
+          className="mt-6 max-w-3xl"
+          whatsappText={`مرحبًا، أريد الاستفسار عن منتجات قسم ${page.name} من شركة عمران التجارية.`}
+        />
 
         <section aria-label="منتجات القسم" className="mt-8">
           <h2 className="text-xl font-extrabold text-brand-navy">منتجات القسم المنشورة ({products.length})</h2>

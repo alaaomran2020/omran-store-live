@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query";
 import { OfficialSocialEmbeds } from "@/components/OfficialSocialEmbeds";
 import { ProductCard, ProductCardSkeleton } from "@/components/ProductCard";
+import { ContactTrustStrip } from "@/components/ContactTrustStrip";
 import { ProductDetailsDialog } from "@/components/ProductDetailsDialog";
 import { ProductFacetControls, type ActiveProductFilter, type ProductSortMode } from "@/components/ProductFacetControls";
 import { SmartProductSearch } from "@/components/SmartProductSearch";
@@ -364,6 +365,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
               {isPopup ? <>هدايا، بالونات ومستلزمات حفلات <span className="text-[#8a3aaa]">POP UP</span></> : isRamadanCategory ? <>مفارش وزينة رمضان من <span className="text-brand-blue">شركة عمران التجارية</span></> : <>لعب أطفال في طنطا من <span className="text-brand-blue">شركة عمران التجارية</span></>}
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:mt-5 sm:text-lg sm:leading-8">{isPopup ? "اكتشف هدايا وبالونات ومستلزمات حفلات POP UP، وللسعر والتوفر تواصل معنا عبر واتساب." : isRamadanCategory ? "شوف صور مفارش السفرة والخداديات والزينة الرمضانية، واسأل عن السعر والمقاس والتوفر عبر واتساب." : "تصفح صور لعب الأطفال وتفاصيلها، واختار حسب السن أو القسم، وللاستفسار عن الجملة والقطاعي والتوفر تواصل معنا عبر واتساب."}</p>
+            <ContactTrustStrip className="mt-5 max-w-2xl" whatsappText="مرحبًا، أريد الاستفسار عن منتجات عمران تويز." />
             <div className="mt-5 sm:mt-6">
               <button type="button" onClick={handleShare} className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-4 sm:w-auto sm:rounded-full sm:shadow-lg ${isPopup ? "bg-[#6b278f] hover:bg-[#572073] focus-visible:ring-[#6b278f]" : "bg-brand-blue hover:bg-brand-blue-hover focus-visible:ring-brand-blue"}`}><Share2 size={18} aria-hidden="true" /> مشاركة المنتجات</button>
               <p aria-live="polite" className={`mt-2 min-h-5 text-xs font-semibold sm:mt-3 sm:text-sm ${isPopup ? "text-[#6b278f]" : "text-brand-blue"}`}>{shareOutcome ? shareMessage[shareOutcome] : ""}</p>
