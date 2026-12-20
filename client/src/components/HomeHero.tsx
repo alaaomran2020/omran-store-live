@@ -73,7 +73,7 @@ export default function HomeHero() {
             <div className="premium-showcase-grid">
               {featured.map((product, index) => (
                 <a key={product.id} href={productPagePath(product.id, "toys")} className={`premium-hero-product ${index === 0 ? "premium-hero-product-main" : ""}`}>
-                  <div className="premium-hero-media"><ProductImage product={product} priority={index === 0} className="h-full w-full object-contain" sizesHint={index === 0 ? "(max-width: 767px) 90vw, 40vw" : "(max-width: 767px) 42vw, 20vw"} /></div>
+                  <div className="premium-hero-media"><ProductImage product={product} priority={index === 0} className="h-full w-full object-contain" sizesHint={index === 0 ? "(max-width: 767px) 76vw, 40vw" : "(max-width: 767px) 34vw, 20vw"} /></div>
                   <div className="premium-hero-caption"><h2>{product.name}</h2><ArrowLeft size={18} aria-hidden="true" /></div>
                 </a>
               ))}
