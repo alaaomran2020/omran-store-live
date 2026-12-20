@@ -369,7 +369,7 @@ footer[dir="rtl"] {
 .premium-mobile-nav summary { list-style: none; }
 .premium-mobile-nav summary::-webkit-details-marker { display: none; }
 .premium-mobile-nav[open] summary { background: var(--color-brand-sky); }
-.premium-mobile-nav-links { position: absolute; inset-inline-end: 0; top: calc(100% + .75rem); width: 180px; padding: .5rem; border: 1px solid var(--color-brand-border); border-radius: 1rem; background: var(--color-brand-surface); box-shadow: 0 16px 40px #10233f20; }
+.premium-mobile-nav-links { position: absolute; inset-inline-start: 0; inset-inline-end: auto; top: calc(100% + .75rem); width: 180px; padding: .5rem; border: 1px solid var(--color-brand-border); border-radius: 1rem; background: var(--color-brand-surface); box-shadow: 0 16px 40px #10233f20; }
 .premium-mobile-nav-links a { display: block; padding: .9rem; border-radius: .75rem; }
 .premium-mobile-nav-links a:hover { background: var(--color-brand-sky); }
 .premium-home-hero { background-image: radial-gradient(ellipse at 8% 65%, #ffc83d18, transparent 55%), radial-gradient(ellipse at 100% 0%, #1769e009, transparent 50%); overflow: clip; }
@@ -756,6 +756,10 @@ footer[dir="rtl"] {
 .premium-mobile-nav-links {
   z-index: 60;
   width: min(19rem, calc(100vw - 2rem));
+  /* درج القائمة بيبدأ من حافة الزرار اليمين ويمتد للشمال: inset-inline-start
+     في RTL = اليمين. قبل كده كان inset-inline-end (الشمال) فالعرض كان بيخرج
+     بره الشاشة والقايمة تفتح بيضاء فاضية. */
+  max-width: calc(100vw - 1.5rem);
   max-height: min(65vh, 28rem);
   overflow-y: auto;
   overscroll-behavior: contain;
