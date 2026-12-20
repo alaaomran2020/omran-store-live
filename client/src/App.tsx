@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
+import { ACCOUNT_UI_ENABLED } from "@/lib/accountUi";
 import ErrorBoundary from "./components/ErrorBoundary";
 import SkipLink from "./components/SkipLink";
 import InquiryBasket from "./components/InquiryBasket";
@@ -113,9 +114,10 @@ function Router() {
       <Route path={"/vip/staff-register"} component={VipStaffRegistration} />
       <Route path={"/vip/qr-test"} component={VipQrTest} />
 
-      {ACCOUNT_PATHS.map(path => (
-        <Route key={path} path={path} component={AccountApp} />
-      ))}
+      {ACCOUNT_UI_ENABLED &&
+        ACCOUNT_PATHS.map(path => (
+          <Route key={path} path={path} component={AccountApp} />
+        ))}
 
       <Route path={"/admin"} component={AdminAccess} />
       {ADMIN_PATHS.map(path => (
