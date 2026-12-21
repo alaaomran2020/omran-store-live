@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import SkipLink from "./components/SkipLink";
+import HashScroll from "./components/HashScroll";
 import InquiryBasket from "./components/InquiryBasket";
 import Storefront from "@/pages/Storefront";
 const ProductsPage = lazy(async () => {
@@ -135,6 +136,7 @@ function App() {
   return (
     <ErrorBoundary>
       <SkipLink />
+      <HashScroll />
       <Suspense
         fallback={
           <div
