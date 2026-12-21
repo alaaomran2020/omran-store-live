@@ -61,7 +61,7 @@ export default function BrandHeader() {
           <div className="hidden items-center gap-1 lg:flex">
             <a href="/products" className={navClass(pathname === "/products")} aria-current={pathname === "/products" ? "page" : undefined}>لعب الأطفال</a>
             <a href="/products?category=%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86#feed" className={navClass(false)}>فوانيس رمضان</a>
-            <a href="/#b2b" className={navClass(false)}>البيع بالجملة</a>
+            <a href="/products#b2b" className={navClass(false)}>البيع بالجملة</a>
             <a href="/#branches" className={navClass(false)}>فروعنا</a>
           </div>
 
@@ -73,7 +73,7 @@ export default function BrandHeader() {
             <div className="premium-mobile-nav-links" aria-label="روابط المتجر">
               <a href="/products" aria-label="لعب الأطفال - قائمة الموبايل" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>لعب الأطفال</a>
               <a href="/products?category=%D9%81%D9%88%D8%A7%D9%86%D9%8A%D8%B3%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86#feed" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>🏮 فوانيس رمضان</a>
-              <a href="/#b2b" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>البيع بالجملة والقطاعي</a>
+              <a href="/products#b2b" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>البيع بالجملة والقطاعي</a>
               <a href="/#branches" onClick={(event) => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>عناوين الفروع ومواعيد العمل</a>
             </div>
           </details>
@@ -82,7 +82,7 @@ export default function BrandHeader() {
             تصفح فوانيس رمضان
           </a>
           <div className="hidden lg:flex lg:items-center lg:gap-1">
-            <a href="/#b2b" className={navClass(false)}>الجملة B2B</a>
+            <a href="/products#b2b" className={navClass(false)}>الجملة B2B</a>
             <a href="/#branches" className={navClass(false)}>الفروع</a>
           </div>
         </nav>

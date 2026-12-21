@@ -151,7 +151,7 @@ function FooterInfoNavigation() {
 
 function FooterCompanyInfo() {
   return (
-    <section aria-labelledby="footer-company-title">
+    <section id="branches" aria-labelledby="footer-company-title" className="scroll-mt-24">
       <h2 id="footer-company-title" className="text-sm font-black text-white">شركة عمران التجارية</h2>
       <div className="mt-4 space-y-3">
         <p className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-white/68">
