@@ -115,31 +115,32 @@ export default function VipSignup({ source = "omran" }: VipSignupProps) {
       aria-labelledby={`vip-signup-title-${source}`}
       className={
         isPopup
-          ? "border-y border-fuchsia-200/70 bg-gradient-to-l from-fuchsia-50 via-white to-amber-50 py-8 sm:py-10"
-          : "border-y border-brand-border bg-gradient-to-l from-brand-sky via-white to-amber-50 py-8 sm:py-10"
+          ? "border-y border-fuchsia-200/70 bg-gradient-to-l from-fuchsia-50 via-white to-amber-50 py-5 sm:py-10"
+          : "border-y border-brand-border bg-gradient-to-l from-brand-sky via-white to-amber-50 py-5 sm:py-10"
       }
     >
       <div className="container">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(23,32,51,.10)] sm:p-7 lg:p-8">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/80 bg-white p-4 shadow-[0_18px_50px_rgba(23,32,51,.10)] sm:rounded-3xl sm:p-7 lg:p-8">
           <div className={isPopup ? "absolute -start-16 -top-20 hidden h-48 w-48 rounded-full bg-fuchsia-300/25 blur-3xl sm:block" : "absolute -start-16 -top-20 hidden h-48 w-48 rounded-full bg-brand-blue/15 blur-3xl sm:block"} aria-hidden="true" />
           <div className="absolute -end-16 -bottom-20 hidden h-48 w-48 sm:block rounded-full bg-brand-yellow/25 blur-3xl" aria-hidden="true" />
 
-          <div className="relative grid gap-6 lg:grid-cols-[1fr_1.08fr] lg:items-center">
+          <div className="relative grid gap-4 sm:gap-6 lg:grid-cols-[1fr_1.08fr] lg:items-center">
             <div>
               <span className={isPopup ? "inline-flex items-center gap-2 rounded-full bg-fuchsia-100 px-3 py-1.5 text-xs font-black text-fuchsia-700" : "inline-flex items-center gap-2 rounded-full bg-brand-sky px-3 py-1.5 text-xs font-black text-brand-blue"}>
                 <Sparkles size={15} aria-hidden="true" /> {brandLabel} VIP
               </span>
-              <h2 id={`vip-signup-title-${source}`} className="mt-3 text-2xl font-black tracking-tight text-brand-ink sm:text-3xl">
+              <h2 id={`vip-signup-title-${source}`} className="mt-2 text-xl font-black tracking-tight text-brand-ink sm:mt-3 sm:text-3xl">
                 خليك مميز ✨ وسجّل برقم موبايلك
               </h2>
-              <p className="mt-2 max-w-xl text-sm font-semibold leading-7 text-brand-muted sm:text-[15px]">
+              <p className="mt-1.5 max-w-xl text-[13px] font-semibold leading-6 text-brand-muted sm:mt-2 sm:text-[15px] sm:leading-7">
                 سجل مرة واحدة وخليك من أوائل الناس اللي تعرف أحدث المنتجات والعروض الجديدة من {brandLabel}.
               </p>
+              <p className="mt-1 text-[11px] font-bold text-brand-muted sm:text-xs">التسجيل اختياري — تقدر تتصفح كل المنتجات من غير تسجيل.</p>
 
-              <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-brand-muted">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-2"><Gift size={14} /> جديد المنتجات</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-2"><BadgeCheck size={14} /> منع التسجيل المكرر</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-2"><MessageCircle size={14} /> واتساب اختياري بعد التسجيل</span>
+              <div className="mt-3 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 text-xs font-bold text-brand-muted [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-4 sm:flex-wrap sm:overflow-visible sm:px-0">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-cream px-3 py-2"><Gift size={14} /> جديد المنتجات</span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-cream px-3 py-2"><BadgeCheck size={14} /> منع التسجيل المكرر</span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-cream px-3 py-2"><MessageCircle size={14} /> واتساب اختياري بعد التسجيل</span>
               </div>
             </div>
 

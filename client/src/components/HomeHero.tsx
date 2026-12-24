@@ -39,6 +39,7 @@ export default function HomeHero() {
           <p className="mt-4 max-w-xl text-sm font-bold leading-7 text-brand-muted sm:text-lg sm:leading-8">
             اكتشف تشكيلة فوانيس رمضان المعتمدة من شركة عمران التجارية. للاستفسار عن المقاسات والأسعار والتوافر، تواصل معنا مباشرة.
           </p>
+          <p className="ramadan-hero-mobile-copy mt-2 text-[13px] font-bold leading-6 text-brand-muted sm:hidden">تشكيلة فوانيس رمضان المعتمدة من عمران، والاستفسار عن السعر والمقاس على واتساب.</p>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
@@ -62,7 +63,7 @@ export default function HomeHero() {
                 className="omran-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-whatsapp px-6 py-3 text-sm font-black text-white hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/25 sm:text-base"
               >
                 <MessageCircle size={18} aria-hidden="true" />
-                اسأل عن الفوانيس على واتساب
+                اسأل على واتساب
               </a>
             )}
           </div>

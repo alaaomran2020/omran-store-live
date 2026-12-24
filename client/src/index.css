@@ -810,3 +810,97 @@ footer[dir="rtl"] {
   .premium-mobile-nav-links,
   .premium-brand-header :is(a, button, summary) { scroll-behavior: auto; transition: none !important; }
 }
+
+/* --------------------------------------------------------------------------
+   MOBILE COMMERCE PASS — 24 Dec 2026
+   Compact sticky header, single-line announcement strip, denser hero and
+   product intro so products appear in the first screen on 360–430px phones.
+   Desktop layout is untouched: every rule here is inside a mobile query or
+   targets a mobile-only element.
+   ----------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Header: logo + 3 compact controls in one row, search in the second row. */
+  .premium-brand-header .premium-mobile-nav summary {
+    min-width: 0 !important;
+    padding-inline: .6rem;
+  }
+  /* The menu button now sits at the inline end of the header row, so its panel
+     opens inward instead of running off the left edge of the phone. */
+  .premium-brand-header .premium-mobile-nav-links {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    max-width: calc(100vw - 1.25rem);
+  }
+  .premium-brand-header input[type="search"] { min-height: 2.5rem; }
+
+  /* Announcement strip: one scrolling line instead of a two-line block. */
+  .announcement-strip .announcement-items {
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .announcement-strip .announcement-items::-webkit-scrollbar { display: none; }
+  .announcement-strip .announcement-items > * { white-space: nowrap; }
+  /* One promo line on phones: the second line is a repeat of the same offer. */
+  .announcement-strip .announcement-items > *:not(:first-child) { display: none; }
+  .announcement-strip > .container { min-height: 2.25rem; padding-block: .35rem; font-size: 12px; }
+
+  /* Anchors clear the shorter sticky header. */
+  :where(section[id], article[id], div[id]) {
+    scroll-margin-top: calc(7.75rem + env(safe-area-inset-top));
+  }
+
+  /* Ramadan hero: less vertical air, two CTAs side by side, products sooner. */
+  .ramadan-2027-hero .premium-hero-layout { padding-block: .9rem 1.1rem; gap: .85rem; }
+  .ramadan-hero-kicker { padding: .38rem .7rem; font-size: .68rem !important; }
+  .ramadan-hero-copy h1 {
+    font-size: clamp(1.6rem, 7.2vw, 2rem) !important;
+    line-height: 1.34 !important;
+    margin-block: .5rem !important;
+  }
+  .ramadan-hero-copy > p:not(.ramadan-hero-kicker):not(.ramadan-hero-mobile-copy) { display: none !important; }
+  .ramadan-hero-copy > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem !important;
+    margin-top: .8rem !important;
+  }
+  .ramadan-hero-copy > div a {
+    width: 100%;
+    min-height: 2.75rem !important;
+    padding-inline: .5rem !important;
+    font-size: .78rem !important;
+    gap: .35rem !important;
+  }
+  .premium-showcase-label { margin-bottom: .6rem; }
+  .ramadan-campaign-section { padding-block: 1.5rem; }
+
+  /* Product cards: one tap target floor, tighter vertical rhythm. */
+  [data-testid="product-card"] { border-radius: 1rem; }
+  [data-testid="product-card"] h3 { line-height: 1.45; }
+}
+
+/* Menu panel: prominent primary destination + clear current-section state. */
+.premium-mobile-nav-links a.premium-mobile-nav-primary {
+  background: var(--color-brand-navy);
+  color: #fff;
+  font-weight: 900;
+  margin-bottom: .3rem;
+}
+.premium-mobile-nav-links a.premium-mobile-nav-primary:active { background: var(--color-brand-blue); }
+.premium-mobile-nav-links a[aria-current="page"] {
+  background: var(--color-brand-sky);
+  color: var(--color-brand-navy);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-blue) 28%, transparent);
+}
+.premium-mobile-nav-links a[aria-current="page"]::after {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border-radius: 999px;
+  background: var(--color-brand-blue);
+  margin-inline-start: auto;
+}
+.dark .premium-mobile-nav-links a.premium-mobile-nav-primary { background: #2f80ed; }
+.dark .premium-mobile-nav-links a[aria-current="page"] { background: #1d2a3b; color: #edf2f7; }

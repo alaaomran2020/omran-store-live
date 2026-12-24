@@ -5,7 +5,7 @@ import { isPopUpProduct } from "@/lib/productCatalog";
 import { productPagePath } from "@shared/productPaths";
 import { displayCategoryName } from "@shared/taxonomy";
 import { trackWhatsAppInquiry } from "@/lib/analytics";
-import { Info, Images, MessageCircle, Play } from "lucide-react";
+import { Check, Info, Images, MessageCircle, Play, Plus } from "lucide-react";
 import { addInquiryProduct, removeInquiryProduct, useInquiryItems, MAX_INQUIRY_ITEMS } from "@/lib/inquiryCart";
 
 const AVAILABILITY_LABELS: Record<Product["availability"], string> = {
@@ -98,15 +98,23 @@ export function ProductCard({
               <span>اسأل عن السعر</span>
             </a>
           )}
-          <div className={isPopup ? "" : "grid grid-cols-2 gap-1.5"}>
-            {!isPopup && (
-              <button type="button" disabled={!selectedForInquiry && inquiryItems.length >= MAX_INQUIRY_ITEMS} onClick={() => selectedForInquiry ? removeInquiryProduct(product.id) : addInquiryProduct(product)} aria-pressed={selectedForInquiry} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-brand-blue/25 px-1.5 py-2 text-center text-xs font-black leading-4 text-brand-blue hover:bg-brand-sky disabled:cursor-not-allowed disabled:opacity-40">
-                {selectedForInquiry ? "إزالة من القائمة" : "أضف للاستفسار"}
-              </button>
-            )}
-            <a href={productHref} onClick={event => { event.preventDefault(); onOpenDetails(product); }} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-brand-blue/25 px-1.5 py-2 text-center text-xs font-black leading-4 text-brand-blue transition active:scale-[0.98] hover:bg-brand-sky focus-visible:ring-4 focus-visible:ring-brand-blue motion-reduce:transition-none motion-reduce:active:scale-100 sm:gap-2 sm:px-4 sm:text-sm">
+          <div className="flex items-stretch gap-1.5">
+            <a href={productHref} onClick={event => { event.preventDefault(); onOpenDetails(product); }} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-brand-blue/25 px-2 py-2 text-center text-xs font-black leading-4 text-brand-blue transition active:scale-[0.98] hover:bg-brand-sky focus-visible:ring-4 focus-visible:ring-brand-blue motion-reduce:transition-none motion-reduce:active:scale-100 sm:gap-2 sm:px-3 sm:text-sm">
               التفاصيل <Info size={14} aria-hidden="true" />
             </a>
+            {!isPopup && (
+              <button
+                type="button"
+                aria-label={selectedForInquiry ? "إزالة من قائمة الاستفسار" : "أضف للاستفسار"}
+                title={selectedForInquiry ? "إزالة من قائمة الاستفسار" : "أضف للاستفسار"}
+                aria-pressed={selectedForInquiry}
+                disabled={!selectedForInquiry && inquiryItems.length >= MAX_INQUIRY_ITEMS}
+                onClick={() => selectedForInquiry ? removeInquiryProduct(product.id) : addInquiryProduct(product)}
+                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition focus-visible:ring-4 focus-visible:ring-brand-blue disabled:cursor-not-allowed disabled:opacity-40 ${selectedForInquiry ? "border-brand-blue bg-brand-sky text-brand-blue" : "border-brand-blue/25 text-brand-blue hover:bg-brand-sky"}`}
+              >
+                {selectedForInquiry ? <Check size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}
+              </button>
+            )}
           </div>
         </div>
       </div>
