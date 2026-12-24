@@ -17,7 +17,7 @@ export default function AnnouncementBar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  className="inline-flex min-h-6 items-center whitespace-nowrap hover:text-brand-yellow"
+                  className="inline-flex min-h-8 items-center whitespace-nowrap rounded-md px-1 transition-colors hover:text-brand-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
                 >
                   {item.message}
                 </a>

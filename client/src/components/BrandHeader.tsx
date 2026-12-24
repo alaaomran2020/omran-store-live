@@ -29,7 +29,7 @@ export default function BrandHeader() {
             </span>
             <span className="min-w-0">
               <span data-brand-wordmark className="block whitespace-nowrap text-lg font-black leading-tight text-brand-navy sm:text-[1.7rem]">عمران تويز</span>
-              <span className="mt-0.5 block text-[10px] font-bold tracking-wide text-brand-muted sm:text-sm">شركة عمران التجارية</span>
+              <span className="mt-0.5 block text-[11px] font-bold tracking-wide text-brand-muted sm:text-sm">شركة عمران التجارية</span>
             </span>
           </a>
 
@@ -40,17 +40,17 @@ export default function BrandHeader() {
           </form>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button type="button" onClick={toggleTheme} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-border bg-brand-surface text-brand-navy shadow-sm transition hover:bg-brand-sky focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/20 sm:h-11 sm:w-11" aria-label={theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"} title={theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}>
+            <button type="button" onClick={toggleTheme} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-border bg-brand-surface text-brand-navy shadow-sm transition hover:bg-brand-sky focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/20 sm:h-11 sm:w-11" aria-label={theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"} title={theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}>
               {theme === "dark" ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
             </button>
             {whatsappUrl && (
-              <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="تواصل مع عمران عبر واتساب" title="واتساب" onClick={() => trackEvent("whatsapp_click", { cta_location: "brand_header", page_location: window.location.href })} className="inline-flex h-10 min-h-10 items-center justify-center gap-2 rounded-xl bg-whatsapp px-3 text-sm font-black text-white shadow-sm transition hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/25 sm:h-auto sm:min-h-11 sm:px-3.5">
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="تواصل مع عمران عبر واتساب" title="واتساب" onClick={() => trackEvent("whatsapp_click", { cta_location: "brand_header", page_location: window.location.href })} className="inline-flex h-11 min-h-11 items-center justify-center gap-2 rounded-xl bg-whatsapp px-3 text-sm font-black text-white shadow-sm transition hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/25 sm:h-auto sm:min-h-11 sm:px-3.5">
                 <MessageCircle size={18} aria-hidden="true" /><span className="hidden sm:inline">واتساب</span>
               </a>
             )}
             <div className="lg:hidden">
             <details className="premium-mobile-nav relative lg:hidden">
-              <summary className="inline-flex h-10 min-h-10 cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-surface px-3 text-sm font-black text-brand-navy shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/20 sm:min-h-11">
+              <summary className="inline-flex h-11 min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-surface px-3 text-sm font-black text-brand-navy shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/20 sm:min-h-11">
                 <Menu size={18} aria-hidden="true" />
                 <span className="sr-only sm:not-sr-only">القائمة</span>
               </summary>
@@ -68,7 +68,7 @@ export default function BrandHeader() {
         <form action="/products" method="get" role="search" className="relative mt-1.5 w-full lg:hidden">
           <label htmlFor="header-product-search-mobile" className="sr-only">ابحث في منتجات عمران</label>
           <Search size={17} className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-brand-muted" aria-hidden="true" />
-          <input id="header-product-search-mobile" name="search" type="search" placeholder="ابحث عن فانوس رمضان…" className="min-h-10 w-full rounded-xl border border-brand-border bg-muted py-2 pe-10 ps-4 text-sm font-bold text-brand-ink outline-none transition placeholder:text-brand-muted focus:border-brand-blue focus:bg-white focus:ring-4 focus:ring-brand-blue/10" />
+          <input id="header-product-search-mobile" name="search" type="search" placeholder="ابحث عن فانوس رمضان…" className="min-h-11 w-full rounded-xl border border-brand-border bg-muted py-2 pe-10 ps-4 text-sm font-bold text-brand-ink outline-none transition placeholder:text-brand-muted focus:border-brand-blue focus:bg-white focus:ring-4 focus:ring-brand-blue/10" />
         </form>
 
         <nav className="mt-2 hidden items-center justify-between gap-2 border-t border-brand-border/70 pt-2 lg:mt-0 lg:flex lg:border-0 lg:pt-0" aria-label="أقسام المتجر">

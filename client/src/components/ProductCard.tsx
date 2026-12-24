@@ -83,9 +83,9 @@ export function ProductCard({
       </div>
 
       <div className={`flex flex-1 flex-col gap-2 ${isPopup ? "p-3 sm:p-4" : "p-2.5 sm:p-4"}`}>
-        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-extrabold leading-5 text-brand-ink sm:min-h-0 sm:text-base sm:leading-6">{product.name}</h3>
+        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-extrabold leading-5 text-brand-ink sm:min-h-[3rem] sm:text-base sm:leading-6">{product.name}</h3>
         {/* كود الصنف الداخلي لا يُعرض للعميل: الاسم هو ما يُشارك ويُطلب به. */}
-        <div className="flex flex-wrap items-center justify-end gap-1.5 text-xs font-bold leading-4">
+        <div className="flex flex-wrap items-center justify-start gap-1.5 text-xs font-bold leading-4">
           <span className={`rounded-full px-2.5 py-1 ${product.availability === "unavailable" ? "bg-red-50 text-brand-red" : "bg-brand-sky text-brand-navy"}`}>
             {AVAILABILITY_LABELS[product.availability]}
           </span>

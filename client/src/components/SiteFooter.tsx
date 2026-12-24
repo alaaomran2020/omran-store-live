@@ -118,7 +118,7 @@ function FooterNavigation() {
           <li key={link.href}>
             <a
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-bold text-white/68 transition duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/15"
+              className="inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-bold text-white/75 transition duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/15"
             >
               {link.label}
             </a>
@@ -138,7 +138,7 @@ function FooterInfoNavigation() {
           <li key={link.href}>
             <a
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-bold text-white/68 transition duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/15"
+              className="inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-bold text-white/75 transition duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/15"
             >
               {link.label}
             </a>
@@ -154,13 +154,13 @@ function FooterCompanyInfo() {
     <section aria-labelledby="footer-company-title">
       <h2 id="footer-company-title" className="text-sm font-black text-white">شركة عمران التجارية</h2>
       <div className="mt-4 space-y-3">
-        <p className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-white/68">
+        <p className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-white/75">
           <Store size={17} className="mt-1 shrink-0 text-brand-yellow" aria-hidden="true" />
           <span>المتجر الرسمي: omrantoys.store</span>
         </p>
         <address className="space-y-2 not-italic">
           {STORE_BRANCHES.map(branch => (
-            <p key={branch.id} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-white/68">
+            <p key={branch.id} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-white/75">
               <MapPin size={17} className="mt-1 shrink-0 text-brand-yellow" aria-hidden="true" />
               <span>
                 <strong className="text-white/85">{branch.name}: </strong>
@@ -208,7 +208,7 @@ function FooterSocial({ socialBrand }: { socialBrand: "omran" | "popup" }) {
         <h2 id="footer-social-title" className="text-sm font-black text-white">الحسابات الرسمية</h2>
         <BadgeCheck size={17} className="text-brand-yellow" aria-hidden="true" />
       </div>
-      <p className="mt-2 text-xs font-semibold leading-6 text-white/55">
+      <p className="mt-2 text-xs font-semibold leading-6 text-white/70">
         تابع {brandLabel} من الروابط الرسمية المعتمدة داخل المتجر.
       </p>
       <div className="mt-4 grid gap-2.5">
@@ -249,12 +249,12 @@ function FooterBottom() {
   return (
     <div className="border-t border-white/10 bg-black/10">
       <div className="container flex flex-col items-center justify-between gap-3 py-4 text-center sm:min-h-16 sm:flex-row sm:text-start">
-        <p className="text-xs font-semibold leading-6 text-white/55 sm:text-sm">
+        <p className="text-xs font-semibold leading-6 text-white/70 sm:text-sm">
           © {currentYear} شركة عمران التجارية. جميع الحقوق محفوظة.
         </p>
         <a
           href="/"
-          className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-bold text-white/55 transition hover:bg-white/[0.05] hover:text-white/75 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/10"
+          className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-bold text-white/70 transition hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/10"
         >
           omrantoys.store · شركة عمران التجارية
         </a>
