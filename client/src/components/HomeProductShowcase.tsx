@@ -40,24 +40,24 @@ export default function HomeProductShowcase() {
       <div className="container">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-black text-brand-blue sm:text-sm">تشكيلة رمضان 2027</p>
+            <p className="inline-flex items-center gap-2 text-xs font-extrabold tracking-wide text-brand-blue sm:text-sm"><span aria-hidden="true" className="h-px w-6 bg-brand-blue/50" />تشكيلة رمضان 2027</p>
             <h2
               id="featured-products-title"
-              className="font-hand-ar mt-1 text-3xl font-bold text-brand-navy sm:text-4xl"
+              className="font-hand-ar mt-1.5 text-[1.7rem] font-extrabold leading-tight text-brand-navy sm:text-4xl"
             >
               فوانيس رمضان
             </h2>
           </div>
           <a
             href={LANTERN_CATEGORY_URL}
-            className="hidden min-h-11 items-center gap-2 rounded-xl bg-white px-3 text-sm font-black text-brand-navy shadow-sm ring-1 ring-brand-border transition hover:bg-brand-sky sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-extrabold text-brand-navy shadow-sm ring-1 ring-brand-border transition hover:bg-brand-sky hover:ring-brand-blue/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/25 sm:inline-flex"
           >
             عرض كل الفوانيس <ArrowLeft size={16} aria-hidden="true" />
           </a>
         </div>
 
         {products.length > 0 ? (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
             {products.map((product, index) => (
               <ProductCard
                 key={product.id}

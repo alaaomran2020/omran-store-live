@@ -338,7 +338,7 @@
 /* Storefront visual polish kept in the critical stylesheet. */
 :root { --omran-ink-strong: #0f2f58; }
 body { font-weight: 600; }
-h1, h2, h3, h4, strong, b { font-weight: 900; letter-spacing: -0.018em; }
+h1, h2, h3, h4, strong, b { font-weight: 800; letter-spacing: -0.014em; text-wrap: balance; }
 button, a[class*="rounded"], input, select, summary { font-weight: 700; }
 [data-omran-hero] { position: relative; isolation: isolate; overflow: hidden; }
 .omran-float { animation: omran-float 4.6s ease-in-out infinite; }
@@ -904,3 +904,34 @@ footer[dir="rtl"] {
 }
 .dark .premium-mobile-nav-links a.premium-mobile-nav-primary { background: #2f80ed; }
 .dark .premium-mobile-nav-links a[aria-current="page"] { background: #1d2a3b; color: #edf2f7; }
+
+/* --------------------------------------------------------------------------
+   HOMEPAGE UI POLISH — 25 Dec 2026
+   Cohesion pass only: focus visibility, card/section rhythm, text wrapping.
+   No layout, commerce, or content changes.
+   ----------------------------------------------------------------------- */
+::selection { background: #1769e0; color: #fff; }
+
+/* Keyboard focus must be as visible as hover on every homepage surface. */
+.premium-hero-product:focus-visible {
+  outline: 3px solid var(--ramadan-gold, #d6ad63);
+  outline-offset: 3px;
+  border-color: var(--ramadan-gold, #d6ad63);
+}
+[data-testid="product-card"]:focus-within {
+  border-color: rgba(23, 105, 224, .45);
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, .14), 0 16px 34px rgba(16, 26, 53, .11);
+}
+
+/* Calmer paragraph wrapping in hero and section copy (Arabic RTL). */
+.premium-hero-copy > p,
+#featured-products p { text-wrap: pretty; }
+
+/* Showcase caption: product names stay readable at small sizes. */
+.premium-hero-caption h2 { font-size: .8rem; }
+@media (max-width: 767px) {
+  .premium-hero-caption { padding: .7rem .8rem; }
+  .premium-hero-caption h2 { font-size: .75rem; }
+  /* Announcement links keep a comfortable target without growing the strip. */
+  .announcement-strip a { padding-block: .2rem; }
+}

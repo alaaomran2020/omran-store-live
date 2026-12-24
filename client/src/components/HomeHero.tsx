@@ -69,7 +69,7 @@ export default function HomeHero() {
           </div>
         </div>
         {featured.length > 0 && (
-          <div className="premium-hero-showcase" aria-label="فوانيس رمضان من عمران">
+          <div className="premium-hero-showcase" role="region" aria-label="فوانيس رمضان من عمران">
             <div className="premium-showcase-label"><span>تشكيلة فوانيس رمضان</span><span lang="en" dir="ltr">OMRAN / RAMADAN LANTERNS</span></div>
             <div className="premium-showcase-grid">
               {featured.map((product, index) => (
