@@ -356,7 +356,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
         )}
         {isRamadanCategory && <RamadanSeasonBanner compact />}
         {!isRamadanCategory && (
-        <section className={`container grid gap-3 py-4 sm:gap-8 sm:py-12 lg:grid-cols-[1.1fr_.9fr] lg:items-end lg:py-20 ${isPopup ? "relative" : ""}`}>
+        <section className={`container grid gap-3 py-4 pb-2 sm:gap-8 sm:py-12 lg:grid-cols-[1.1fr_.9fr] lg:items-end lg:py-20 ${isPopup ? "relative" : ""}`}>
           <CatalogBreadcrumbs catalog={catalog} category={category === ALL ? undefined : category} className="lg:col-span-2" />
           <div>
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${isPopup ? "bg-[#f6e8fb] text-[#6b278f]" : "bg-brand-yellow/25 text-brand-navy"}`}><Sparkles size={15} /> {isPopup ? "POP UP – Gifts & Balloons" : isRamadanCategory ? "مجموعة رمضان" : "كتالوج لعب الأطفال"}</span>
@@ -366,7 +366,7 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
             <p className="mt-2 line-clamp-2 max-w-2xl text-[13px] leading-6 text-brand-muted sm:mt-5 sm:line-clamp-none sm:text-lg sm:leading-8">{isPopup ? "اكتشف هدايا وبالونات ومستلزمات حفلات POP UP، وللسعر والتوفر تواصل معنا عبر واتساب." : isRamadanCategory ? "شوف صور مفارش السفرة والخداديات والزينة الرمضانية، واسأل عن السعر والمقاس والتوفر عبر واتساب." : "تصفح صور لعب الأطفال وتفاصيلها، واختار حسب السن أو القسم، وللاستفسار عن الجملة والقطاعي والتوفر تواصل معنا عبر واتساب."}</p>
             <div className="mt-3 sm:mt-6">
               <button type="button" onClick={handleShare} className={`inline-flex min-h-10 w-auto items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-4 sm:min-h-12 sm:px-5 sm:py-3 sm:text-sm sm:shadow-lg ${isPopup ? "border-[#8a3aaa]/40 bg-white text-[#6b278f] hover:bg-[#f7effb] focus-visible:ring-[#6b278f] sm:border-0 sm:bg-[#6b278f] sm:text-white sm:hover:bg-[#572073]" : "border-brand-blue/35 bg-white text-brand-blue hover:bg-brand-sky focus-visible:ring-brand-blue sm:border-0 sm:bg-brand-blue sm:text-white sm:shadow-md sm:hover:bg-brand-blue-hover"}`}><Share2 size={18} aria-hidden="true" /> مشاركة المنتجات</button>
-              <p aria-live="polite" className={`mt-2 min-h-5 text-xs font-semibold sm:mt-3 sm:text-sm ${isPopup ? "text-[#6b278f]" : "text-brand-blue"}`}>{shareOutcome ? shareMessage[shareOutcome] : ""}</p>
+              <p aria-live="polite" className={`text-xs font-semibold sm:text-sm ${shareOutcome ? "mt-2 min-h-5 sm:mt-3" : ""} ${isPopup ? "text-[#6b278f]" : "text-brand-blue"}`}>{shareOutcome ? shareMessage[shareOutcome] : ""}</p>
             </div>
           </div>
           <div className={`hidden rounded-2xl p-5 text-white shadow-lg sm:rounded-[2rem] sm:p-7 sm:shadow-xl lg:block ${isPopup ? "bg-[linear-gradient(135deg,#35134f,#6b278f_58%,#9c4caa)]" : "bg-brand-navy"}`}>
