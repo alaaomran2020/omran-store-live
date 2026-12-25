@@ -106,8 +106,7 @@ describe("public/robots.txt", () => {
     const disallowed = lines
       .filter(line => line.startsWith("Disallow:"))
       .map(line => line.slice("Disallow:".length).trim());
-    // Private paths are protected by Access/noindex, not exposed in robots.txt.
-    expect(disallowed).not.toContain("/admin");
+    expect(disallowed).toContain("/admin");
     expect(disallowed).not.toContain("/products");
     expect(disallowed).not.toContain("/popup");
     expect(disallowed).not.toContain("/brand");

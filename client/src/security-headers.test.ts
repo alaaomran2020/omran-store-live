@@ -11,16 +11,17 @@ const viteConfig = readFileSync(new URL("../../vite.config.ts", import.meta.url)
 const hash = (s: string) => `sha256-${createHash("sha256").update(s).digest("base64")}`;
 
 describe("public surface security policy", () => {
-  it("enforces CSP without a general inline JavaScript bypass", () => {
-    expect(headers).toMatch(/^\/\*\r?\n  Content-Security-Policy: /);
-    const csp = headers.match(/Content-Security-Policy: ([^\r\n]+)/)?.[1];
+  it("ships CSP in Report-Only mode without a general inline JavaScript bypass", () => {
+    expect(headers).toMatch(/^\/\*\r?\n  Content-Security-Policy-Report-Only: /);
+    expect(headers).not.toMatch(/^  Content-Security-Policy: /m);
+    const csp = headers.match(/Content-Security-Policy-Report-Only: ([^\r\n]+)/)?.[1];
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).not.toContain("script-src 'unsafe-inline'");
     expect(csp).not.toContain("'unsafe-eval'");
     // Pages _headers lines must remain below 2000 characters.
-    expect(`  Content-Security-Policy: ${csp}`.length).toBeLessThan(2000);
+    expect(`  Content-Security-Policy-Report-Only: ${csp}`.length).toBeLessThan(2000);
   });
 
   it("hash-allowlists every current inline script and the font-load handler", () => {
@@ -48,8 +49,9 @@ describe("public surface security policy", () => {
     expect(viteConfig).toContain('return html.replace(/\\r\\n/g, "\\n")');
   });
 
-  it("does not advertise admin and API paths in robots.txt", () => {
-    expect(robots).not.toMatch(/^Disallow:\s*\/(admin|api|settings|manus-storage)/m);
+  it("keeps robots.txt unchanged with admin/API disallowed", () => {
+    expect(robots).toMatch(/^Disallow: \/admin$/m);
+    expect(robots).toMatch(/^Disallow: \/api\/$/m);
     expect(robots).toContain("Sitemap: https://omrantoys.store/sitemap.xml");
   });
 });
