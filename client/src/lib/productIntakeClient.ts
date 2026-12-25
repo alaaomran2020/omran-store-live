@@ -29,6 +29,9 @@ function append(form: FormData, key: string, value: string) {
 }
 
 export async function submitProductIntake(input: ProductIntakeSubmission): Promise<ProductIntakeReceipt> {
+  if (!input.photo.type.startsWith("image/") || input.photo.type === "image/svg+xml" || input.photo.size > 10 * 1024 * 1024) {
+    throw new Error("اختر صورة صالحة بحجم لا يزيد عن 10MB");
+  }
   const intakeId = `INT-${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14)}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
   const receivedAt = new Date().toISOString();
   const form = new FormData();
@@ -52,6 +55,7 @@ export async function submitProductIntake(input: ProductIntakeSubmission): Promi
 
   const response = await fetch(PRODUCT_INTAKE_ENDPOINT, {
     credentials: "include",
+    cache: "no-store",
     method: "POST",
     body: form,
     headers: {
