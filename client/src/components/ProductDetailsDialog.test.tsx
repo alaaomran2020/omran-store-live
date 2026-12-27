@@ -74,7 +74,7 @@ describe("تفاصيل المنتج", () => {
     expect(within(dialog).getByText("حفلات")).toBeTruthy();
     expect(within(dialog).getByText("بلاستيك")).toBeTruthy();
 
-    const ctas = within(dialog).getAllByRole("link", { name: "اسأل عن السعر والتوفر" }) as HTMLAnchorElement[];
+    const ctas = within(dialog).getAllByRole("link", { name: "أكّد السعر والكمية عبر واتساب" }) as HTMLAnchorElement[];
     expect(ctas.length).toBeGreaterThan(0);
     // المعرّف الداخلي لا يُرسل للعميل ولا يظهر في رسالة واتساب.
     expect(decodeURIComponent(ctas[0].href)).not.toContain("OT-TEST-1");
@@ -138,7 +138,7 @@ describe("تفاصيل المنتج", () => {
     expect(photo.className).toContain("object-contain");
     expect(photo.src).toContain("omran-toy-01-studio.webp");
     expect(within(dialog).getAllByText(studioProduct.name).length).toBeGreaterThan(0);
-    expect(within(actions).getByRole("link", { name: "اسأل عن السعر والتوفر" })).toBeTruthy();
+    expect(within(actions).getByRole("link", { name: "أكّد السعر والكمية عبر واتساب" })).toBeTruthy();
     expect(within(actions).getByRole("button", { name: "إضافة إلى المفضلة" })).toBeTruthy();
   });
 

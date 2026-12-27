@@ -40,7 +40,7 @@ describe("Ramadan lanterns homepage catalog", () => {
   it("loads details and keeps direct WhatsApp inquiry working for lanterns", async () => {
     renderShowcase();
     const first = screen.getAllByTestId("product-card")[0];
-    const whatsapp = within(first).getByRole("link", { name: "اسأل عن السعر" }) as HTMLAnchorElement;
+    const whatsapp = within(first).getByRole("link", { name: "أكّد السعر والكمية عبر واتساب" }) as HTMLAnchorElement;
     expect(whatsapp.href).toContain("https://wa.me/201000000000");
     const details = within(first).getByRole("link", { name: /التفاصيل/ });
     details.focus();

@@ -113,6 +113,17 @@ describe("صفحات التصنيفات", () => {
     expect(products.length).toBeGreaterThan(0);
     expect(html).toContain(page.name);
     expect(html).toContain(products[0].name);
+    // ItemList mirrors the visible published list exactly, with no
+    // Offer/price/availability claim (WhatsApp confirms those).
+    const match = html.match(/id="omran-category-jsonld"[^>]*>([^<]+)</);
+    expect(match, "category ItemList missing").toBeTruthy();
+    const itemList = JSON.parse(match![1]);
+    expect(itemList["@type"]).toBe("ItemList");
+    expect(itemList.numberOfItems).toBe(products.length);
+    expect(itemList.itemListElement.map((item: { name: string }) => item.name))
+      .toEqual(products.map(product => product.name));
+    expect(match![1]).not.toMatch(/Offer|offers|price|availability|InStock/);
+    expect(html).toContain("السعر النهائي والكمية المتاحة وتفاصيل الطلب بيتأكدوا عبر واتساب");
   });
 });
 

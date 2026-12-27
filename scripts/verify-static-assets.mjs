@@ -117,10 +117,11 @@ for (const raw of urls) {
   if (productMatch) {
     if (!html.includes("id=\"omran-product-jsonld\"")) fail("Product detail lacks first-response WebPage markup: " + raw);
     if (!html.includes(url.pathname.slice(url.pathname.lastIndexOf("/") + 1))) fail("Product details are missing in initial HTML: " + raw);
-    // سياسة السعر عبر واتساب: Product/Offer مسموحان الآن (للفهم الآلي)، لكن أي
-    // رقم سعر أو تقييم مخترع في الصفحة يظل مرفوضًا.
-    if (/"price"\s*:\s*"?\d/.test(html) || /"priceSpecification"|"aggregateRating"|"review"\s*:/.test(html)) {
-      fail("Invented price or rating markup in price-enquiry shell: " + raw);
+    // WhatsApp-assisted ordering: Product real data only. Any Offer, price,
+    // currency, availability or invented rating claim is rejected outright —
+    // sales confirms final price/quantity/order details on WhatsApp.
+    if (/"@type"\s*:\s*"Offer"|"offers"\s*:|"price"\s*:|"priceCurrency"|"priceSpecification"|"availability"\s*:|schema\.org\/(?:InStock|OutOfStock|PreOrder)|"aggregateRating"|"review"\s*:/.test(html)) {
+      fail("Offer/price/availability/rating markup in WhatsApp-ordering shell: " + raw);
     }
   }
 }

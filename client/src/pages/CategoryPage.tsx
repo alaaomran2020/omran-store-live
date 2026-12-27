@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { SeoMetadata } from "@/components/SeoMetadata";
+import { CategoryStructuredData, SeoMetadata } from "@/components/SeoMetadata";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import BrandHeader from "@/components/BrandHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -32,6 +32,7 @@ export default function CategoryPage({ slug }: { slug: string }) {
         title={`${page.name} | عمران تويز - شركة عمران التجارية`}
         description={page.short}
       />
+      <CategoryStructuredData name={page.name} path={`/categories/${page.slug}`} products={products} />
       <AnnouncementBar />
       <BrandHeader />
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="container py-10 sm:py-14">
@@ -62,8 +63,8 @@ export default function CategoryPage({ slug }: { slug: string }) {
         <section aria-label="إزاي تطلب" className="mt-8 max-w-3xl rounded-2xl border border-brand-border bg-white p-4">
           <h2 className="text-lg font-extrabold text-brand-navy">إزاي تطلب</h2>
           <p className="mt-2 leading-8 text-brand-muted">
-            الأسعار والتوفر بيتأكدوا عبر واتساب قبل الطلب، وطلبات الجملة بتتنسق حسب عدد الكراتين أو الدستات الموضح في صفحة كل منتج.
-            ابعت اسم المنتج أو صورته على واتساب 01555570269، وفريق المتجر بيأكدلك السعر والتوفر وطريقة الاستلام أو التوصيل.
+            السعر النهائي والكمية المتاحة وتفاصيل الطلب بيتأكدوا عبر واتساب قبل إتمام الطلب، وطلبات الجملة بتتنسق حسب عدد الكراتين أو الدستات الموضح في صفحة كل منتج.
+            ابعت اسم المنتج أو صورته على واتساب 01555570269، وفريق المتجر بيأكدلك السعر النهائي والكمية وتفاصيل الطلب وطريقة الاستلام أو التوصيل.
           </p>
         </section>
 
