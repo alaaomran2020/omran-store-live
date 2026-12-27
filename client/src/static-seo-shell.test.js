@@ -161,8 +161,9 @@ describe("Cloudflare Pages static SEO shells", () => {
     expect(html).toContain('href="https://omrantoys.store/products/p/OMR-RAW-001"');
     expect(html).toContain('<title>محلول فقاعات صابون | عمران تويز</title>');
     expect(html).toContain('"@type":"WebPage"');
-    expect(html).not.toContain('"@type":"Product"');
-    expect(html).not.toContain('"offers":');
+    expect(html).toContain('"@type":"Product"');
+    expect(html).not.toMatch(/"@type":"Offer"|"offers":|"price":|"priceCurrency"|"availability":|InStock|OutOfStock|PreOrder/);
+    expect(html).toContain("تواصل عبر واتساب لتأكيد السعر النهائي والكمية المتاحة وإتمام الطلب.");
     expect(html).toContain('https://omrantoys.store/products/processed/generated/product-omr-raw-001-main.webp');
   });
   it("keeps wholesale prices out of static SEO, social previews, JSON-LD and no-script fallback", () => {

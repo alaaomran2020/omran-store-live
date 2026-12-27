@@ -115,12 +115,6 @@ const PUBLIC_PAGE_FALLBACKS = Object.freeze({
 
 const ORIGIN = "https://omrantoys.store";
 
-/** حالة التوفر الموثقة → مفردات schema.org؛ "غير معروفة" لا تُدَّعى. */
-const SCHEMA_AVAILABILITY = Object.freeze({
-  available: "https://schema.org/InStock",
-  unavailable: "https://schema.org/OutOfStock",
-  preorder: "https://schema.org/PreOrder",
-});
 
 function htmlEscape(value) {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -314,8 +308,8 @@ export function renderProductRedirectShell(targetPath, productName) {
 }
 
 /**
- * Static product detail head. With WhatsApp-only prices, Product/Offer markup
- * is deliberately not claimed: these are informative WebPage results.
+ * Static product detail head. WhatsApp-assisted ordering: Product carries
+ * real catalog data only — no Offer, price or availability claim.
  */
 export function renderProductSeoShell(baseHtml, product, catalog, relatedProducts = [], slugOf = item => item.id) {
   if (!product?.id || !/^[A-Za-z0-9_-]+$/.test(product.id) || !product.name?.trim()) throw new Error("Invalid approved product");
@@ -347,18 +341,11 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
   html = replaceMeta(html, "name", "twitter:title", title);
   html = replaceMeta(html, "name", "twitter:description", description);
   html = replaceMeta(html, "name", "twitter:image", image);
-  // Offer بعملة EGP وتوفر موثق فقط إن وُجد في الكتالوج، وبدون حقل price
-  // لأن المتجر لا ينشر أسعارًا (الاستفسار عبر واتساب).
-  const offer = {
-    "@type": "Offer", "@id": url + "#offer", url, priceCurrency: "EGP",
-    itemCondition: "https://schema.org/NewCondition",
-    seller: { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "شركة عمران التجارية" }
-  };
-  const availability = SCHEMA_AVAILABILITY[product.availability];
-  if (availability) offer.availability = availability;
+  // لا Offer ولا Availability: فريق المبيعات يؤكد السعر النهائي والكمية
+  // المتاحة وتفاصيل الطلب عبر واتساب قبل إتمام الطلب.
   const productNode = {
     "@type": "Product", "@id": url + "#product", name, url, description,
-    sku: String(product.sku || product.id), offers: offer
+    sku: String(product.sku || product.id)
   };
   if (image) productNode.image = [image];
   const categoryLabelForSchema = String(product.category || "").trim();
@@ -407,7 +394,7 @@ export function renderProductSeoShell(baseHtml, product, catalog, relatedProduct
     '<img src="' + htmlEscape(image) + '"' + (imagePath ? responsiveImageAttrs(imagePath, "(max-width: 639px) 92vw, 480px") : "") +
       ' alt="' + htmlEscape(name) + '" width="480" height="480" loading="eager" fetchpriority="high" decoding="async" />',
     contentSections,
-    '<p>السعر والتوفر بالاستفسار عبر واتساب.</p></article>',
+    '<p>تواصل عبر واتساب لتأكيد السعر النهائي والكمية المتاحة وإتمام الطلب.</p></article>',
     '<section aria-label="منتجات مشابهة"><h2>منتجات أخرى من نفس القسم</h2><ul>',
     ...relatedProducts.filter(other => other?.id && other.id !== product.id && other.name?.trim())
       .slice(0, 4)
@@ -432,13 +419,30 @@ function categoryPageForLabel(label) {
 export function renderCategorySeoShell(baseHtml, categoryPage, products, slugOf = product => product.id) {
   if (!categoryPage?.slug || !categoryPage.name) throw new Error("Invalid category page");
   const route = categoryPath(categoryPage.slug);
-  const list = products
-    .filter(product => product?.id && product.name?.trim() && categoryPageForLabel(product.category)?.slug === categoryPage.slug)
+  const categoryProducts = products
+    .filter(product => product?.id && product.name?.trim() && categoryPageForLabel(product.category)?.slug === categoryPage.slug);
+  const list = categoryProducts
     .map(product => {
       // بدون صور: نفس سبب shell الكتالوج — React بيرسم بطاقات القسم بصورها.
       return '<li><a href="/products/p/' + encodeURIComponent(slugOf(product)) + '">' + htmlEscape(product.name) + '</a></li>';
     }).join("");
   let html = renderStaticSeoShell(baseHtml, route);
+  // ItemList mirrors exactly the visible published-product list below:
+  // name + canonical URL only, no Offer/price/availability claims.
+  if (categoryProducts.length) {
+    const itemList = {
+      "@context": "https://schema.org", "@type": "ItemList",
+      "@id": ORIGIN + route + "#itemlist", name: categoryPage.name,
+      url: ORIGIN + route, numberOfItems: categoryProducts.length,
+      itemListElement: categoryProducts.map((product, index) => ({
+        "@type": "ListItem", position: index + 1, name: product.name,
+        url: ORIGIN + "/products/p/" + encodeURIComponent(slugOf(product)),
+      })),
+    };
+    html = replaceRequired(html, /<\/head>/i,
+      '  <script id="omran-category-jsonld" type="application/ld+json">' +
+      JSON.stringify(itemList).replace(/</g, "\\u003c") + '</script>\n  </head>', "category head");
+  }
   const body = '<main dir="rtl" aria-label="' + htmlEscape(categoryPage.name) + '">' +
     '<nav aria-label="مسار التصفح"><a href="/">الرئيسية</a> · <a href="/products">لعب الأطفال</a> · <span>' +
       htmlEscape(categoryPage.name) + '</span></nav>' +
@@ -447,8 +451,8 @@ export function renderCategorySeoShell(baseHtml, categoryPage, products, slugOf 
     '<section aria-label="قبل ما تطلب"><h2>قبل ما تطلب من القسم ده</h2><p>' + htmlEscape(categoryPage.guide) + '</p></section>' +
     '<section aria-label="منتجات القسم"><h2>منتجات القسم المنشورة</h2><ul>' + list + '</ul></section>' +
     '<section aria-label="إزاي تطلب"><h2>إزاي تطلب</h2><p>' +
-      'الأسعار والتوفر بيتأكدوا عبر واتساب قبل الطلب، وطلبات الجملة بتتنسق حسب عدد الكراتين أو الدستات الموضح في صفحة كل منتج. ' +
-      'ابعت اسم المنتج أو صورته على واتساب 01555570269، وفريق المتجر بيأكدلك السعر والتوفر وطريقة الاستلام أو التوصيل.' +
+      'السعر النهائي والكمية المتاحة وتفاصيل الطلب بيتأكدوا عبر واتساب قبل إتمام الطلب، وطلبات الجملة بتتنسق حسب عدد الكراتين أو الدستات الموضح في صفحة كل منتج. ' +
+      'ابعت اسم المنتج أو صورته على واتساب 01555570269، وفريق المتجر بيأكدلك السعر النهائي والكمية وتفاصيل الطلب وطريقة الاستلام أو التوصيل.' +
     '</p></section>' +
     '<nav aria-label="تصنيفات أخرى">' + CATEGORY_PAGES.filter(page => page.slug !== categoryPage.slug)
       .map(page => '<a href="' + categoryPath(page.slug) + '">' + htmlEscape(page.name) + '</a>').join(" · ") + '</nav>' +

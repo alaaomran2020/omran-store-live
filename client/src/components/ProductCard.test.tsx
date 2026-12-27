@@ -94,7 +94,7 @@ describe("ProductCard — روابط crawlable", () => {
     window.history.replaceState({}, "", "/"); // حتى من الرئيسية: الرابط ثابت
     render(<ProductCard product={makeProduct()} onOpenDetails={vi.fn()} />);
 
-    const waLink = screen.getByRole("link", { name: "اسأل عن السعر" });
+    const waLink = screen.getByRole("link", { name: "أكّد السعر والكمية عبر واتساب" });
     const href = waLink.getAttribute("href") ?? "";
     expect(href).toContain("wa.me/201000000000");
     expect(decodeURIComponent(href)).toContain("/products/p/");

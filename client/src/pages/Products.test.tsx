@@ -68,7 +68,7 @@ describe("كتالوج المنتجات مع fallback محلي", () => {
       newestProducts.slice(0, initialVisibleCount).map(product => product.id)
     );
     expect(within(cards()[0]).getByText("اسأل عن التوفر")).toBeTruthy();
-    expect(within(cards()[0]).getByRole("link", { name: "اسأل عن السعر" })).toBeTruthy();
+    expect(within(cards()[0]).getByRole("link", { name: "أكّد السعر والكمية عبر واتساب" })).toBeTruthy();
     expect(catalogNetworkCalls()).toEqual([]);
   });
 
@@ -98,7 +98,7 @@ describe("كتالوج المنتجات مع fallback محلي", () => {
     expect(screen.getByRole("heading", { name: "منتجات رمضان" })).toBeTruthy();
     expect(screen.queryByText("اختار حسب السن")).toBeNull();
     expect(screen.queryByText("قسم رمضان جاهز — المنتجات قيد التجهيز")).toBeNull();
-    const link = within(cards()[0]).getByRole("link", { name: "اسأل عن السعر" }) as HTMLAnchorElement;
+    const link = within(cards()[0]).getByRole("link", { name: "أكّد السعر والكمية عبر واتساب" }) as HTMLAnchorElement;
     expect(decodeURIComponent(link.href)).toContain("السعر");
     expect(decodeURIComponent(link.href)).toContain("التوفر");
     expect(screen.queryByRole("button", { name: /أضف للسلة|شراء الآن/ })).toBeNull();
@@ -169,7 +169,7 @@ describe("كتالوج المنتجات مع fallback محلي", () => {
     renderCatalog();
     await waitFor(() => expect(cards()).toHaveLength(initialVisibleCount));
 
-    const links = screen.getAllByRole("link", { name: /اسأل عن السعر|استفسر عن/ }) as HTMLAnchorElement[];
+    const links = screen.getAllByRole("link", { name: /أكّد السعر والكمية|استفسر عن/ }) as HTMLAnchorElement[];
     expect(links[0].href).toContain("wa.me/201000000000");
     expect(decodeURIComponent(links[0].href)).toContain(newestProducts[0].name);
     expect(catalogNetworkCalls()).toEqual([]);

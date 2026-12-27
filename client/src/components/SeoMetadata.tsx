@@ -127,13 +127,7 @@ export function buildPageTitle(primary: string, suffix: string, maxLength: numbe
 
 const JSON_LD_PRODUCT_ID = "omran-product-jsonld";
 
-/** تحويل حالة التوفر الموثقة إلى مفردات schema.org — "غير معروفة" لا تُدَّعى. */
-const SCHEMA_AVAILABILITY: Record<Product["availability"], string | null> = {
-  available: "https://schema.org/InStock",
-  unavailable: "https://schema.org/OutOfStock",
-  preorder: "https://schema.org/PreOrder",
-  unknown: null,
-};
+const JSON_LD_CATEGORY_ID = "omran-category-jsonld";
 
 type HeadSnapshot = {
   title: string;
@@ -290,7 +284,7 @@ function serializeJsonLd(data: unknown): string {
  * Product SEO: title/description/canonical/OG + Product JSON-LD + BreadcrumbList.
  *
  * - يعرض البيانات الحقيقية فقط (name/description/sku/images/category/brand إن وُجدت).
- * - Offer بعملة EGP وتوفر موثق، وبدون حقل price: المتجر لا ينشر أسعارًا.
+ * - بلا Offer وبلا Availability: السعر النهائي والكمية وتفاصيل الطلب تُؤكَّد عبر واتساب.
  * - بدون aggregateRating/review — لا بيانات موثقة لها.
  * - بوابات النشر المعتمدة: active + PUBLISHED + PASS (fail-closed).
  */
@@ -349,8 +343,8 @@ export function ProductStructuredData({
     setCanonical(productUrl);
     ensureMeta("og:url", productUrl);
 
-    // Price enquiry only: the store publishes no price, so the Offer declares
-    // currency + availability and deliberately carries no price value.
+    // WhatsApp-assisted ordering: no Offer/availability claim is published;
+    // sales confirms final price, quantity and order details on WhatsApp.
     const pageSchema: Record<string, unknown> = {
       "@type": "WebPage",
       "@id": `${productUrl}#webpage`,
@@ -362,17 +356,6 @@ export function ProductStructuredData({
     };
     if (images.length) pageSchema.primaryImageOfPage = { "@type": "ImageObject", contentUrl: images[0] };
 
-    const availabilityUrl = SCHEMA_AVAILABILITY[product.availability];
-    const offer: Record<string, unknown> = {
-      "@type": "Offer",
-      "@id": `${productUrl}#offer`,
-      url: productUrl,
-      priceCurrency: "EGP",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: BRAND_NAME },
-    };
-    if (availabilityUrl) offer.availability = availabilityUrl;
-
     const productSchema: Record<string, unknown> = {
       "@type": "Product",
       "@id": `${productUrl}#product`,
@@ -380,7 +363,6 @@ export function ProductStructuredData({
       url: productUrl,
       description,
       sku: product.sku || id,
-      offers: offer,
     };
     if (images.length) productSchema.image = images;
     if (categoryDisplay) productSchema.category = categoryDisplay;
@@ -431,5 +413,48 @@ export function ProductStructuredData({
     };
   }, [catalogPath, product]);
 
+  return null;
+}
+
+/**
+ * Category ItemList: mirrors exactly the published products rendered on the
+ * category page (name + canonical product URL only). No Offer, price or
+ * availability is claimed; WhatsApp confirms price/quantity/order details.
+ */
+export function CategoryStructuredData({
+  name,
+  path,
+  products,
+}: {
+  name: string;
+  path: string;
+  products: readonly Product[];
+}) {
+  useEffect(() => {
+    document.getElementById(JSON_LD_CATEGORY_ID)?.remove();
+    const items = products.filter(product => product.id.trim() && product.name.trim() && isPubliclyVisible(product));
+    if (!name.trim() || !path.startsWith("/") || items.length === 0) return;
+    const categoryUrl = `${SITE_ORIGIN}${path}`;
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${categoryUrl}#itemlist`,
+      name,
+      url: categoryUrl,
+      numberOfItems: items.length,
+      itemListElement: items.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: `${SITE_ORIGIN}${productPagePath(product, "toys")}`,
+      })),
+    };
+    const script = document.createElement("script");
+    script.id = JSON_LD_CATEGORY_ID;
+    script.type = "application/ld+json";
+    script.text = serializeJsonLd(schema);
+    document.head.appendChild(script);
+    return () => document.getElementById(JSON_LD_CATEGORY_ID)?.remove();
+  }, [name, path, products]);
   return null;
 }

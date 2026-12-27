@@ -5,6 +5,7 @@ import type { Product } from "@/lib/productsClient";
 import {
   buildPageTitle,
   cleanDescriptionText,
+  CategoryStructuredData,
   ProductStructuredData,
   SeoMetadata,
   setRobotsMeta,
@@ -197,30 +198,40 @@ describe("ProductStructuredData — منتج", () => {
     expect(page.primaryImageOfPage).toEqual({ "@type": "ImageObject", contentUrl: `${SITE_ORIGIN}/products/processed/test-main.webp` });
   });
 
-  it("Offer بعملة EGP بدون حقل price، ولا تقييمات ولا توفر مخترع", () => {
-    render(<ProductStructuredData product={makeProduct({ price: 850 })} catalogPath="/products" />);
-    const text = document.getElementById("omran-product-jsonld")!.textContent ?? "";
-    const schema = productSchema();
-    const offer = schema.offers as Record<string, unknown>;
-
-    expect(offer["@type"]).toBe("Offer");
-    expect(offer.priceCurrency).toBe("EGP");
-    expect(offer).not.toHaveProperty("price");
-    // السعر 850 موجود في نموذج البيانات ولا يُنشر في أي شكل.
-    expect(text).not.toContain("850");
-    expect(text).not.toContain("\"price\"");
-    expect(offer).not.toHaveProperty("availability");
-    expect(text).not.toContain("InStock");
-    expect(schema).not.toHaveProperty("aggregateRating");
-    expect(schema).not.toHaveProperty("review");
-    expect(schema).not.toHaveProperty("gtin");
-    expect(schema).not.toHaveProperty("mpn");
+  it("WhatsApp ordering: Product بلا Offer ولا سعر ولا Availability مهما كانت حالة الكتالوج", () => {
+    for (const availability of ["unknown", "available", "unavailable", "preorder"] as const) {
+      const view = render(<ProductStructuredData product={makeProduct({ price: 850, availability })} catalogPath="/products" />);
+      const text = document.getElementById("omran-product-jsonld")!.textContent ?? "";
+      const schema = productSchema();
+      expect(schema).not.toHaveProperty("offers");
+      expect(text).not.toContain("\"Offer\"");
+      expect(text).not.toContain("850");
+      expect(text).not.toContain("\"price\"");
+      expect(text).not.toContain("priceCurrency");
+      expect(text).not.toContain("availability");
+      expect(text).not.toMatch(/InStock|OutOfStock|PreOrder/);
+      expect(schema).not.toHaveProperty("aggregateRating");
+      expect(schema).not.toHaveProperty("review");
+      expect(schema).not.toHaveProperty("gtin");
+      expect(schema).not.toHaveProperty("mpn");
+      view.unmount();
+      document.head.innerHTML = "";
+    }
   });
 
-  it("التوفر الموثق يُترجم إلى schema.org ويظهر داخل الـOffer", () => {
-    render(<ProductStructuredData product={makeProduct({ availability: "preorder" })} catalogPath="/products" />);
-    const offer = productSchema().offers as Record<string, unknown>;
-    expect(offer.availability).toBe("https://schema.org/PreOrder");
+  it("Category ItemList يطابق المنتجات المعروضة بلا Offer أو سعر أو توفر", () => {
+    const a = makeProduct({ id: "OMR-A", name: "منتج أول" });
+    const b = makeProduct({ id: "OMR-B", name: "منتج ثانٍ", availability: "available", price: 999 });
+    render(<CategoryStructuredData name="ألعاب تمثيل أدوار" path="/categories/role-play" products={[a, b]} />);
+    const script = document.getElementById("omran-category-jsonld")!;
+    const parsed = JSON.parse(script.textContent ?? "{}") as Record<string, unknown>;
+    expect(parsed["@type"]).toBe("ItemList");
+    expect(parsed.numberOfItems).toBe(2);
+    const items = parsed.itemListElement as Record<string, unknown>[];
+    expect(items.map(item => item.position)).toEqual([1, 2]);
+    expect(items.map(item => item.name)).toEqual([a.name, b.name]);
+    expect(items[0].url).toBe(productUrl(a));
+    expect(script.textContent).not.toMatch(/Offer|offers|price|availability|InStock/);
   });
 
   it("يحذف أي سعر جملة بالخطأ من وصف SEO والمشاركة والبيانات المهيكلة", () => {
