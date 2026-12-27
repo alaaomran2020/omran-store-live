@@ -79,7 +79,7 @@ export const PUBLIC_PAGE_SEO = Object.freeze({
   ...Object.fromEntries(
     CATEGORY_PAGES.map(page => [categoryPath(page.slug), {
       title: page.name + " | عمران تويز - شركة عمران التجارية",
-      description: page.short,
+      description: page.short + " تصفح منتجات " + page.name + " لدى شركة عمران التجارية في طنطا، وشاهد الصور والتفاصيل واستفسر عن السعر عبر واتساب.",
     }])
   ),
 });
