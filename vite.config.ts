@@ -5,6 +5,7 @@ import path from "node:path";
 import { writeSitemap, generateSitemapData } from "./scripts/sitemap-generate-core.mjs";
 import { renderStaticSeoShell, renderProductSeoShell, renderProductRedirectShell, renderCatalogDiscoveryShell, renderCategorySeoShell, selectHomeDiscoveryProducts } from "./scripts/static-seo-shell.mjs";
 import { CATEGORY_PAGES, categoryPath } from "./shared/categoryContent.js";
+import { GUIDES, guidePath } from "./shared/guidesContent.js";
 import { isPopUpProduct } from "./shared/productCatalog";
 import { legacyProductRedirects, productPagePath, productSlug } from "./shared/productPaths";
 import { OPENING_PROFILE } from "./shared/openingProfile";
@@ -345,6 +346,7 @@ const SITE_PAGE_ROUTES = ["/about", "/contact", "/shipping", "/returns", "/priva
 
 /** صفحات التصنيفات مبنية من نفس مصدر نص التصنيفات الذي تعرضه الواجهة. */
 const CATEGORY_ROUTES = CATEGORY_PAGES.map(page => categoryPath(page.slug));
+const GUIDE_ROUTES = ["/guides", ...GUIDES.map(guide => guidePath(guide.slug))];
 
 const SPA_ROUTES = [
   "/products", "/popup", "/popup/videos", "/rewards", "/vip", "/vip/terms",
@@ -390,7 +392,7 @@ function vitePluginSpaRouteShells(): Plugin {
         preloadImage: heroImage,
         preloadSizes: "(max-width: 767px) 76vw, 40vw",
       }), "utf8");
-      for (const route of [...SPA_ROUTES, ...SITE_PAGE_ROUTES, ...CATEGORY_ROUTES]) {
+      for (const route of [...SPA_ROUTES, ...SITE_PAGE_ROUTES, ...CATEGORY_ROUTES, ...GUIDE_ROUTES]) {
         const target = path.join(outDir, ...route.slice(1).split("/")) + ".html";
         fs.mkdirSync(path.dirname(target), { recursive: true });
         let html = renderStaticSeoShell(shell, route);

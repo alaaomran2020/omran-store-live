@@ -7,6 +7,7 @@ import VipSignup from "@/components/VipSignup";
 export const FOOTER_NAVIGATION = [
   { label: "الرئيسية", href: "/" },
   { label: "لعب الأطفال", href: "/products" },
+  { label: "أدلة الاختيار", href: "/guides" },
   { label: "مزايا وعروض", href: "/rewards" },
 ] as const;
 

@@ -46,6 +46,8 @@ const VipStaffRegistration = lazy(() => import("@/pages/VipStaffRegistration"));
 const VipTerms = lazy(() => import("@/pages/VipTerms"));
 const StoreInfoPage = lazy(() => import("@/pages/StoreInfoPage"));
 const CategoryPage = lazy(() => import("@/pages/CategoryPage"));
+const GuidesIndexPage = lazy(() => import("@/pages/GuidesPage").then(m => ({ default: m.GuidesIndexPage })));
+const GuideDetailPage = lazy(() => import("@/pages/GuidesPage").then(m => ({ default: m.GuideDetailPage })));
 
 /**
  * كل مسارات الإدارة تُركّب AdminAccess نفسه (بوابة Cloudflare Access على
@@ -107,6 +109,8 @@ function Router() {
         <Route key={path} path={path}>{() => <StoreInfoPage path={path} />}</Route>
       ))}
       <Route path={"/categories/:slug"}>{(params: { slug: string }) => <CategoryPage slug={params.slug} />}</Route>
+      <Route path={"/guides"} component={GuidesIndexPage} />
+      <Route path={"/guides/:slug"}>{(params: { slug: string }) => <GuideDetailPage slug={params.slug} />}</Route>
       <Route path={"/vip"} component={VipProgram} />
       <Route path={"/vip/terms"} component={VipTerms} />
       <Route path={"/vip/privacy"} component={VipPrivacy} />

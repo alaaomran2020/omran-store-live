@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { PUBLIC_PRODUCTS_SNAPSHOT } from "./lib/publicProductsSnapshot";
 import { getProductContent, buildProductMetaDescription } from "@shared/productContent";
 import { SITE_PAGES } from "@shared/sitePages";
-import { CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "@shared/categoryContent";
+import { CATEGORY_CHECKLISTS, CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "@shared/categoryContent";
+import { GUIDES, guidePath } from "@shared/guidesContent";
 import { buildSitemapEntries } from "@shared/sitemap";
 import {
   PUBLIC_PAGE_SEO,
@@ -132,5 +133,46 @@ describe("خريطة الموقع تشمل الصفحات الجديدة", () =>
     const entries = buildSitemapEntries(PUBLIC_PRODUCTS_SNAPSHOT).map(entry => entry.loc);
     for (const route of Object.keys(SITE_PAGES)) expect(entries).toContain("https://omrantoys.store" + route);
     for (const page of CATEGORY_PAGES) expect(entries).toContain("https://omrantoys.store" + categoryPath(page.slug));
+  });
+});
+
+describe("أدلة الاختيار الأصلية", () => {
+  it("10 أدلة فريدة بمحتوى عملي وروابط تصنيفات حقيقية", () => {
+    expect(GUIDES).toHaveLength(10);
+    expect(new Set(GUIDES.map(guide => guide.slug)).size).toBe(10);
+    expect(new Set(GUIDES.map(guide => guide.title)).size).toBe(10);
+    const categorySlugs = new Set(CATEGORY_PAGES.map(page => page.slug));
+    for (const guide of GUIDES) {
+      const words = wordCount([guide.intro, ...guide.sections.flatMap(section => [...(section.paragraphs ?? []), ...(section.bullets ?? [])])].join(" "));
+      expect(words, guide.slug).toBeGreaterThanOrEqual(180);
+      expect(guide.description.length, guide.slug).toBeLessThanOrEqual(160);
+      expect(guide.relatedCategories.length, guide.slug).toBeGreaterThan(0);
+      for (const slug of guide.relatedCategories) expect(categorySlugs.has(slug), slug).toBe(true);
+      const html = renderStaticSeoShell(shell, guidePath(guide.slug));
+      expect(html, guide.slug).toContain(guide.title);
+      expect(html, guide.slug).toContain('rel="canonical" href="https://omrantoys.store' + guidePath(guide.slug) + '"');
+      expect(html, guide.slug).not.toMatch(/\d+\s*(جنيه|ج\.م)/);
+    }
+    const index = renderStaticSeoShell(shell, "/guides");
+    for (const guide of GUIDES) expect(index).toContain(guidePath(guide.slug));
+  });
+
+  it("كل تصنيف له قائمة تحقق وروابط أدلة في HTML الأول", () => {
+    for (const page of CATEGORY_PAGES) {
+      expect(CATEGORY_CHECKLISTS[page.slug]?.length, page.slug).toBeGreaterThanOrEqual(4);
+    }
+    const page = CATEGORY_PAGES.find(item => item.slug === "remot-control")!;
+    const html = renderCategorySeoShell(shell, page, PUBLIC_PRODUCTS_SNAPSHOT, (item: { id: string }) => item.id);
+    expect(html).toContain(CATEGORY_CHECKLISTS[page.slug][0]);
+    expect(html).toContain("/guides/remote-control-cars-buying-guide");
+  });
+
+  it("خريطة الموقع تضم الأدلة والخصوصية تفصح عن AdSense", () => {
+    const entries = buildSitemapEntries(PUBLIC_PRODUCTS_SNAPSHOT).map(entry => entry.loc);
+    expect(entries).toContain("https://omrantoys.store/guides");
+    for (const guide of GUIDES) expect(entries).toContain("https://omrantoys.store" + guidePath(guide.slug));
+    const privacy = JSON.stringify(SITE_PAGES["/privacy"]);
+    expect(privacy).toContain("Google AdSense");
+    expect(privacy).toContain("ملفات تعريف الارتباط");
   });
 });

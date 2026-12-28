@@ -12,3 +12,4 @@ export declare const CATEGORY_PAGES: readonly CategoryPage[];
 export declare function categorySlugForLabel(label: string): string | null;
 export declare function getCategoryPage(slug: string): CategoryPage | null;
 export declare function categoryPath(slug: string): string;
+export declare const CATEGORY_CHECKLISTS: Readonly<Record<string, readonly string[]>>;

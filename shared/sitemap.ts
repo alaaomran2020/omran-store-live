@@ -16,6 +16,7 @@ import { SITE_ORIGIN } from "./site";
 import { isPopUpProduct, type ProductCatalog } from "./productCatalog";
 import { productPagePath, type ProductSegmentSource } from "./productPaths";
 import { CATEGORY_PAGES, categoryPath } from "./categoryContent.js";
+import { GUIDES, guidePath } from "./guidesContent.js";
 
 export type SitemapEntry = {
   loc: string;
@@ -33,6 +34,8 @@ export const STATIC_SITEMAP_ENTRIES: readonly SitemapEntry[] = [
   // صفحات التصنيفات: نص حقيقي لكل قسم + قائمة منتجاته المنشورة.
   ...CATEGORY_PAGES.map(page => ({ loc: categoryPath(page.slug), priority: 0.8 })),
   // صفحات التعريف والسياسات: محتوى دائم ومهم لثقة الزائر.
+  { loc: "/guides", priority: 0.8 },
+  ...GUIDES.map(guide => ({ loc: guidePath(guide.slug), priority: 0.7 })),
   { loc: "/about", priority: 0.7 },
   { loc: "/contact", priority: 0.7 },
   { loc: "/shipping", priority: 0.6 },
