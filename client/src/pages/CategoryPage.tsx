@@ -7,7 +7,8 @@ import { ProductCard } from "@/components/ProductCard";
 import { MAIN_CONTENT_ID } from "@/lib/a11y";
 import { getInitialProductsSnapshot, type Product } from "@/lib/productsClient";
 import { productPagePath } from "@shared/productPaths";
-import { CATEGORY_PAGES, categorySlugForLabel, getCategoryPage } from "@shared/categoryContent";
+import { CATEGORY_CHECKLISTS, CATEGORY_PAGES, categorySlugForLabel, getCategoryPage } from "@shared/categoryContent";
+import { GUIDES, guidePath } from "@shared/guidesContent";
 import NotFound from "@/pages/NotFound";
 
 /**
@@ -45,6 +46,14 @@ export default function CategoryPage({ slug }: { slug: string }) {
         <section aria-label="قبل ما تطلب" className="mt-6 max-w-3xl rounded-2xl border border-brand-border bg-white p-4">
           <h2 className="text-lg font-extrabold text-brand-navy">قبل ما تطلب من القسم ده</h2>
           <p className="mt-2 leading-8 text-brand-muted">{page.guide}</p>
+          <ul className="mt-3 list-disc space-y-1.5 pr-5 leading-8 text-brand-muted">
+            {(CATEGORY_CHECKLISTS[page.slug] ?? []).map(item => <li key={item}>{item}</li>)}
+          </ul>
+          <nav aria-label="أدلة مرتبطة" className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm font-bold">
+            {GUIDES.filter(guide => guide.relatedCategories.includes(page.slug)).map(guide => (
+              <a key={guide.slug} href={guidePath(guide.slug)} className="text-brand-blue">{guide.title}</a>
+            ))}
+          </nav>
         </section>
 
         <section aria-label="منتجات القسم" className="mt-8">

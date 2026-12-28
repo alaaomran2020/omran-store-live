@@ -11,6 +11,7 @@ describe("SiteFooter", () => {
     expect(FOOTER_NAVIGATION).toEqual([
       { label: "الرئيسية", href: "/" },
       { label: "لعب الأطفال", href: "/products" },
+      { label: "أدلة الاختيار", href: "/guides" },
       { label: "مزايا وعروض", href: "/rewards" },
     ]);
   });

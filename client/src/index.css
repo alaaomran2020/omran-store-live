@@ -818,18 +818,22 @@ footer[dir="rtl"] {
    Desktop layout is untouched: every rule here is inside a mobile query or
    targets a mobile-only element.
    ----------------------------------------------------------------------- */
+/* The collapsed menu is shown below lg (1024px) and its button sits at the
+   inline end (left in RTL) of the header row, so the panel must open inward
+   (inset-inline-end) across that whole range. Scoping this to phones only
+   left 768–1023px opening off the left edge of the viewport. */
+@media (max-width: 1023px) {
+  .premium-brand-header .premium-mobile-nav-links {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    max-width: calc(100vw - 1.25rem);
+  }
+}
 @media (max-width: 767px) {
   /* Header: logo + 3 compact controls in one row, search in the second row. */
   .premium-brand-header .premium-mobile-nav summary {
     min-width: 0 !important;
     padding-inline: .6rem;
-  }
-  /* The menu button now sits at the inline end of the header row, so its panel
-     opens inward instead of running off the left edge of the phone. */
-  .premium-brand-header .premium-mobile-nav-links {
-    inset-inline-start: auto;
-    inset-inline-end: 0;
-    max-width: calc(100vw - 1.25rem);
   }
   .premium-brand-header input[type="search"] { min-height: 2.5rem; }
 

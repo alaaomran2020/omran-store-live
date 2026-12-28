@@ -6,7 +6,8 @@
 import { resolveProductMetaDescription } from "../shared/productMetaDescriptions.js";
 import { getProductContent, buildProductMetaDescription } from "../shared/productContent.js";
 import { getSitePage, SITE_PAGES } from "../shared/sitePages.js";
-import { CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "../shared/categoryContent.js";
+import { CATEGORY_CHECKLISTS, CATEGORY_PAGES, categoryPath, categorySlugForLabel } from "../shared/categoryContent.js";
+import { GUIDES, GUIDES_INDEX, getGuide, guidePath } from "../shared/guidesContent.js";
 
 
 // نفس عروض `srcset` في client/src/components/ProductImage.tsx: كل عرض مُعلَن
@@ -80,6 +81,13 @@ export const PUBLIC_PAGE_SEO = Object.freeze({
     CATEGORY_PAGES.map(page => [categoryPath(page.slug), {
       title: page.name + " | عمران تويز - شركة عمران التجارية",
       description: page.short + " تصفح منتجات " + page.name + " لدى شركة عمران التجارية في طنطا، وشاهد الصور والتفاصيل واستفسر عن السعر عبر واتساب.",
+    }])
+  ),
+  "/guides": { title: GUIDES_INDEX.title, description: GUIDES_INDEX.description },
+  ...Object.fromEntries(
+    GUIDES.map(guide => [guidePath(guide.slug), {
+      title: guide.title + " | عمران تويز",
+      description: guide.description,
     }])
   ),
 });
@@ -162,6 +170,36 @@ export function renderSitePageBody(page) {
     '<nav aria-label="روابط داخلية">' + links + '</nav></main>';
 }
 
+export function renderGuidesIndexBody() {
+  const items = GUIDES.map(guide =>
+    '<article><h2><a href="' + guidePath(guide.slug) + '">' + htmlEscape(guide.title) + '</a></h2><p>' +
+    htmlEscape(guide.description) + '</p></article>'
+  ).join("");
+  return '<main dir="rtl" aria-label="أدلة الاختيار">' +
+    '<nav aria-label="مسار التصفح"><a href="/">الرئيسية</a> · <span>الأدلة</span></nav>' +
+    '<h1>' + htmlEscape(GUIDES_INDEX.h1) + '</h1><p>' + htmlEscape(GUIDES_INDEX.intro) + '</p>' +
+    items + '</main>';
+}
+
+export function renderGuideBody(guide) {
+  const sections = guide.sections.map(section => {
+    const paragraphs = (section.paragraphs ?? []).map(text => '<p>' + htmlEscape(text) + '</p>').join("");
+    const bullets = section.bullets?.length
+      ? '<ul>' + section.bullets.map(item => '<li>' + htmlEscape(item) + '</li>').join("") + '</ul>' : "";
+    return '<section><h2>' + htmlEscape(section.heading) + '</h2>' + paragraphs + bullets + '</section>';
+  }).join("");
+  const related = CATEGORY_PAGES.filter(page => guide.relatedCategories.includes(page.slug))
+    .map(page => '<a href="' + categoryPath(page.slug) + '">' + htmlEscape(page.name) + '</a>').join(" · ");
+  return '<main dir="rtl" aria-label="' + htmlEscape(guide.title) + '">' +
+    '<nav aria-label="مسار التصفح"><a href="/">الرئيسية</a> · <a href="/guides">الأدلة</a></nav>' +
+    '<article><h1>' + htmlEscape(guide.title) + '</h1><p>' + htmlEscape(guide.intro) + '</p>' +
+    sections +
+    '<section aria-label="أقسام مرتبطة"><h2>تصفح الأقسام المرتبطة</h2><nav>' + related +
+    ' · <a href="/guides">كل الأدلة</a> · <a href="/products">كل المنتجات</a></nav>' +
+    '<p>السعر النهائي والكمية المتاحة وتفاصيل الطلب بيتأكدوا عبر واتساب قبل إتمام الطلب.</p></section>' +
+    '</article></main>';
+}
+
 export function renderStaticSeoShell(baseHtml, route) {
   const is404 = route === "/404";
   const privatePage = privateRoute(route);
@@ -208,6 +246,15 @@ export function renderStaticSeoShell(baseHtml, route) {
       '  <meta name="robots" content="noindex, nofollow" />\n  </head>',
       "head"
     );
+  }
+  if (route === "/guides") {
+    return replaceRequired(html, /<div id="root"><\/div>/i,
+      '<div id="root">' + renderGuidesIndexBody() + '</div>', "guides index root");
+  }
+  const guide = route.startsWith("/guides/") ? getGuide(route.slice("/guides/".length)) : null;
+  if (guide) {
+    return replaceRequired(html, /<div id="root"><\/div>/i,
+      '<div id="root">' + renderGuideBody(guide) + '</div>', "guide root");
   }
   const sitePage = getSitePage(route);
   if (sitePage) {
@@ -278,7 +325,7 @@ export function renderCatalogDiscoveryShell(baseHtml, approvedProducts, mode, sl
   }).join("");
   const body = '<main dir="rtl" aria-label="الكتالوج المعتمد">' +
     '<h1>' + htmlEscape(title) + '</h1><p>' + htmlEscape(introduction) + '</p>' +
-    '<nav aria-label="تصفح كتالوج عمران"><a href="/">الرئيسية</a> · <a href="/products">ألعاب الأطفال</a> · <a href="/popup">بالونات وهدايا POP UP</a></nav>' +
+    '<nav aria-label="تصفح كتالوج عمران"><a href="/">الرئيسية</a> · <a href="/products">ألعاب الأطفال</a> · <a href="/guides">أدلة الاختيار</a> · <a href="/popup">بالونات وهدايا POP UP</a></nav>' +
     '<section aria-label="المنتجات المنشورة"><h2>منتجات يمكن تصفحها</h2><ul>' + links + '</ul></section>' +
     '</main>';
   let html = replaceRequired(baseHtml, /<div id="root"><\/div>/i,
@@ -448,7 +495,12 @@ export function renderCategorySeoShell(baseHtml, categoryPage, products, slugOf 
       htmlEscape(categoryPage.name) + '</span></nav>' +
     '<h1>' + htmlEscape(categoryPage.name) + '</h1>' +
     '<p>' + htmlEscape(categoryPage.intro) + '</p>' +
-    '<section aria-label="قبل ما تطلب"><h2>قبل ما تطلب من القسم ده</h2><p>' + htmlEscape(categoryPage.guide) + '</p></section>' +
+    '<section aria-label="قبل ما تطلب"><h2>قبل ما تطلب من القسم ده</h2><p>' + htmlEscape(categoryPage.guide) + '</p><ul>' +
+      (CATEGORY_CHECKLISTS[categoryPage.slug] ?? []).map(item => '<li>' + htmlEscape(item) + '</li>').join("") +
+      '</ul><nav aria-label="أدلة مرتبطة">' +
+      GUIDES.filter(guide => guide.relatedCategories.includes(categoryPage.slug))
+        .map(guide => '<a href="' + guidePath(guide.slug) + '">' + htmlEscape(guide.title) + '</a>').join(" · ") +
+      '</nav></section>' +
     '<section aria-label="منتجات القسم"><h2>منتجات القسم المنشورة</h2><ul>' + list + '</ul></section>' +
     '<section aria-label="إزاي تطلب"><h2>إزاي تطلب</h2><p>' +
       'السعر النهائي والكمية المتاحة وتفاصيل الطلب بيتأكدوا عبر واتساب قبل إتمام الطلب، وطلبات الجملة بتتنسق حسب عدد الكراتين أو الدستات الموضح في صفحة كل منتج. ' +
