@@ -153,6 +153,18 @@ describe("كتالوج المنتجات مع fallback محلي", () => {
     expect(cards().map(card => card.getAttribute("data-product-id"))).toEqual(filteredIds);
   });
 
+  it("عنوان صفحة المنتج (H1) هو اسم المنتج مش عنوان الكتالوج", async () => {
+    const target = PUBLIC_PRODUCTS_SNAPSHOT[0];
+    window.history.replaceState({}, "", `/products/p/${encodeURIComponent(target.id)}`);
+    renderCatalog();
+    await screen.findByTestId("product-details");
+
+    const h1s = document.querySelectorAll("h1");
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0].textContent).toBe(target.name);
+    expect(document.querySelector("h1")?.textContent).not.toContain("لعب أطفال في طنطا");
+  });
+
   it("يحافظ على سلوك الرابط المباشر: إغلاق المنتج يرجع للكتالوج فقط", async () => {
     const target = PUBLIC_PRODUCTS_SNAPSHOT[0];
     window.history.replaceState({}, "", `/products/p/${encodeURIComponent(target.id)}`);

@@ -331,6 +331,17 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
     unavailable: "تعذر النسخ تلقائياً؛ يمكنك نسخ الرابط من شريط العنوان.",
   } as const;
 
+  /* عنوان مقدمة الكتالوج: H1 في الكتالوج، ويتحول لعنوان فرعي لما يتفتح منتج،
+     لأن H1 صفحة المنتج لازم يكون اسم المنتج — زي الـHTML الثابت في scripts/static-seo-shell.mjs. */
+  const catalogIntroHeading = isPopup ? (
+    <>هدايا، بالونات ومستلزمات حفلات <span className="text-[#8a3aaa]">POP UP</span></>
+  ) : isRamadanCategory ? (
+    <>مفارش وزينة رمضان من <span className="text-brand-blue">شركة عمران التجارية</span></>
+  ) : (
+    <>لعب أطفال في طنطا من <span className="text-brand-blue">شركة عمران التجارية</span></>
+  );
+  const catalogIntroHeadingClass = `mt-2 max-w-3xl text-[1.3rem] font-extrabold leading-[1.35] sm:mt-5 sm:text-5xl sm:leading-[1.22] lg:text-6xl ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`;
+
   const categoryChip = (value: string, label: string, count?: number) => (
     <button key={value} type="button" onClick={() => handleCategoryFilter(value)} aria-pressed={category === value} data-testid="category-chip"
       className={`min-h-11 shrink-0 snap-start rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 ${category === value ? isPopup ? "bg-[#5e2181] text-white shadow" : "bg-brand-navy text-white shadow" : isPopup ? "border border-[#e8d8f1] bg-white text-[#5e2181] hover:border-[#8a3aaa]" : "border border-brand-border bg-brand-surface text-brand-muted hover:border-brand-blue hover:text-brand-blue"}`}>
@@ -360,9 +371,12 @@ export default function Products({ catalog = "toys", showAnnouncement = true }: 
           <CatalogBreadcrumbs catalog={catalog} category={category === ALL ? undefined : category} className="lg:col-span-2" />
           <div>
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${isPopup ? "bg-[#f6e8fb] text-[#6b278f]" : "bg-brand-yellow/25 text-brand-navy"}`}><Sparkles size={15} /> {isPopup ? "POP UP – Gifts & Balloons" : isRamadanCategory ? "مجموعة رمضان" : "كتالوج لعب الأطفال"}</span>
-            <h1 className={`mt-2 max-w-3xl text-[1.3rem] font-extrabold leading-[1.35] sm:mt-5 sm:text-5xl sm:leading-[1.22] lg:text-6xl ${isPopup ? "text-[#4f1b68]" : "text-brand-navy"}`}>
-              {isPopup ? <>هدايا، بالونات ومستلزمات حفلات <span className="text-[#8a3aaa]">POP UP</span></> : isRamadanCategory ? <>مفارش وزينة رمضان من <span className="text-brand-blue">شركة عمران التجارية</span></> : <>لعب أطفال في طنطا من <span className="text-brand-blue">شركة عمران التجارية</span></>}
-            </h1>
+            {openProduct && <h1 className="sr-only">{openProduct.name}</h1>}
+            {openProduct ? (
+              <h2 className={catalogIntroHeadingClass}>{catalogIntroHeading}</h2>
+            ) : (
+              <h1 className={catalogIntroHeadingClass}>{catalogIntroHeading}</h1>
+            )}
             <p className="mt-2 line-clamp-2 max-w-2xl text-[13px] leading-6 text-brand-muted sm:mt-5 sm:line-clamp-none sm:text-lg sm:leading-8">{isPopup ? "اكتشف هدايا وبالونات ومستلزمات حفلات POP UP، وللسعر والتوفر تواصل معنا عبر واتساب." : isRamadanCategory ? "شوف صور مفارش السفرة والخداديات والزينة الرمضانية، واسأل عن السعر والمقاس والتوفر عبر واتساب." : "تصفح صور لعب الأطفال وتفاصيلها، واختار حسب السن أو القسم، وللاستفسار عن الجملة والقطاعي والتوفر تواصل معنا عبر واتساب."}</p>
             <div className="mt-3 sm:mt-6">
               <button type="button" onClick={handleShare} className={`inline-flex min-h-10 w-auto items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-4 sm:min-h-12 sm:px-5 sm:py-3 sm:text-sm sm:shadow-lg ${isPopup ? "border-[#8a3aaa]/40 bg-white text-[#6b278f] hover:bg-[#f7effb] focus-visible:ring-[#6b278f] sm:border-0 sm:bg-[#6b278f] sm:text-white sm:hover:bg-[#572073]" : "border-brand-blue/35 bg-white text-brand-blue hover:bg-brand-sky focus-visible:ring-brand-blue sm:border-0 sm:bg-brand-blue sm:text-white sm:shadow-md sm:hover:bg-brand-blue-hover"}`}><Share2 size={18} aria-hidden="true" /> مشاركة المنتجات</button>
