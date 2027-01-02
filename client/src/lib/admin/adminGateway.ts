@@ -2,7 +2,7 @@
  * بوابة بيانات الإدارة (قراءات + إجراءات كتابية موثّقة).
  *
  * فلسفة صادقة: المتجر ثابت بلا خادم. القياسات العامة وحدها تصل لبوابة Make؛
- * سجلات الموظفين والعملاء والمخزون والتدقيق تحتاج بوابة same-origin موثوقة
+ * سجلات الموظفين تأتي من بوابة same-origin موثوقة تحت Cloudflare Access ‏(/admin/api/read)؛ العملاء والمخزون والتدقيق بلا مصدر حقيقي بعد فتُرجع not_configured صادقة
  * تحمي بيانات كل مستخدم. كل قراءة هنا تُرجع حالة واضحة:
  *   - "live": البيانات وصلت فعلاً وتطابق العقد.
  *   - "not_configured": البوابة لم ترد بالشكل المتوقع → الواجهة تُظهر حالة
@@ -47,7 +47,7 @@ async function gatewayGet<T>(
   // Employee/customer/inventory/audit records must go through a same-origin
   // authenticated API. On this static site, an undeployed API fails closed.
   const publicMetrics = action === "whatsapp_metrics";
-  const endpoint = publicMetrics ? MAKE_GATEWAY_URL : "/api/admin/read";
+  const endpoint = publicMetrics ? MAKE_GATEWAY_URL : "/admin/api/read";
   const baseOrigin = typeof window === "undefined" ? "https://omrantoys.store" : window.location.origin;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), GET_TIMEOUT_MS);

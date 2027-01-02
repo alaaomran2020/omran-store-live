@@ -22,6 +22,9 @@ export const EMPLOYEE_ROLES = [
   "INVENTORY_STAFF",
   "CONTENT_EDITOR",
   "VIEWER",
+  "CASHIER",
+  "SALES_MANAGER",
+  "SALES_WAREHOUSE_MANAGER",
 ] as const;
 
 export type EmployeeRole = (typeof EMPLOYEE_ROLES)[number];
@@ -42,6 +45,9 @@ export const ROLE_LABELS_AR: Record<EmployeeRole, string> = {
   INVENTORY_STAFF: "موظف مخزون",
   CONTENT_EDITOR: "محرر محتوى",
   VIEWER: "مشاهد",
+  CASHIER: "كاشير",
+  SALES_MANAGER: "مدير مبيعات",
+  SALES_WAREHOUSE_MANAGER: "مدير مبيعات ومخزن",
 };
 
 export const ROLE_DESCRIPTIONS_AR: Record<EmployeeRole, string> = {
@@ -51,6 +57,9 @@ export const ROLE_DESCRIPTIONS_AR: Record<EmployeeRole, string> = {
   INVENTORY_STAFF: "عرض الكتالوج وتحديث حالة/كميات المخزون فقط.",
   CONTENT_EDITOR: "عرض الكتالوج وتحرير المحتوى التسويقي فقط.",
   VIEWER: "قراءة فقط لكل شاشات الإدارة بلا أي تعديل.",
+  CASHIER: "قراءة فقط لشاشات الإدارة؛ لا صلاحيات تعديل في اللوحة.",
+  SALES_MANAGER: "قراءة فقط لشاشات الإدارة؛ لا صلاحيات تعديل في اللوحة.",
+  SALES_WAREHOUSE_MANAGER: "قراءة شاشات الإدارة وتحديث المخزون وإدخال المنتجات للمراجعة.",
 };
 
 // ---------------------------------------------------------------------------
@@ -135,6 +144,9 @@ const ROLE_PERMISSIONS: Record<EmployeeRole, readonly Permission[]> = {
     ]),
   ],
   OWNER: PERMISSIONS,
+  CASHIER: VIEW_PERMISSIONS,
+  SALES_MANAGER: VIEW_PERMISSIONS,
+  SALES_WAREHOUSE_MANAGER: [...VIEW_PERMISSIONS, "inventory:update"],
 };
 
 // ---------------------------------------------------------------------------
