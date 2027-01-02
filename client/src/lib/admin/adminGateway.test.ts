@@ -55,7 +55,7 @@ describe("admin gateway private data boundary", () => {
     vi.stubGlobal("fetch", mockFetch);
     expect(await readEmployees()).toEqual({ status: "not_configured" });
     const [request, options] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect(new URL(request).pathname).toBe("/api/admin/read");
+    expect(new URL(request).pathname).toBe("/admin/api/read");
     expect(new URL(request).searchParams.get("action")).toBe("employees");
     expect(options.credentials).toBe("same-origin");
     expect(options.cache).toBe("no-store");
